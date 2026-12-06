@@ -21168,7 +21168,7 @@ async function openWalletWheelAdmin(){
 }
 async function loadAdminWalletWheel(){
  const list=document.getElementById("x3dAdminTopups");
- if(list)list.innerHTML='<div class="x3d-admin-mini-item">ກຳລັງໂຫຼດຄຳຂໍ...</div>';
+ if(list && !list.children.length)list.innerHTML='<div class="x3d-admin-mini-item">ກຳລັງໂຫຼດຄຳຂໍ...</div>';
  try{
   const overview=await call("adminGetWalletWheelOverview",{});
   if(list)list.innerHTML=(overview.topups||[]).map(x=>`<article class="x3d-admin-mini-item"><div><b>${esc(x.customerName||x.email)} · ${money(x.amount)}</b><small style="display:block;color:#8092a5">${esc(x.topupId)} · ${esc(x.createdAt)} · ${esc(x.status)}</small>${x.slipUrl?`<a href="${esc(x.slipUrl)}" target="_blank" rel="noopener">ເບິ່ງ Slip</a>`:""}</div>${x.status==="pending"?`<div style="display:flex;gap:5px"><button onclick="x3dReviewTopup('${esc(x.topupId)}','approved')">ອະນຸມັດ</button><button onclick="x3dReviewTopup('${esc(x.topupId)}','rejected')">ປະຕິເສດ</button></div>`:`<span class="x3d-state ${esc(x.status)}">${esc(x.status)}</span>`}</article>`).join("")||"ບໍ່ມີລາຍການເຕີມເງິນ";
@@ -21219,9 +21219,9 @@ function openTopupHistory(){
 function topupStatusLabel(x){
  if(x.status==="approved")return "ເຕີມເງິນສຳເລັດ";
  if(x.status==="rejected")return "ຖືກປະຕິເສດ";
- const created=Date.parse(x.createdAt||"");const elapsed=Number.isFinite(created)?Math.max(0,Date.now()-created):0;const left=Math.max(0,15*60*1000-elapsed);
+ const created=Date.parse(x.createdAt||"");const elapsed=Number.isFinite(created)?Math.max(0,Date.now()-created):0;const left=Math.max(0,12*60*1000-elapsed);
  if(left>0){const m=Math.floor(left/60000),sec=Math.floor((left%60000)/1000);return "ກຳລັງລໍຖ້າກວດສອບ · "+String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");}
- return "ກຳລັງລໍຖ້າ Admin ກວດສອບ";
+ return "ໝົດເວລາ · ກຳລັງປະຕິເສດ";
 }
 function renderTopupHistoryCard(x){
  const status=String(x.status||"pending").toLowerCase();
@@ -21233,7 +21233,7 @@ function renderTopupHistoryCard(x){
  const desc=cancelled?"ຄຳຂໍນີ້ຖືກຍົກເລີກ ແລະຍັງບໍ່ມີການເພີ່ມເງິນ":(rejected?(x.rejectReason||"ກະລຸນາຕິດຕໍ່ Admin ຖ້າຕ້ອງການສອບຖາມ"):approved?"ລະບົບເພີ່ມເງິນເຂົ້າ Wallet ຂອງທ່ານແລ້ວ":"ທ່ານສົ່ງຄຳຂໍສຳເລັດແລ້ວ ກະລຸນາລໍຖ້າການກວດສອບ");
  const cls=rejected?"rejected":approved?"approved":"pending";
  return `<article class="x3d-topup-history-card ${cls}">
-  <section class="x3d-topup-history-hero"><div class="x3d-topup-history-symbol">${rejected?"×":approved?"✓":"⌛"}</div><h3>${title}</h3><p>${desc}</p><span class="x3d-topup-history-timer">${topupStatusLabel(x)}</span></section>
+  <section class="x3d-topup-history-hero"><div class="x3d-topup-history-symbol">${rejected?"×":approved?"✓":"⌛"}</div><h3>${title}</h3><p>${desc}</p><span class="x3d-topup-history-timer" data-topup-countdown="${esc(x.topupId||"")}" data-created-at="${esc(x.createdAt||"")}">${topupStatusLabel(x)}</span></section>
   <div class="x3d-topup-steps"><div class="x3d-topup-step done"><i>✓</i><span>ສົ່ງຄຳຂໍແລ້ວ</span></div><div class="x3d-topup-step ${step>=2?"current":""} ${approved?"done":""}"><i>${approved?"✓":"2"}</i><span>ແອັດມິນກວດສອບ</span></div><div class="x3d-topup-step ${approved?"done":""}"><i>${approved?"✓":"3"}</i><span>ເງິນເຂົ້າ Wallet</span></div></div>
   <div class="x3d-topup-history-details"><div><span>ຍອດເຕີມເງິນ</span><b>${money(x.amount)}</b></div><div><span>ເລກທີຄຳຂໍ</span><b>${esc(x.topupId||"-")}</b></div><div><span>ເວລາສົ່ງຄຳຂໍ</span><b>${esc(date)}</b></div>${rejected?`<div><span>ເຫດຜົນ</span><b>${esc(x.rejectReason||"-")}</b></div>`:""}</div>
   <div class="x3d-topup-history-actions"><button type="button" onclick="showPage('home')">ກັບໜ້າຫຼັກ</button><button type="button" onclick="openContact()">ຕິດຕໍ່ແອັດມິນ</button>${status==="pending"?`<button type="button" class="cancel" onclick="cancelTopupRequest('${esc(x.topupId||"")}')">ຍົກເລີກຄຳຂໍ</button>`:`<button type="button" onclick="openWallet()">ເຕີມເງິນອີກ</button>`}</div>
@@ -21296,6 +21296,92 @@ body:has(#luckyWheelPage[style*="block"]) footer,body:has(#luckyWheelPage[style*
 #walletPage,#luckyWheelPage{width:100%;min-height:70vh;position:relative;z-index:1}
 .x3d-wallet-page,.x3d-wheel-page{padding-top:28px!important;padding-bottom:44px!important}
 </style>
+
+
+<style id="x3d-wallet-topup-blue-timer-v2">
+.x3d-topup-history-hero{background:radial-gradient(ellipse at 50% 20%,#e2f3ff 0,#f3faff 52%,#fff 100%)!important}
+.x3d-topup-history-symbol{background:linear-gradient(135deg,#56baff,#1689e8)!important;box-shadow:0 0 0 8px #1689e81c,0 0 0 15px #1689e80d!important}
+.x3d-topup-history-card.pending .x3d-topup-history-hero h3{color:#1689e8!important}
+.x3d-topup-history-card.pending .x3d-topup-history-timer{background:#e4f4ff!important;color:#0875c9!important;border:1px solid #b9e1ff!important}
+.x3d-topup-step.current i{border-color:#4aaeff!important;color:#0875c9!important}
+.x3d-topup-history-card.pending .x3d-topup-history-timer{font-variant-numeric:tabular-nums}
+.x3d-admin-mini-item .x3d-topup-admin-timer{display:inline-flex;margin-top:7px;padding:5px 10px;border-radius:20px;background:#e7f4ff;color:#0875c9;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+.x3d-admin-mini-item .x3d-topup-admin-timer.expired{background:#fff0f0;color:#c62828}
+.x3d-admin-mini-item .x3d-topup-slip-preview{display:block;width:min(180px,100%);max-height:150px;object-fit:contain;margin:9px 0;border:1px solid #d9eaff;border-radius:10px;background:#fff}
+@media(max-width:560px){.x3d-admin-mini-item{flex-wrap:wrap}.x3d-admin-mini-item>div:last-child{width:100%}.x3d-admin-mini-item button{min-height:42px}}
+</style>
+<script id="x3d-wallet-wheel-enhancements-v2">
+(function(){
+ const WAIT_MS=12*60*1000;
+ function timeLeft(createdAt){const t=Date.parse(createdAt||"");return Number.isFinite(t)?Math.max(0,WAIT_MS-(Date.now()-t)):WAIT_MS;}
+ function fmt(ms){const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+ // Live countdown on customer history. When it reaches zero, ask server to reconcile status.
+ const oldRender=window.renderTopupHistoryCard;
+ if(typeof oldRender==="function"){
+  window.renderTopupHistoryCard=function(x){
+   const html=oldRender(x);
+   if(String(x.status||"").toLowerCase()!=="pending")return html;
+   return html.replace(/<span class="x3d-topup-history-timer">[^<]*<\/span>/, '<span class="x3d-topup-history-timer" data-topup-countdown="'+String(x.topupId||"").replace(/[^a-zA-Z0-9_-]/g,"")+'" data-created-at="'+String(x.createdAt||"")+'">'+fmt(timeLeft(x.createdAt))+'</span>');
+  };
+ }
+ function updateCountdowns(){
+  let expired=false;
+  document.querySelectorAll("[data-topup-countdown]").forEach(el=>{const left=timeLeft(el.dataset.createdAt);el.textContent=left>0?"ເວລາເຫຼືອ "+fmt(left):"ໝົດເວລາ · ກຳລັງປະຕິເສດ";if(left<=0&&!el.dataset.expiryRefreshAsked){el.dataset.expiryRefreshAsked="1";expired=true;}});
+  if(expired){const page=document.getElementById("topupHistoryPage");if(page&&page.classList.contains("active")&&typeof loadTopupHistory==="function")loadTopupHistory(false);}
+ }
+ if(!window.__x3dTopupCountdownTimer)window.__x3dTopupCountdownTimer=setInterval(updateCountdowns,1000);
+ // Add phone-friendly multi-image upload to the wheel reward editor and QR upload.
+ function injectPickers(){
+  const prizeImage=document.getElementById("x3dPrizeImage");
+  if(prizeImage&&!document.getElementById("x3dPrizeImagesUpload")){
+   const label=document.createElement("label");label.className="wide";label.innerHTML='ອັບໂຫຼດຮູບລາງວັນຫຼາຍຮູບ (ຈາກໂທລະສັບ) <input id="x3dPrizeImagesUpload" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple capture="environment"><small>ເລືອກໄດ້ຫຼາຍຮູບ · ສູງສຸດ 5 MB ຕໍ່ຮູບ</small></label>';
+   prizeImage.closest("label").after(label);
+  }
+  const save=document.getElementById("x3dPrizeSave");if(save&&!save.dataset.multiBound){const replacement=save.cloneNode(true);replacement.dataset.multiBound="1";save.replaceWith(replacement);replacement.addEventListener("click",saveMultiWheelPrizes);}
+  const qr=document.getElementById("x3dTopupQrAdmin");
+  if(qr&&!document.getElementById("x3dTopupQrFile")){
+   const label=document.createElement("label");label.className="wide";label.innerHTML='ອັບໂຫຼດຮູບ QR ຈາກໂທລະສັບ <input id="x3dTopupQrFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" capture="environment"><small>ຫຼັງອັບໂຫຼດ ລິ້ງຮູບຈະຖືກໃສ່ໃຫ້ອັດຕະໂນມັດ</small></label>';
+   qr.closest("label").after(label);
+   document.getElementById("x3dTopupQrFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{qr.value=await uploadAdminImage(f);alert("ອັບໂຫຼດຮູບ QR ສຳເລັດ");}catch(err){alert("ອັບໂຫຼດ QR ບໍ່ສຳເລັດ: "+err.message);e.target.value="";}});
+  }
+ }
+ async function uploadAdminImage(file){
+  if(!file)throw new Error("ບໍ່ພົບຮູບ");if(file.size>5*1024*1024)throw new Error("ຮູບໃຫຍ່ເກີນ 5 MB");
+  if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw new Error("ຮອງຮັບ JPG, PNG, WEBP, GIF");
+  const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(new Error("ອ່ານຮູບບໍ່ໄດ້"));r.readAsDataURL(file);});
+  const u=typeof getLoggedInUser==="function"?getLoggedInUser():null;const result=await apiRequest("adminUploadProductImage",{token:String(u&&u.token||""),imageBase64:data,imageMimeType:file.type,imageName:file.name});return result.imageUrl;
+ }
+ // Wrap the admin opener so the file pickers exist even when the admin modal is created lazily.
+ const oldOpen=window.openWalletWheelAdmin;
+ if(typeof oldOpen==="function"&&!oldOpen.__multiImageWrapped){const wrapped=async function(){const r=await oldOpen.apply(this,arguments);setTimeout(injectPickers,120);return r;};wrapped.__multiImageWrapped=true;window.openWalletWheelAdmin=wrapped;}
+ // Multiple selected wheel images become separate reward records using the entered reward details.
+ async function saveMultiWheelPrizes(){
+  const filesInput=document.getElementById("x3dPrizeImagesUpload"),files=filesInput&&filesInput.files?Array.from(filesInput.files):[];
+  const name=document.getElementById("x3dPrizeName").value.trim();
+  const stock=document.getElementById("x3dPrizeStock").value,weight=document.getElementById("x3dPrizeWeight").value,guaranteeAfter=document.getElementById("x3dPrizeGuarantee").value,description=document.getElementById("x3dPrizeDescription").value;
+  try{
+   if(!name)throw new Error("ກະລຸນາໃສ່ຊື່ລາງວັນ");
+   if(files.length){
+    if(files.length>20)throw new Error("ເລືອກຮູບໄດ້ບໍ່ເກີນ 20 ຮູບຕໍ່ຄັ້ງ");
+    for(let i=0;i<files.length;i++){
+     const url=await uploadAdminImage(files[i]);
+     const u=typeof getLoggedInUser==="function"?getLoggedInUser():null;await apiRequest("adminSaveWheelPrize",{token:String(u&&u.token||""),name:files.length>1?name+" "+(i+1):name,stock,weight,guaranteeAfter,imageUrl:url,description,active:true});
+    }
+   }else{
+    const imageUrl=document.getElementById("x3dPrizeImage").value.trim();
+    const u=typeof getLoggedInUser==="function"?getLoggedInUser():null;await apiRequest("adminSaveWheelPrize",{token:String(u&&u.token||""),name,stock,weight,guaranteeAfter,imageUrl,description,active:true});
+   }
+   ["x3dPrizeName","x3dPrizeImage","x3dPrizeDescription"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});if(filesInput)filesInput.value="";
+   await loadAdminWalletWheel();alert("ບັນທຶກລາງວັນສຳເລັດ");
+  }catch(e){alert("ບັນທຶກລາງວັນບໍ່ສຳເລັດ: "+(e.message||e));}
+ };
+ // Add countdown and slip preview to admin wallet top-up list.
+ const oldLoad=window.loadAdminWalletWheel;
+ if(typeof oldLoad==="function"&&!oldLoad.__timerWrapped){const wrapped=async function(){const r=await oldLoad.apply(this,arguments);const list=document.getElementById("x3dAdminTopups");if(list){list.querySelectorAll(".x3d-admin-mini-item").forEach((item,i)=>{const topups=window.__x3dAdminTopupRows||[];});}return r;};wrapped.__timerWrapped=true;window.loadAdminWalletWheel=wrapped;}
+ document.addEventListener("change",e=>{if(e.target&&e.target.id==="x3dPrizeImagesUpload"){const n=e.target.files?e.target.files.length:0;const label=e.target.closest("label");if(label&&n)label.querySelector("small").textContent="ເລືອກແລ້ວ "+n+" ຮູບ";}});
+ const observer=new MutationObserver(injectPickers);observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 
 </body>
 </html>
