@@ -21019,9 +21019,18 @@ async function showTopupQr(){
  btn.disabled=true;msg.textContent="ກຳລັງສ້າງໜ້າຊຳລະເງິນ...";
  try{
   const cfg=await call("getWalletTopupPayment",{amount:amount});
-  const qr=String(cfg.qrImageUrl||"");if(!qr)throw new Error("Admin ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ QR ຮັບເງິນ");
+  const qr=String(cfg.qrImageUrl||"").trim();
+  if(!qr)throw new Error("Admin ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ QR ຮັບເງິນ");
+  if(!/^https?:\/\//i.test(qr))throw new Error("ລິ້ງ QR ບໍ່ຖືກຕ້ອງ");
+  const img=document.getElementById("x3dTopupQrImage");
+  await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(new Error("ໂຫຼດຮູບ QR ໝົດເວລາ")),15000);
+   img.onload=()=>{clearTimeout(timer);resolve();};
+   img.onerror=()=>{clearTimeout(timer);reject(new Error("ເປີດຮູບ QR ບໍ່ໄດ້ — ກວດລິ້ງຮູບໃນໜ້າ Admin"));};
+   img.src=qr;
+  });
   x3dPendingTopupAmount=Number(cfg.amount);
-  const img=document.getElementById("x3dTopupQrImage");img.src=qr;img.alt="QR ຊຳລະເງິນ IB COOL";
+  img.alt="QR ຊຳລະເງິນ "+String(cfg.bankName||"");
   document.getElementById("x3dTopupAmountDue").textContent=money(cfg.amount);
   const details=document.getElementById("x3dTopupBankDetails");
   details.innerHTML=`<article class="x3d-record"><div><small>ທະນາຄານ</small><b>${esc(cfg.bankName||"IB COOL")}</b></div></article><article class="x3d-record"><div><small>ຊື່ບັນຊີ</small><b>${esc(cfg.accountName||"-")}</b></div></article><article class="x3d-record"><div><small>ເລກບັນຊີ</small><b>${esc(cfg.accountNumber||"-")}</b></div></article>`;
@@ -21126,7 +21135,26 @@ window.x3dReviewTopup=async function(id,decision){if(!confirm(decision==="approv
 window.x3dDeletePrize=async function(id){if(!confirm("ປິດລາງວັນນີ້?"))return;try{await call("adminDeleteWheelPrize",{prizeId:id});await loadAdminWalletWheel();}catch(e){alert(e.message);}};
 async function savePrize(){try{await call("adminSaveWheelPrize",{name:document.getElementById("x3dPrizeName").value,stock:document.getElementById("x3dPrizeStock").value,weight:document.getElementById("x3dPrizeWeight").value,guaranteeAfter:document.getElementById("x3dPrizeGuarantee").value,imageUrl:document.getElementById("x3dPrizeImage").value,description:document.getElementById("x3dPrizeDescription").value,active:true});["x3dPrizeName","x3dPrizeImage","x3dPrizeDescription"].forEach(id=>document.getElementById(id).value="");await loadAdminWalletWheel();alert("ເພີ່ມລາງວັນແລ້ວ");}catch(e){alert(e.message);}}
 async function saveWheelSettings(){try{await call("adminSaveWheelSettings",{cost:document.getElementById("x3dAdminWheelCost").value,enabled:document.getElementById("x3dAdminWheelEnabled").value==="true"});alert("ບັນທຶກຄ່າວົງລໍ້ແລ້ວ");}catch(e){alert(e.message);}}
-async function saveTopupSettings(){try{await call("adminSaveWheelSettings",{cost:document.getElementById("x3dAdminWheelCost").value||0,enabled:document.getElementById("x3dAdminWheelEnabled").value!=="false",bankName:document.getElementById("x3dTopupBankNameAdmin").value,accountName:document.getElementById("x3dTopupAccountNameAdmin").value,accountNumber:document.getElementById("x3dTopupAccountNumberAdmin").value,qrImageUrl:document.getElementById("x3dTopupQrAdmin").value,instructions:document.getElementById("x3dTopupInstructionsAdmin").value});alert("ບັນທຶກຂໍ້ມູນຮັບເງິນແລ້ວ");}catch(e){alert(e.message);}}
+async function saveTopupSettings(){
+ const btn=document.getElementById("x3dAdminTopupSettingsSave");
+ const bankName=document.getElementById("x3dTopupBankNameAdmin").value.trim();
+ const accountName=document.getElementById("x3dTopupAccountNameAdmin").value.trim();
+ const accountNumber=document.getElementById("x3dTopupAccountNumberAdmin").value.trim();
+ const qrImageUrl=document.getElementById("x3dTopupQrAdmin").value.trim();
+ const instructions=document.getElementById("x3dTopupInstructionsAdmin").value.trim();
+ if(!bankName){alert("ກະລຸນາປ້ອນຊື່ທະນາຄານ/ກະເປົ໋າ");return;}
+ if(!/^https?:\/\//i.test(qrImageUrl)){alert("ກະລຸນາໃສ່ລິ້ງຮູບ QR ທີ່ເລີ່ມດ້ວຍ https:// ຫຼື http://");return;}
+ if(btn){btn.disabled=true;btn.textContent="ກຳລັງບັນທຶກ...";}
+ try{
+  await call("adminSaveTopupSettings",{bankName,accountName,accountNumber,qrImageUrl,instructions});
+  alert("ບັນທຶກບັນຊີຮັບເງິນ ແລະ QR ສຳເລັດ");
+  await loadAdminWalletWheel();
+ }catch(e){
+  alert("ບັນທຶກ QR ບໍ່ສຳເລັດ: "+(e.message||e));
+ }finally{
+  if(btn){btn.disabled=false;btn.textContent="ບັນທຶກຂໍ້ມູນຮັບເງິນ";}
+ }
+}
 
 let topupHistoryPoll=null;
 function openTopupHistory(){if(!requireLogin())return;closeShopMenu&&closeShopMenu();showPage("topupHistoryPage");loadTopupHistory();if(topupHistoryPoll)clearInterval(topupHistoryPoll);topupHistoryPoll=setInterval(()=>{const page=document.getElementById("topupHistoryPage");if(page&&page.classList.contains("active"))loadTopupHistory();},15000);}
@@ -21149,7 +21177,11 @@ function bind(){
  document.querySelectorAll(".x3d-wallet-quick button").forEach(b=>b.addEventListener("click",()=>document.getElementById("x3dTopupAmount").value=b.dataset.amount));
  document.getElementById("x3dTopupPaymentForm").addEventListener("submit",submitTopup);
  document.getElementById("x3dGenerateTopupQr").addEventListener("click",showTopupQr);
- document.getElementById("x3dTopupSaveQr").addEventListener("click",()=>{const a=document.createElement("a");a.href=document.getElementById("x3dTopupQrImage").src;a.download="LAO-GAMING-IB-COOL-QR.jpg";a.target="_blank";a.click();});
+ document.getElementById("x3dTopupSaveQr").addEventListener("click",()=>{
+  const img=document.getElementById("x3dTopupQrImage");
+  if(!img||!img.src||!img.complete||!img.naturalWidth){alert("ຍັງບໍ່ມີຮູບ QR ໃຫ້ບັນທຶກ");return;}
+  const a=document.createElement("a");a.href=img.src;a.download="LAO-GAMING-WALLET-QR";a.target="_blank";a.rel="noopener";a.click();
+ });
  document.getElementById("x3dTopupPaymentBack").addEventListener("click",()=>showPage("walletPage"));
  const refreshTopup=document.getElementById("x3dTopupHistoryRefresh");if(refreshTopup)refreshTopup.addEventListener("click",loadTopupHistory);
  document.getElementById("x3dSpinButton").addEventListener("click",spinWheel);
