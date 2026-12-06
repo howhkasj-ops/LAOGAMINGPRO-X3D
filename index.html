@@ -14066,7 +14066,7 @@ function x2OpenTopup(){
   <section id="x3dAdminDashboardSection">
    <div class="x3d-admin-orders-head">
     <div><h3>ພາບລວມຮ້ານຄ້າ</h3><p>ສະຖິຕິຈາກ Google Sheets ຈິງ · ອັບເດດຕາມການອະນຸມັດ / ປະຕິເສດ</p></div>
-    <button type="button" class="x3d-admin-refresh" onclick="refreshX3DAdminDashboard()">↻ ໂຫຼດໃໝ່</button>
+    <div class="x3d-admin-dashboard-actions"><button type="button" class="x3d-admin-refresh x3d-admin-open-topups" onclick="switchX3DAdminTab('topups',document.querySelector('.x3d-admin-tabs [data-admin-tab=topups]'))">💳 ອະນຸມັດເງິນ</button><button type="button" class="x3d-admin-refresh" onclick="refreshX3DAdminDashboard()">↻ ໂຫຼດໃໝ່</button></div>
    </div>
    <div class="x3d-dashboard-cards">
     <article class="x3d-dashboard-card sales"><span>💰 ຍອດຂາຍລວມ (ອະນຸມັດແລ້ວ)</span><b id="x3dDashSalesAmount">0 ₭</b><small id="x3dDashSoldCount">ຂາຍອອກ 0 ລາຍການ</small></article>
@@ -21149,6 +21149,8 @@ function ensureAdminPanels(){
  #productImageAdminModal .x3d-admin-tabs{position:sticky;top:72px;z-index:4;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px!important;margin:0!important;padding:10px!important;border-radius:0!important;background:#f0f7ff!important}
  #productImageAdminModal .x3d-admin-tabs button{min-width:0!important;padding:9px 6px!important;white-space:normal!important;line-height:1.35!important;font-size:12px!important;border:1px solid #e0ebf7!important;background:#fff!important;border-radius:12px!important}
  #productImageAdminModal .x3d-admin-tabs button.active{background:#087cff!important;color:#fff!important;border-color:#087cff!important;box-shadow:0 5px 14px #087cff22!important}
+ #productImageAdminModal .x3d-admin-dashboard-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ #productImageAdminModal .x3d-admin-open-topups{background:#087cff!important;color:#fff!important;border-color:#087cff!important;font-weight:900}
  .x3d-admin-workspace{padding:20px!important;background:#f7fbff!important;min-height:300px}
  .x3d-admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
  .x3d-admin-section-head h3,.x3d-admin-settings-card h3{margin:0;color:#173e63;font-size:19px;font-weight:900}
