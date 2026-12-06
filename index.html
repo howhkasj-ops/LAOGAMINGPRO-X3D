@@ -20859,6 +20859,17 @@ html, body {
 .x3d-record b{display:block;font-size:13px;overflow-wrap:anywhere}
 .x3d-record small{display:block;margin-top:4px;color:#8092a5;font-size:10px}
 .x3d-record-amount{font-weight:950;color:#087cff;white-space:nowrap}
+.x3d-topup-history-card{width:min(100%,1040px);margin:0 auto 18px;border:1px solid #d9e2ef;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 8px 28px rgba(24,55,95,.055);color:#102d5b}
+.x3d-topup-history-hero{min-height:220px;padding:28px 18px 22px;text-align:center;background:radial-gradient(ellipse at 50% 20%,#fff0d9 0, #fffaf3 48%,#fff 100%)}
+.x3d-topup-history-symbol{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:900;color:#fff;background:#ee9a16;box-shadow:0 0 0 8px rgba(238,154,22,.12),0 0 0 15px rgba(238,154,22,.06)}
+.x3d-topup-history-card.approved .x3d-topup-history-hero{background:radial-gradient(ellipse at 50% 20%,#e1f8ed 0,#f6fffa 52%,#fff 100%)}
+.x3d-topup-history-card.approved .x3d-topup-history-symbol{background:#16b875;box-shadow:0 0 0 8px rgba(22,184,117,.12),0 0 0 15px rgba(22,184,117,.06)}
+.x3d-topup-history-card.rejected .x3d-topup-history-hero{background:radial-gradient(ellipse at 50% 20%,#ffe8e8 0,#fff8f8 52%,#fff 100%)}
+.x3d-topup-history-card.rejected .x3d-topup-history-symbol{background:#e05252;box-shadow:0 0 0 8px rgba(224,82,82,.12),0 0 0 15px rgba(224,82,82,.06)}
+.x3d-topup-history-hero h3{margin:8px 0;color:#0879d7;font-size:20px}.x3d-topup-history-hero p{margin:5px auto;color:#7184a2;font-size:13px;max-width:560px;line-height:1.7}.x3d-topup-history-timer{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:30px;background:#fff0d7;color:#d8880b;font-size:12px;font-weight:800}.x3d-topup-history-card.approved .x3d-topup-history-timer{background:#e3f8ed;color:#13975f}.x3d-topup-history-card.rejected .x3d-topup-history-timer{background:#ffeded;color:#d33f3f}
+.x3d-topup-steps{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 24px 18px;position:relative}.x3d-topup-steps:before{content:"";position:absolute;top:27px;left:16.5%;right:16.5%;height:2px;background:#d7e2f2}.x3d-topup-step{position:relative;z-index:1;display:flex;align-items:center;flex-direction:column;gap:7px;text-align:center;color:#8798b1;font-size:11px}.x3d-topup-step i{width:29px;height:29px;border:2px solid #d5dfef;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;color:#7f91ad}.x3d-topup-step.done i{background:#18b778;border-color:#18b778;color:#fff}.x3d-topup-step.current i{border-color:#ee9a16;color:#d98a0c}.x3d-topup-step.done{color:#557b6b}.x3d-topup-history-details{margin:0 18px;padding:12px 0;border-top:1px dashed #d8e0ec;border-bottom:1px dashed #d8e0ec}.x3d-topup-history-details>div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;font-size:12px}.x3d-topup-history-details span{color:#8292aa}.x3d-topup-history-details b{text-align:right;overflow-wrap:anywhere;color:#102d5b}.x3d-topup-history-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 18px}.x3d-topup-history-actions button{min-height:42px;border:1px solid #d5dfed;border-radius:12px;background:#fff;color:#173967;font-weight:750;cursor:pointer}.x3d-topup-history-actions button:last-child{background:#edf5ff;border-color:#d4e6ff;color:#0879d7}.x3d-topup-history-actions button.cancel{background:#fff;border-color:#f0caca;color:#d64b4b}
+@media(max-width:560px){.x3d-topup-history-hero{min-height:190px;padding:24px 14px}.x3d-topup-history-hero h3{font-size:17px}.x3d-topup-steps{padding:12px 8px 16px}.x3d-topup-step{font-size:10px}.x3d-topup-history-details{margin:0 12px}.x3d-topup-history-actions{padding:12px;gap:8px}}
+
 .x3d-state{padding:5px 9px;border-radius:30px;font-size:10px;font-weight:900;background:#fff4d8;color:#946200}
 .x3d-state.approved,.x3d-state.win{background:#e7f9ef;color:#13834c}
 .x3d-state.rejected,.x3d-state.no_prize{background:#fff0f0;color:#c13d4a}
@@ -20882,8 +20893,12 @@ html, body {
 .x3d-admin-mini-list{display:grid;gap:8px;margin-top:14px}
 .x3d-admin-mini-item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px;border:1px solid #e1edf8;border-radius:11px;background:#f8fbff;font-size:11px}
 .x3d-admin-mini-item button{border:1px solid #ffd1d5;border-radius:9px;padding:7px 10px;color:#c43a49;background:#fff;font-weight:850;cursor:pointer}
-#x3dWalletHeaderButton{display:none;align-items:center;gap:7px;border:1px solid #cfe7ff;border-radius:13px;padding:9px 12px;background:#eaf5ff;color:#087cff;font-weight:950;cursor:pointer}
+#x3dWalletHeaderButton{display:none;align-items:center;justify-content:center;gap:7px;min-height:38px;border:1px solid #d7e6ff;border-radius:16px;padding:7px 12px;background:#eaf1ff;color:#153d78;font-size:13px;font-weight:900;line-height:1;white-space:nowrap;box-shadow:0 2px 7px rgba(31,83,160,.06);cursor:pointer}
+#x3dWalletHeaderButton .x3d-ui-icon{width:16px;height:16px;vertical-align:middle;stroke-width:1.9}
+#x3dWalletHeaderButton span{font-variant-numeric:tabular-nums}
 body.auth-signed-in #x3dWalletHeaderButton{display:inline-flex}
+.header .x2-mobile-auth #x3dMobileWalletButton{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 11px;border:1px solid #d7e6ff;border-radius:15px;background:#eaf1ff;color:#153d78;font-size:13px;font-weight:900;line-height:1}
+#x3dMobileWalletButton .x3d-ui-icon{width:16px;height:16px;vertical-align:middle}
 @media(max-width:760px){.x3d-wallet-hero{grid-template-columns:1fr}.x3d-wallet-card,.x3d-wheel-card{padding:16px}.x3d-wheel-stage{min-height:290px}.x3d-wheel-prizes{grid-template-columns:repeat(2,minmax(0,1fr))}.x3d-wallet-page,.x3d-wheel-page{width:calc(100% - 20px);margin-top:14px}}
 @media(max-width:420px){.x3d-record{align-items:flex-start}.x3d-wallet-quick{grid-template-columns:repeat(3,1fr)}.x3d-wheel-admin{grid-template-columns:1fr}.x3d-wheel-admin .wide{grid-column:auto}}
 </style>
@@ -20961,12 +20976,12 @@ function addMenuItems(){
 function addHeaderWallet(){
  const nav=document.querySelector(".header .nav");
  if(nav&&!document.getElementById("x3dWalletHeaderButton")){
-  const b=document.createElement("button");b.id="x3dWalletHeaderButton";b.type="button";b.innerHTML="▣ <span id='x3dHeaderBalance'>0 ₭</span>";b.onclick=openWallet;
+  const b=document.createElement("button");b.id="x3dWalletHeaderButton";b.type="button";b.innerHTML=iconSvg("wallet")+" <span id='x3dHeaderBalance'>₭0</span>";b.setAttribute("aria-label","Wallet balance");b.onclick=openWallet;
   const profile=document.getElementById("profileNav");if(profile)profile.before(b);else nav.appendChild(b);
  }
  const auth=document.querySelector(".header .x2-mobile-auth");
  if(auth&&!document.getElementById("x3dMobileWalletButton")){
-  const m=document.createElement("button");m.id="x3dMobileWalletButton";m.type="button";m.className="x2-profile";m.style.display="none";m.innerHTML="▣ <span id='x3dMobileBalance'>0 ₭</span>";m.onclick=openWallet;auth.appendChild(m);
+  const m=document.createElement("button");m.id="x3dMobileWalletButton";m.type="button";m.className="x2-profile";m.style.display="none";m.innerHTML=iconSvg("wallet")+" <span id='x3dMobileBalance'>₭0</span>";m.setAttribute("aria-label","Wallet balance");m.onclick=openWallet;auth.appendChild(m);
  }
 }
 function addProfileAdminEntry(){
@@ -20983,7 +20998,7 @@ function addProfileAdminEntry(){
 }
 async function refreshHeaderBalance(){
  if(!token())return;
- try{const d=await call("getWalletData",{});const h=document.getElementById("x3dHeaderBalance");if(h)h.textContent=money(d.balance);}
+ try{const d=await call("getWalletData",{});const h=document.getElementById("x3dHeaderBalance");if(h)h.textContent="₭"+money(d.balance);}
  catch(e){console.warn("Wallet balance unavailable",e);}
 }
 function requireLogin(){if(!token()){if(typeof openLogin==="function")openLogin();return false;}return true;}
@@ -20991,7 +21006,7 @@ function openWallet(){if(!requireLogin())return;closeShopMenu&&closeShopMenu();s
 function openWheel(){if(!requireLogin())return;closeShopMenu&&closeShopMenu();showPage("luckyWheelPage");loadWheelConfig();}
 async function loadWalletData(){
  const msg=document.getElementById("x3dTopupMessage");if(msg)msg.textContent="ກຳລັງໂຫຼດ...";
- try{const d=await call("getWalletData",{});document.getElementById("x3dWalletBalance").textContent=money(d.balance);const h=document.getElementById("x3dHeaderBalance");if(h)h.textContent=money(d.balance);const mh=document.getElementById("x3dMobileBalance");if(mh)mh.textContent=money(d.balance);
+ try{const d=await call("getWalletData",{});document.getElementById("x3dWalletBalance").textContent=money(d.balance);const h=document.getElementById("x3dHeaderBalance");if(h)h.textContent="₭"+money(d.balance);const mh=document.getElementById("x3dMobileBalance");if(mh)mh.textContent="₭"+money(d.balance);
  const spinBox=document.getElementById("x3dProfileSpinHistory");if(spinBox)spinBox.innerHTML=(d.spins||[]).map(s=>`<article class="x3d-record"><div><b>${esc(s.prizeName||"ບໍ່ໄດ້ລາງວັນ")}</b><small>${esc(s.createdAt||"")} · ${esc(s.spinId||"")}</small></div><span class="x3d-state ${esc(s.result)}">${s.result==="win"?"ຊະນະ":"ບໍ່ຊະນະ"}</span></article>`).join("")||"ຍັງບໍ່ມີປະຫວັດສຸ່ມ";
  if(msg)msg.textContent="";
  }catch(e){if(msg)msg.textContent="ບໍ່ສາມາດໂຫຼດ Wallet ໄດ້: "+e.message;}
@@ -21152,11 +21167,20 @@ async function openWalletWheelAdmin(){
  setTimeout(()=>{const b=document.querySelector('.x3d-admin-tabs [data-admin-tab="topups"]');switchX3DAdminTab("topups",b);},80);
 }
 async function loadAdminWalletWheel(){
- try{const t=await call("adminGetWalletTopups",{});const list=document.getElementById("x3dAdminTopups");list.innerHTML=(t.topups||[]).map(x=>`<article class="x3d-admin-mini-item"><div><b>${esc(x.customerName||x.email)} · ${money(x.amount)}</b><small style="display:block;color:#8092a5">${esc(x.topupId)} · ${esc(x.createdAt)} · ${esc(x.status)}</small>${x.slipUrl?`<a href="${esc(x.slipUrl)}" target="_blank" rel="noopener">ເບິ່ງ Slip</a>`:""}</div>${x.status==="pending"?`<div style="display:flex;gap:5px"><button onclick="x3dReviewTopup('${esc(x.topupId)}','approved')">ອະນຸມັດ</button><button onclick="x3dReviewTopup('${esc(x.topupId)}','rejected')">ປະຕິເສດ</button></div>`:`<span class="x3d-state ${esc(x.status)}">${esc(x.status)}</span>`}</article>`).join("")||"ບໍ່ມີລາຍການເຕີມເງິນ";
- const p=await call("adminGetWheelPrizes",{});document.getElementById("x3dAdminWheelCost").value=p.cost;document.getElementById("x3dAdminWheelEnabled").value=String(p.enabled);
- const tc=await apiRequest("getTopupConfig",{},"GET");document.getElementById("x3dTopupBankNameAdmin").value=tc.bankName||"";document.getElementById("x3dTopupAccountNameAdmin").value=tc.accountName||"";document.getElementById("x3dTopupAccountNumberAdmin").value=tc.accountNumber||"";document.getElementById("x3dTopupQrAdmin").value=tc.qrImageUrl||"";document.getElementById("x3dTopupInstructionsAdmin").value=tc.instructions||"";
- const pl=document.getElementById("x3dAdminPrizeList");pl.innerHTML=(p.prizes||[]).map(x=>`<article class="x3d-admin-mini-item"><div><b>${esc(x.name)}</b><small style="display:block;color:#8092a5">ຄົງເຫຼືອ ${x.stock} · weight ${x.weight} · ການັນຕີ ${x.guaranteeAfter||"ບໍ່ກຳນົດ"} ຄັ້ງ · ${x.active?"ເປີດ":"ປິດ"}</small></div><button onclick="x3dDeletePrize('${esc(x.prizeId)}')">ປິດລາງວັນ</button></article>`).join("")||"ຍັງບໍ່ມີລາງວັນ";
- }catch(e){alert("Admin load error: "+e.message);}
+ const list=document.getElementById("x3dAdminTopups");
+ if(list)list.innerHTML='<div class="x3d-admin-mini-item">ກຳລັງໂຫຼດຄຳຂໍ...</div>';
+ try{
+  const overview=await call("adminGetWalletWheelOverview",{});
+  if(list)list.innerHTML=(overview.topups||[]).map(x=>`<article class="x3d-admin-mini-item"><div><b>${esc(x.customerName||x.email)} · ${money(x.amount)}</b><small style="display:block;color:#8092a5">${esc(x.topupId)} · ${esc(x.createdAt)} · ${esc(x.status)}</small>${x.slipUrl?`<a href="${esc(x.slipUrl)}" target="_blank" rel="noopener">ເບິ່ງ Slip</a>`:""}</div>${x.status==="pending"?`<div style="display:flex;gap:5px"><button onclick="x3dReviewTopup('${esc(x.topupId)}','approved')">ອະນຸມັດ</button><button onclick="x3dReviewTopup('${esc(x.topupId)}','rejected')">ປະຕິເສດ</button></div>`:`<span class="x3d-state ${esc(x.status)}">${esc(x.status)}</span>`}</article>`).join("")||"ບໍ່ມີລາຍການເຕີມເງິນ";
+  const p=overview.wheel||{};
+  const cost=document.getElementById("x3dAdminWheelCost"),enabled=document.getElementById("x3dAdminWheelEnabled");
+  if(cost)cost.value=p.cost||0;if(enabled)enabled.value=String(!!p.enabled);
+  const tc=overview.topupConfig||{};
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.value=value||"";};
+  set("x3dTopupBankNameAdmin",tc.bankName);set("x3dTopupAccountNameAdmin",tc.accountName);set("x3dTopupAccountNumberAdmin",tc.accountNumber);set("x3dTopupQrAdmin",tc.qrImageUrl);set("x3dTopupInstructionsAdmin",tc.instructions);
+  const pl=document.getElementById("x3dAdminPrizeList");
+  if(pl)pl.innerHTML=(p.prizes||[]).map(x=>`<article class="x3d-admin-mini-item"><div><b>${esc(x.name)}</b><small style="display:block;color:#8092a5">ຄົງເຫຼືອ ${x.stock} · weight ${x.weight} · ການັນຕີ ${x.guaranteeAfter||"ບໍ່ກຳນົດ"} ຄັ້ງ · ${x.active?"ເປີດ":"ປິດ"}</small></div><button onclick="x3dDeletePrize('${esc(x.prizeId)}')">ປິດລາງວັນ</button></article>`).join("")||"ຍັງບໍ່ມີລາງວັນ";
+ }catch(e){if(list)list.innerHTML='<div class="x3d-admin-mini-item">ໂຫຼດຂໍ້ມູນບໍ່ສຳເລັດ: '+esc(e.message)+'</div>';console.error("Admin load error:",e);}
 }
 window.x3dReviewTopup=async function(id,decision){if(!confirm(decision==="approved"?"ຢືນຢັນອະນຸມັດເງິນ?":"ຢືນຢັນປະຕິເສດ?"))return;try{await call(decision==="approved"?"adminApproveWalletTopup":"adminRejectWalletTopup",{topupId:id,reason:"Rejected by administrator"});await loadAdminWalletWheel();}catch(e){alert(e.message);}};
 window.x3dDeletePrize=async function(id){if(!confirm("ປິດລາງວັນນີ້?"))return;try{await call("adminDeleteWheelPrize",{prizeId:id});await loadAdminWalletWheel();}catch(e){alert(e.message);}};
@@ -21184,19 +21208,54 @@ async function saveTopupSettings(){
 }
 
 let topupHistoryPoll=null;
-function openTopupHistory(){if(!requireLogin())return;closeShopMenu&&closeShopMenu();showPage("topupHistoryPage");loadTopupHistory();if(topupHistoryPoll)clearInterval(topupHistoryPoll);topupHistoryPoll=setInterval(()=>{const page=document.getElementById("topupHistoryPage");if(page&&page.classList.contains("active"))loadTopupHistory();},15000);}
+let topupHistoryBusy=false;
+function openTopupHistory(){
+ if(!requireLogin())return;
+ closeShopMenu&&closeShopMenu();showPage("topupHistoryPage");
+ loadTopupHistory(true);
+ if(topupHistoryPoll)clearInterval(topupHistoryPoll);
+ topupHistoryPoll=setInterval(()=>{const page=document.getElementById("topupHistoryPage");if(page&&page.classList.contains("active"))loadTopupHistory(false);else{clearInterval(topupHistoryPoll);topupHistoryPoll=null;}},20000);
+}
 function topupStatusLabel(x){
  if(x.status==="approved")return "ເຕີມເງິນສຳເລັດ";
  if(x.status==="rejected")return "ຖືກປະຕິເສດ";
  const created=Date.parse(x.createdAt||"");const elapsed=Number.isFinite(created)?Math.max(0,Date.now()-created):0;const left=Math.max(0,15*60*1000-elapsed);
- if(left>0){const m=Math.floor(left/60000),sec=Math.floor((left%60000)/1000);return "ລໍຖ້າ Admin ອະນຸມັດ · "+String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");}
- return "ລໍຖ້າ Admin ອະນຸມັດ · ເກີນ 15 ນາທີ";
+ if(left>0){const m=Math.floor(left/60000),sec=Math.floor((left%60000)/1000);return "ກຳລັງລໍຖ້າກວດສອບ · "+String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");}
+ return "ກຳລັງລໍຖ້າ Admin ກວດສອບ";
 }
-async function loadTopupHistory(){
- const list=document.getElementById("x3dTopupHistory");if(!list)return;
- list.innerHTML='<div class="x3d-record">ກຳລັງໂຫຼດປະຫວັດ...</div>';
- try{const d=await call("getWalletData",{});const header=document.getElementById("x3dHeaderBalance"),walletBalance=document.getElementById("x3dWalletBalance"),mobile=document.getElementById("x3dMobileBalance");if(header)header.textContent=money(d.balance);if(walletBalance)walletBalance.textContent=money(d.balance);if(mobile)mobile.textContent=money(d.balance);list.innerHTML=(d.topups||[]).map(x=>`<article class="x3d-record"><div><b>${money(x.amount)}</b><small>${esc(x.createdAt||"")} · ${esc(x.topupId||"")}</small></div><span class="x3d-state ${esc(x.status)}">${topupStatusLabel(x)}</span></article>`).join("")||'<div class="x3d-record">ຍັງບໍ່ມີປະຫວັດເຕີມເງິນ</div>';}
- catch(e){list.innerHTML='<div class="x3d-record">ໂຫຼດປະຫວັດບໍ່ສຳເລັດ: '+esc(e.message)+'</div>';}
+function renderTopupHistoryCard(x){
+ const status=String(x.status||"pending").toLowerCase();
+ const rejected=status==="rejected"||status==="cancelled",cancelled=status==="cancelled",approved=status==="approved";
+ const step= rejected?2:(approved?3:2);
+ const created=Date.parse(x.createdAt||"");
+ const date=Number.isFinite(created)?new Date(created).toLocaleString("en-GB",{timeZone:"Asia/Vientiane",hour12:false}):(x.createdAt||"-");
+ const title=cancelled?"ທ່ານຍົກເລີກຄຳຂໍແລ້ວ":(rejected?"ຄຳຂໍເຕີມເງິນຖືກປະຕິເສດ":(approved?"ເຕີມເງິນສຳເລັດ":"ກຳລັງລໍຖ້າແອັດມິນກວດສອບ"));
+ const desc=cancelled?"ຄຳຂໍນີ້ຖືກຍົກເລີກ ແລະຍັງບໍ່ມີການເພີ່ມເງິນ":(rejected?(x.rejectReason||"ກະລຸນາຕິດຕໍ່ Admin ຖ້າຕ້ອງການສອບຖາມ"):approved?"ລະບົບເພີ່ມເງິນເຂົ້າ Wallet ຂອງທ່ານແລ້ວ":"ທ່ານສົ່ງຄຳຂໍສຳເລັດແລ້ວ ກະລຸນາລໍຖ້າການກວດສອບ");
+ const cls=rejected?"rejected":approved?"approved":"pending";
+ return `<article class="x3d-topup-history-card ${cls}">
+  <section class="x3d-topup-history-hero"><div class="x3d-topup-history-symbol">${rejected?"×":approved?"✓":"⌛"}</div><h3>${title}</h3><p>${desc}</p><span class="x3d-topup-history-timer">${topupStatusLabel(x)}</span></section>
+  <div class="x3d-topup-steps"><div class="x3d-topup-step done"><i>✓</i><span>ສົ່ງຄຳຂໍແລ້ວ</span></div><div class="x3d-topup-step ${step>=2?"current":""} ${approved?"done":""}"><i>${approved?"✓":"2"}</i><span>ແອັດມິນກວດສອບ</span></div><div class="x3d-topup-step ${approved?"done":""}"><i>${approved?"✓":"3"}</i><span>ເງິນເຂົ້າ Wallet</span></div></div>
+  <div class="x3d-topup-history-details"><div><span>ຍອດເຕີມເງິນ</span><b>${money(x.amount)}</b></div><div><span>ເລກທີຄຳຂໍ</span><b>${esc(x.topupId||"-")}</b></div><div><span>ເວລາສົ່ງຄຳຂໍ</span><b>${esc(date)}</b></div>${rejected?`<div><span>ເຫດຜົນ</span><b>${esc(x.rejectReason||"-")}</b></div>`:""}</div>
+  <div class="x3d-topup-history-actions"><button type="button" onclick="showPage('home')">ກັບໜ້າຫຼັກ</button><button type="button" onclick="openContact()">ຕິດຕໍ່ແອັດມິນ</button>${status==="pending"?`<button type="button" class="cancel" onclick="cancelTopupRequest('${esc(x.topupId||"")}')">ຍົກເລີກຄຳຂໍ</button>`:`<button type="button" onclick="openWallet()">ເຕີມເງິນອີກ</button>`}</div>
+ </article>`;
+}
+async function cancelTopupRequest(id){
+ if(!id||!confirm("ຢືນຢັນຍົກເລີກຄຳຂໍເຕີມເງິນນີ້ບໍ?"))return;
+ try{await call("cancelWalletTopup",{topupId:id});await loadTopupHistory(true);}
+ catch(e){alert("ຍົກເລີກບໍ່ສຳເລັດ: "+(e.message||e));}
+}
+window.cancelTopupRequest=cancelTopupRequest;
+async function loadTopupHistory(showLoading){
+ const list=document.getElementById("x3dTopupHistory");if(!list||topupHistoryBusy)return;
+ topupHistoryBusy=true;
+ if(showLoading)list.innerHTML='<div class="x3d-record">ກຳລັງໂຫຼດປະຫວັດ...</div>';
+ try{
+  const d=await call("getWalletTopupHistory",{});
+  const header=document.getElementById("x3dHeaderBalance"),walletBalance=document.getElementById("x3dWalletBalance"),mobile=document.getElementById("x3dMobileBalance");
+  if(header)header.textContent="₭"+money(d.balance);if(walletBalance)walletBalance.textContent=money(d.balance);if(mobile)mobile.textContent="₭"+money(d.balance);
+  list.innerHTML=(d.topups||[]).map(renderTopupHistoryCard).join("")||'<div class="x3d-record">ຍັງບໍ່ມີປະຫວັດເຕີມເງິນ</div>';
+ }catch(e){if(showLoading||!list.children.length)list.innerHTML='<div class="x3d-record">ໂຫຼດປະຫວັດບໍ່ສຳເລັດ: '+esc(e.message)+'</div>';else console.warn("Top-up history refresh failed",e);}
+ finally{topupHistoryBusy=false;}
 }
 
 function bind(){
