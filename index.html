@@ -20951,3 +20951,82 @@ html, body {
 .admin-product-grid{gap:17px!important}
 @media(max-width:600px){.product-image-admin-card{padding:18px 13px!important}.x3d-admin-tabs button{flex-basis:100px!important;font-size:11px!important}}
 </style>
+
+<!-- Helper-file products only: premium Product Detail / Order UI. Game-ID product details remain unchanged. -->
+<style id="laogaming-helper-file-detail-premium-v3">
+#detailModal:has(.helper-detail-marketplace){padding:clamp(10px,2.5vw,28px)!important;background:rgba(9,31,58,.48)!important;backdrop-filter:blur(8px)!important}
+#detailModal:has(.helper-detail-marketplace) .modal-box{width:min(100%,1160px)!important;max-width:1160px!important;max-height:min(94vh,1000px)!important;overflow:hidden!important;border:1px solid #dce9f8!important;border-radius:25px!important;background:#fff!important;box-shadow:0 28px 90px rgba(7,34,74,.24)!important}
+#detailModal:has(.helper-detail-marketplace) .modal-body{padding:0!important;max-height:calc(94vh - 58px)!important;overflow-y:auto!important;background:#fff!important}
+#detailModal:has(.helper-detail-marketplace) .modal-header{background:#fff!important;border-bottom:1px solid #edf2f8!important}
+#detailModal:has(.helper-detail-marketplace) .detail-marketplace{padding:clamp(14px,2.6vw,28px)!important;background:#fff!important;color:#101828!important}
+#detailModal:has(.helper-detail-marketplace) .detail-layout{display:grid!important;grid-template-columns:minmax(0,1.03fr) minmax(360px,.97fr)!important;gap:clamp(18px,3vw,34px)!important;align-items:start!important}
+#detailModal:has(.helper-detail-marketplace) .detail-media{position:sticky!important;top:10px!important;min-width:0!important;padding:0!important}
+#detailModal:has(.helper-detail-marketplace) .detail-main-image{height:clamp(300px,44vw,540px)!important;min-height:280px!important;border:1px solid #e3edf8!important;border-radius:22px!important;background:#f4f8fc!important;overflow:hidden!important;box-shadow:0 12px 34px rgba(15,45,80,.08)!important}
+#detailModal:has(.helper-detail-marketplace) .detail-main-image img{width:100%!important;height:100%!important;object-fit:contain!important}
+#detailModal:has(.helper-detail-marketplace) .detail-side{min-width:0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+#detailModal:has(.helper-detail-marketplace) .detail-breadcrumb{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:7px!important;color:#8492a6!important;font-size:11px!important}
+#detailModal:has(.helper-detail-marketplace) .detail-breadcrumb a{color:#087cff!important;text-decoration:none!important}
+#detailModal:has(.helper-detail-marketplace) .detail-name{margin:0!important;color:#111827!important;font-size:clamp(22px,2.5vw,30px)!important;line-height:1.35!important;font-weight:950!important;letter-spacing:-.35px!important}
+#detailModal:has(.helper-detail-marketplace) .detail-price{margin:0!important;color:#087cff!important;font-size:clamp(25px,3vw,34px)!important;font-weight:950!important;line-height:1.25!important}
+#detailModal:has(.helper-detail-marketplace) .detail-stock{align-self:flex-start!important;padding:7px 12px!important;border:1px solid #ccebd8!important;border-radius:999px!important;background:#f0fbf4!important;color:#16834e!important;font-size:12px!important;font-weight:800!important}
+#detailModal:has(.helper-detail-marketplace) .detail-stock.sold{border-color:#f3d0d0!important;background:#fff5f5!important;color:#c33!important}
+#detailModal:has(.helper-detail-marketplace) .detail-features-panel,#detailModal:has(.helper-detail-marketplace) .helper-package-panel{margin:0!important;padding:16px!important;border:1px solid #e5edf7!important;border-radius:18px!important;background:#fff!important;box-shadow:0 7px 24px rgba(16,45,80,.045)!important}
+#detailModal:has(.helper-detail-marketplace) .detail-features-title{color:#111827!important;font-size:15px!important;font-weight:900!important}
+#detailModal:has(.helper-detail-marketplace) .detail-features-subtitle{color:#8996a8!important;font-size:11px!important}
+#detailModal:has(.helper-detail-marketplace) .detail-features-grid{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;margin-top:13px!important}
+#detailModal:has(.helper-detail-marketplace) .detail-feature-card{display:flex!important;align-items:flex-start!important;gap:10px!important;padding:10px 12px!important;border:1px solid #edf2f8!important;border-radius:12px!important;background:#f8fbff!important;color:#253247!important}
+#detailModal:has(.helper-detail-marketplace) .detail-feature-text{color:#253247!important;font-size:13px!important;line-height:1.65!important}
+#detailModal:has(.helper-detail-marketplace) .detail-quantity-control{width:100%!important;min-height:66px!important;margin:0!important;padding:10px 14px!important;border:1px solid #e1eaf5!important;border-radius:16px!important;background:#fff!important;box-shadow:0 5px 18px rgba(16,45,80,.035)!important}
+#detailModal:has(.helper-detail-marketplace) .detail-quantity-label{color:#182538!important;font-size:14px!important;font-weight:850!important}
+#detailModal:has(.helper-detail-marketplace) .detail-quantity-stepper{gap:14px!important}
+#detailModal:has(.helper-detail-marketplace) .detail-quantity-btn{width:40px!important;height:40px!important;border:1px solid #d9e8fa!important;background:#edf5ff!important;color:#087cff!important;font-size:22px!important;font-weight:900!important;transition:.18s ease!important}
+#detailModal:has(.helper-detail-marketplace) .detail-quantity-btn:not(:disabled):hover{background:#087cff!important;color:#fff!important;transform:translateY(-1px)!important}
+#detailModal:has(.helper-detail-marketplace) .detail-quantity-value{min-width:24px!important;color:#101828!important;font-size:19px!important;font-weight:950!important}
+#detailModal:has(.helper-detail-marketplace) .x3d-standard-order-summary{padding:16px!important;border:1px solid #d9eaff!important;border-radius:18px!important;background:linear-gradient(145deg,#f7fbff,#fff)!important;box-shadow:0 8px 24px rgba(8,124,255,.07)!important}
+#detailModal:has(.helper-detail-marketplace) .x3d-summary-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-bottom:12px!important;color:#111827!important;font-size:15px!important;font-weight:950!important}
+#detailModal:has(.helper-detail-marketplace) .x3d-summary-heading span{display:inline-flex!important;align-items:center!important;gap:8px!important}
+#detailModal:has(.helper-detail-marketplace) .x3d-summary-heading i{width:28px!important;height:28px!important;display:grid!important;place-items:center!important;border-radius:9px!important;background:#e8f3ff!important;color:#087cff!important;font-style:normal!important}
+#detailModal:has(.helper-detail-marketplace) .x3d-summary-line{display:flex!important;justify-content:space-between!important;gap:12px!important;padding:7px 0!important;color:#65748a!important;font-size:12px!important}
+#detailModal:has(.helper-detail-marketplace) .x3d-summary-line b{max-width:60%!important;color:#172338!important;text-align:right!important;font-weight:850!important;overflow-wrap:anywhere!important}
+#detailModal:has(.helper-detail-marketplace) .x3d-summary-total{margin-top:7px!important;padding-top:12px!important;border-top:1px dashed #c9def5!important;color:#172338!important;font-size:14px!important;font-weight:900!important}
+#detailModal:has(.helper-detail-marketplace) .x3d-summary-total b{color:#087cff!important;font-size:22px!important;font-weight:950!important}
+#detailModal:has(.helper-detail-marketplace) .detail-actions{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr)!important;gap:10px!important;margin:0!important}
+#detailModal:has(.helper-detail-marketplace) .detail-actions .buy-button,#detailModal:has(.helper-detail-marketplace) .detail-actions .detail-ask-button{min-height:54px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;padding:12px 14px!important;border-radius:15px!important;font-family:inherit!important;font-size:13px!important;font-weight:900!important;text-decoration:none!important;transition:.18s ease!important}
+#detailModal:has(.helper-detail-marketplace) .detail-actions .buy-button{border:0!important;background:linear-gradient(135deg,#087cff,#159cff)!important;color:#fff!important;box-shadow:0 9px 22px rgba(8,124,255,.2)!important}
+#detailModal:has(.helper-detail-marketplace) .detail-actions .buy-button:not(:disabled):hover{transform:translateY(-2px)!important;box-shadow:0 13px 28px rgba(8,124,255,.27)!important}
+#detailModal:has(.helper-detail-marketplace) .detail-actions .detail-ask-button{border:1px solid #cfe3fa!important;background:#f5faff!important;color:#086bdc!important}
+#detailModal:has(.helper-detail-marketplace) .detail-actions .detail-ask-button:hover{background:#eaf4ff!important;transform:translateY(-1px)!important}
+#detailModal:has(.helper-detail-marketplace) .helper-page-heading{margin:0!important;color:#111827!important}
+#detailModal:has(.helper-detail-marketplace) .helper-page-heading strong{font-size:21px!important;font-weight:950!important}
+#detailModal:has(.helper-detail-marketplace) .helper-package-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#detailModal:has(.helper-detail-marketplace) .helper-package-option{min-width:0!important;min-height:126px!important;padding:14px 12px!important;border:1px solid #dce7f5!important;border-radius:16px!important;background:#f7faff!important;color:#182538!important;box-shadow:none!important;text-align:left!important;transition:.18s ease!important}
+#detailModal:has(.helper-detail-marketplace) .helper-package-option strong{font-size:15px!important;font-weight:950!important}
+#detailModal:has(.helper-detail-marketplace) .helper-package-option b{color:#087cff!important;font-size:16px!important;font-weight:950!important}
+#detailModal:has(.helper-detail-marketplace) .helper-package-option small{color:#718096!important}
+#detailModal:has(.helper-detail-marketplace) .helper-package-option.selected{border:2px solid #087cff!important;background:#edf6ff!important;box-shadow:0 7px 18px rgba(8,124,255,.10)!important}
+#detailModal:has(.helper-detail-marketplace) .helper-package-option:disabled{opacity:.48!important;cursor:not-allowed!important}
+#detailModal:has(.helper-detail-marketplace) .helper-total-panel{margin:0!important;padding:17px!important;border:0!important;border-radius:18px!important;background:linear-gradient(140deg,#0868ed,#087cff 65%,#20a5ff)!important;color:#fff!important;box-shadow:0 12px 26px rgba(8,92,240,.16)!important}
+#detailModal:has(.helper-detail-marketplace) .helper-total-label{color:#dcecff!important;font-size:12px!important;font-weight:800!important}
+#detailModal:has(.helper-detail-marketplace) .helper-total-price{color:#fff!important;font-size:34px!important;font-weight:950!important}
+#detailModal:has(.helper-detail-marketplace) .helper-total-row{color:#e9f3ff!important}
+#detailModal:has(.helper-detail-marketplace) .helper-total-row b{color:#fff!important}
+@media(max-width:850px){
+ #detailModal:has(.helper-detail-marketplace) .modal-box{width:min(100%,700px)!important;max-height:94vh!important;border-radius:20px!important}
+ #detailModal:has(.helper-detail-marketplace) .detail-layout{grid-template-columns:minmax(0,1fr)!important;gap:17px!important}
+ #detailModal:has(.helper-detail-marketplace) .detail-media{position:relative!important;top:auto!important}
+ #detailModal:has(.helper-detail-marketplace) .detail-main-image{height:clamp(220px,58vw,390px)!important;min-height:220px!important}
+ #detailModal:has(.helper-detail-marketplace) .detail-side{gap:12px!important}
+}
+@media(max-width:520px){
+ #detailModal:has(.helper-detail-marketplace){padding:6px!important}
+ #detailModal:has(.helper-detail-marketplace) .modal-box{width:100%!important;max-height:96vh!important;border-radius:17px!important}
+ #detailModal:has(.helper-detail-marketplace) .modal-body{max-height:calc(96vh - 48px)!important}
+ #detailModal:has(.helper-detail-marketplace) .detail-marketplace{padding:12px!important}
+ #detailModal:has(.helper-detail-marketplace) .detail-main-image{height:245px!important;min-height:210px!important;border-radius:15px!important}
+ #detailModal:has(.helper-detail-marketplace) .detail-actions{grid-template-columns:1fr!important}
+ #detailModal:has(.helper-detail-marketplace) .detail-actions .buy-button,#detailModal:has(.helper-detail-marketplace) .detail-actions .detail-ask-button{min-height:49px!important}
+ #detailModal:has(.helper-detail-marketplace) .helper-package-options{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #detailModal:has(.helper-detail-marketplace) .helper-package-option{min-height:112px!important;padding:11px 9px!important}
+ #detailModal:has(.helper-detail-marketplace) .helper-total-price{font-size:29px!important}
+}
+</style>
