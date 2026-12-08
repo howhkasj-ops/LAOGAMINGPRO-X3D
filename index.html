@@ -6742,6 +6742,69 @@ main, .page, .page.active, .home, .shop-page, .history-page,
 .x3d-dashboard-product-card{margin-top:16px}
 @media(max-width:650px){.x3d-dashboard-product-table th,.x3d-dashboard-product-table td{padding:9px 8px}}
 </style>
+
+<style id="x3d-neon-category-marketplace">
+.x3d-product-sold-count{margin:2px 0 5px;color:#718399;font-size:10px;font-weight:800;}
+.product .x3d-product-sold-count{color:#66819b;}
+#homeProducts,#homeSoldProducts,#homeAvailableTitle,#homeSoldTitle{display:none!important}
+.x3d-category-showcase{margin:18px 0 34px;color:#eaf6ff}
+.x3d-showcase-heading{margin:0 0 18px;padding:15px 17px;border:1px solid rgba(37,153,255,.32);border-radius:18px;background:linear-gradient(125deg,#071326,#0b2a50 55%,#061326);box-shadow:0 12px 30px rgba(0,112,255,.14)}
+.x3d-showcase-heading>span{font-size:10px;font-weight:900;letter-spacing:2px;color:#45b9ff}
+.x3d-showcase-heading h2{margin:5px 0;color:#fff;font-size:23px;font-weight:950}
+.x3d-showcase-heading p{margin:0;color:#a9d8ff;font-size:12px}
+.x3d-category-block{margin:0 0 30px}
+.x3d-category-banner{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:128px;padding:18px 24px;border:1px solid #168fff;border-radius:17px;background:linear-gradient(110deg,#06142c,#0753a4 52%,#06142c);background-size:cover;background-position:center;color:#fff;text-align:left;overflow:hidden;box-shadow:0 8px 25px rgba(0,125,255,.19);cursor:pointer}
+.x3d-category-banner span{font-size:clamp(23px,4vw,40px);font-weight:1000;letter-spacing:1px;text-shadow:0 3px 15px #00152c}
+.x3d-category-row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 2px}
+.x3d-category-row-head h3{margin:0;color:var(--text);font-size:18px;font-weight:950}
+.x3d-category-row-head small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.x3d-view-all{flex:none;border:1px solid #168fff;border-radius:999px;padding:8px 13px;background:#edf7ff;color:#087cff;font-weight:850;cursor:pointer}
+.x3d-product-carousel{position:relative;display:flex;align-items:center;gap:7px}
+.x3d-carousel-track{display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#168fff #eaf5ff;padding:3px 2px 13px;flex:1;min-width:0}
+.x3d-carousel-card{flex:0 0 210px;width:210px;scroll-snap-align:start;margin:0!important}
+.x3d-carousel-card .product-image{height:185px!important}
+.x3d-carousel-arrow{flex:0 0 31px;width:31px;height:40px;border:1px solid #8bcfff;border-radius:11px;background:#eff8ff;color:#087cff;font-size:25px;font-weight:900;cursor:pointer}
+.x3d-category-empty,.x3d-category-loading{padding:20px;border:1px dashed #9bcfff;border-radius:14px;color:#68839c;background:#f7fcff;text-align:center}
+.x3d-shop-load-more{display:block;margin:22px auto;padding:12px 24px;border:0;border-radius:999px;background:linear-gradient(135deg,#087cff,#19a8ff);color:#fff;font-weight:900;cursor:pointer}
+.x3d-category-admin-form{display:grid;grid-template-columns:1fr 150px;gap:12px;padding:16px;border:1px solid #cdeaff;border-radius:16px;background:#f5fbff}
+.x3d-category-admin-form label{display:flex;flex-direction:column;gap:7px;color:#174b78;font-size:12px;font-weight:800}
+.x3d-category-admin-form input:not([type=checkbox]){width:100%;padding:11px;border:1px solid #b9dcf5;border-radius:10px;background:#fff;color:#142238}
+.x3d-category-file{grid-column:span 1}
+.x3d-category-file img{width:100%;max-height:100px;object-fit:cover;border-radius:9px}
+.x3d-category-active{display:flex!important;flex-direction:row!important;align-items:center}
+.x3d-category-form-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.x3d-admin-category-list{display:grid;gap:9px;margin-top:16px}
+.x3d-admin-category-row{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #d3eaff;border-radius:12px;background:#fff;flex-wrap:wrap}
+.x3d-admin-category-row>img{width:76px;height:48px;object-fit:cover;border-radius:8px;background:#eaf5ff}
+.x3d-admin-category-meta{flex:1;min-width:100px;color:#173c60}
+.x3d-admin-category-meta small{display:block;color:#718399}
+.x3d-admin-category-row button{border:1px solid #c8e4fa;border-radius:8px;background:#f1f8ff;color:#087cff;padding:7px 9px;font-weight:800;cursor:pointer}
+@media(max-width:650px){
+ .x3d-category-banner{min-height:104px;padding:14px 17px}
+ .x3d-category-row-head h3{font-size:16px}
+ .x3d-carousel-card{flex-basis:174px;width:174px}
+ .x3d-carousel-card .product-image{height:154px!important}
+ .x3d-carousel-arrow{flex-basis:26px;width:26px;height:36px}
+ .x3d-category-admin-form{grid-template-columns:1fr}
+ .x3d-category-file{grid-column:auto}
+}
+</style>
+
+
+<style id="x3d-order-notification-style">
+#x3dAdminSoundToggle{background:#eaf5ff!important;color:#087cff!important;border:1px solid #cce6ff!important}
+#x3dAdminSoundToggle.sound-enabled{background:#087cff!important;color:#fff!important;border-color:#087cff!important}
+#x3dOrderToast{
+ position:fixed;right:18px;top:90px;z-index:100900;max-width:min(390px,calc(100vw - 36px));
+ padding:15px 18px;border:1px solid #b8ddff;border-radius:16px;background:#fff;color:#12304d;
+ box-shadow:0 16px 45px rgba(8,124,255,.2);font:800 13px/1.6 Arial,"Noto Sans Lao",sans-serif;
+ opacity:0;transform:translateY(-10px);pointer-events:none;transition:.25s ease
+}
+#x3dOrderToast.show{opacity:1;transform:translateY(0)}
+#x3dOrderToast small{display:block;color:#66819c;font-weight:700;margin-top:3px}
+@media(max-width:620px){#x3dOrderToast{top:72px;right:10px;max-width:calc(100vw - 20px)}}
+</style>
+
 </head>
 
 <body>
@@ -7199,6 +7262,10 @@ stroke-width="2">
 <div id="homeAvailableTitle" class="product-row-title available-row-title">
 ສິນຄ້າທີ່ຍັງວ່າງ
 </div>
+<section id="categoryShowcase" class="x3d-category-showcase" aria-label="ໝວດໝູ່ສິນຄ້າ">
+ <div class="x3d-showcase-heading"><span>LAO GAMING MARKETPLACE</span><h2>ເລືອກໝວດໝູ່ເກມ</h2><p>ສິນຄ້າຈິງຈາກຮ້ານ · ອັບເດດຈາກລະບົບຫຼັກ</p></div>
+ <div id="x3dCategorySections" class="x3d-category-sections"><div class="x3d-category-loading">ກຳລັງໂຫຼດໝວດໝູ່...</div></div>
+</section>
 <div id="homeProducts" class="products"></div>
 
 <div id="homeSoldTitle" class="product-row-title sold-row-title">
@@ -7207,6 +7274,97 @@ stroke-width="2">
 <div id="homeSoldProducts" class="products sold-products-row"></div>
 
 </div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-grid">
+
+      <!-- BRAND -->
+      <div class="footer-brand">
+        <div class="footer-brand-top">
+          <div class="footer-logo-wrap">
+            <img
+              src="https://i.ibb.co/NgGpwtMS/ea1a5757-892f-4b28-b551-b852343e691e.jpg"
+              alt="LAO GAMING PRO X3D Logo">
+          </div>
+
+          <div>
+            <h2 class="footer-brand-name">LAO GAMING PRO X3D</h2>
+            <div class="footer-brand-tag">ຮ້ານຂາຍໄອດີເກມອອນລາຍ</div>
+          </div>
+        </div>
+
+        <p class="footer-description">
+          ເວັບໄຊທ໌ຂາຍໄອດີເກມອອນລາຍທີ່ປອດໄພແລະເຊື່ອຖືໄດ້
+          ພ້ອມບໍລິການຕັ້ງແຕ່ 10:30 ໂມງ - 23:30 ໂມງ
+        </p>
+<div class="footer-socials">
+          <a class="footer-social" href="https://www.facebook.com/share/p/1ET6scN2WD/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V10H8v3h2.3v8h3.2Z"/>
+            </svg>
+          </a>
+
+          <a class="footer-social" href="https://wa.me/8562092978004" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.2.3 11.7c0 2.1.6 4.1 1.6 5.8L.2 24l6.7-1.7a11.8 11.8 0 0 0 5.2 1.2h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6-3.5-8.2Zm-8.4 18c-1.6 0-3.2-.4-4.6-1.2l-.3-.2-4 .9 1.1-3.9-.2-.3a9.6 9.6 0 0 1-1.5-5.1c0-5.3 4.3-9.6 9.6-9.6 2.6 0 5 1 6.8 2.8a9.5 9.5 0 0 1 2.8 6.8c0 5.3-4.3 9.6-9.7 9.6Zm5.3-7.2c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.2 3.2c.2.2 2.1 3.3 5.1 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- MENU -->
+      <div class="footer-column">
+        <h3>ເມນູຫຼັກ</h3>
+        <div class="footer-links">
+          <button class="footer-link" type="button" onclick="showPage('home')">ໜ້າຫຼັກ</button>
+          <button class="footer-link" type="button" onclick="showPage('shop');setTimeout(()=>document.querySelector('.game-filter-tabs button[data-game=&quot;Free Fire&quot;]')?.click(),100)">Free Fire</button>
+          <button class="footer-link" type="button" onclick="showPage('shop');setTimeout(()=>document.querySelector('.game-filter-tabs button[data-game=&quot;Roblox&quot;]')?.click(),100)">Roblox</button>
+          <button class="footer-link" type="button" onclick="showPage('shop');setTimeout(()=>document.querySelector('.game-filter-tabs button[data-game=&quot;Mobile (MLBB)&quot;]')?.click(),100)">Mobile (MLBB)</button>
+        </div>
+      </div>
+
+      <!-- SERVICES -->
+      <div class="footer-column">
+        <h3>ບໍລິການຂອງພວກເຮົາ</h3>
+        <div class="footer-links">
+          <span class="footer-link" style="cursor:default;">ຈໍາໜ່າຍໄອດີເກມອອນລາຍ</span>
+          <span class="footer-link" style="cursor:default;">ປຶກສາກ່ອນຊື້ຟຣີຄັບ</span>
+          <span class="footer-link" style="cursor:default;">ອັບເດດສິນຄ້າທຸກມື້</span>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="footer-column">
+        <h3>ຕິດຕໍ່ພວກເຮົາ</h3>
+        <div class="footer-contact-list">
+          <div class="footer-contact-item">
+            WhatsApp
+            <strong>02092978004</strong>
+          </div>
+
+          <div class="footer-contact-item">
+            Email
+            <strong>laogamingprox3d.support@gmail.com</strong>
+          </div>
+
+          <div class="footer-contact-item">
+            ເວລາເຮັດວຽກ
+            <strong>ຮ້ານຕອບຊ້າທຸກວັນທິດ ❗️</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 LAO GAMING PRO X3D — ສະຫງວນລິຂະສິດທຸກປະການ</span>
+      <span>ຊື້ຂາຍໄອດີເກມອອນລາຍ ກະລຸນາກວດສອບບັນຊີກ່ອນຊື້</span>
+    </div>
+
+  </div>
+</footer>
 
 </section>
 
@@ -7989,96 +8147,7 @@ function updateMLSummary(){const p=ML_PACKAGES[mlSelectedIndex];document.getElem
 function confirmMLOrder(){const notice=document.getElementById('mlOrderNotice');if(!getLoggedInUser()){notice.textContent='ກະລຸນາ Login ກ່ອນ';openLogin();return}const uid=document.getElementById('mlUid').value.trim(),zone=document.getElementById('mlZone').value.trim(),p=ML_PACKAGES[mlSelectedIndex];if(!/^\d{5,20}$/.test(uid)||!/^\d{1,10}$/.test(zone)){notice.textContent='ກະລຸນາໃສ່ UID ແລະ Zone ID ໃຫ້ຖືກຕ້ອງ';return}if(!p||mlQuantities[mlSelectedIndex]<1){notice.textContent='ກະລຸນາເລືອກຈຳນວນຢ່າງໜ້ອຍ 1';return}document.getElementById('mlPayPackage').textContent=p[0]+' × '+mlQuantities[mlSelectedIndex];document.getElementById('mlPayPrice').textContent=mlMoney(p[1]*mlQuantities[mlSelectedIndex]);document.getElementById('mlPayUid').textContent=uid;document.getElementById('mlPayZone').textContent=zone;document.getElementById('mlPayQr').src=PAYMENT_QR.IBCOOL;document.getElementById('mlPaymentOverlay').classList.add('show');notice.textContent=''}
 function sendMLSlip(){const p=ML_PACKAGES[mlSelectedIndex];if(!p||!getLoggedInUser())return;const msg=`ສະບາຍດີ Admin, ຂ້ອຍຕ້ອງການເຕີມເກມ\nຊື່ເກມ: Mobile Legends GLOBAL\nຈຳນວນເພັດ / ແພັກເກດ: ${p[0]} × ${mlQuantities[mlSelectedIndex]}\nລາຄາ: ${mlMoney(p[1]*mlQuantities[mlSelectedIndex])}\nUID: ${document.getElementById('mlUid').value.trim()}\nZone ID: ${document.getElementById('mlZone').value.trim()}`;window.open('https://wa.me/8562092978004?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')}
 </script>
-<footer class="site-footer">
-  <div class="footer-inner">
 
-    <div class="footer-grid">
-
-      <!-- BRAND -->
-      <div class="footer-brand">
-        <div class="footer-brand-top">
-          <div class="footer-logo-wrap">
-            <img
-              src="https://i.ibb.co/NgGpwtMS/ea1a5757-892f-4b28-b551-b852343e691e.jpg"
-              alt="LAO GAMING PRO X3D Logo">
-          </div>
-
-          <div>
-            <h2 class="footer-brand-name">LAO GAMING PRO X3D</h2>
-            <div class="footer-brand-tag">ຮ້ານຂາຍໄອດີເກມອອນລາຍ</div>
-          </div>
-        </div>
-
-        <p class="footer-description">
-          ເວັບໄຊທ໌ຂາຍໄອດີເກມອອນລາຍທີ່ປອດໄພແລະເຊື່ອຖືໄດ້
-          ພ້ອມບໍລິການຕັ້ງແຕ່ 10:30 ໂມງ - 23:30 ໂມງ
-        </p>
-<div class="footer-socials">
-          <a class="footer-social" href="https://www.facebook.com/share/p/1ET6scN2WD/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V10H8v3h2.3v8h3.2Z"/>
-            </svg>
-          </a>
-
-          <a class="footer-social" href="https://wa.me/8562092978004" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.2.3 11.7c0 2.1.6 4.1 1.6 5.8L.2 24l6.7-1.7a11.8 11.8 0 0 0 5.2 1.2h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6-3.5-8.2Zm-8.4 18c-1.6 0-3.2-.4-4.6-1.2l-.3-.2-4 .9 1.1-3.9-.2-.3a9.6 9.6 0 0 1-1.5-5.1c0-5.3 4.3-9.6 9.6-9.6 2.6 0 5 1 6.8 2.8a9.5 9.5 0 0 1 2.8 6.8c0 5.3-4.3 9.6-9.7 9.6Zm5.3-7.2c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.2 3.2c.2.2 2.1 3.3 5.1 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- MENU -->
-      <div class="footer-column">
-        <h3>ເມນູຫຼັກ</h3>
-        <div class="footer-links">
-          <button class="footer-link" type="button" onclick="showPage('home')">ໜ້າຫຼັກ</button>
-          <button class="footer-link" type="button" onclick="showPage('shop');setTimeout(()=>document.querySelector('.game-filter-tabs button[data-game=&quot;Free Fire&quot;]')?.click(),100)">Free Fire</button>
-          <button class="footer-link" type="button" onclick="showPage('shop');setTimeout(()=>document.querySelector('.game-filter-tabs button[data-game=&quot;Roblox&quot;]')?.click(),100)">Roblox</button>
-          <button class="footer-link" type="button" onclick="showPage('shop');setTimeout(()=>document.querySelector('.game-filter-tabs button[data-game=&quot;Mobile (MLBB)&quot;]')?.click(),100)">Mobile (MLBB)</button>
-        </div>
-      </div>
-
-      <!-- SERVICES -->
-      <div class="footer-column">
-        <h3>ບໍລິການຂອງພວກເຮົາ</h3>
-        <div class="footer-links">
-          <span class="footer-link" style="cursor:default;">ຈໍາໜ່າຍໄອດີເກມອອນລາຍ</span>
-          <span class="footer-link" style="cursor:default;">ປຶກສາກ່ອນຊື້ຟຣີຄັບ</span>
-          <span class="footer-link" style="cursor:default;">ອັບເດດສິນຄ້າທຸກມື້</span>
-        </div>
-      </div>
-
-      <!-- CONTACT -->
-      <div class="footer-column">
-        <h3>ຕິດຕໍ່ພວກເຮົາ</h3>
-        <div class="footer-contact-list">
-          <div class="footer-contact-item">
-            WhatsApp
-            <strong>02092978004</strong>
-          </div>
-
-          <div class="footer-contact-item">
-            Email
-            <strong>laogamingprox3d.support@gmail.com</strong>
-          </div>
-
-          <div class="footer-contact-item">
-            ເວລາເຮັດວຽກ
-            <strong>ຮ້ານຕອບຊ້າທຸກວັນທິດ ❗️</strong>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 LAO GAMING PRO X3D — ສະຫງວນລິຂະສິດທຸກປະການ</span>
-      <span>ຊື້ຂາຍໄອດີເກມອອນລາຍ ກະລຸນາກວດສອບບັນຊີກ່ອນຊື້</span>
-    </div>
-
-  </div>
-</footer>
 
 <script>
 
@@ -8373,6 +8442,7 @@ function createCard(product){
       <div class="blue-product-title">
         <span>${escapeHtml(product.name || ("ID-"+idText))}</span>
       </div>
+      <div class="x3d-product-sold-count">▣ ຂາຍແລ້ວ ${Number(product.soldCount||0).toLocaleString("en-US")}</div>
       <div class="blue-product-badge-row">
         ${product.installmentLabel ? `<span class="blue-image-code">${escapeHtml(product.installmentLabel)}</span>` : ``}
         ${comingSoon
@@ -8501,7 +8571,8 @@ function getVisibleProducts(){
  const category=document.getElementById("shopCategoryFilter")?.value||"all";
  const sort=document.getElementById("shopSort")?.value||"newest";
  let list=products.slice();
- if(category!=="all") list=list.filter(p=>String(p.gameName||"ອື່ນໆ")===category);
+ if(window.__x3dSelectedCategoryId) list=list.filter(p=>String(p.categoryId||"")===String(window.__x3dSelectedCategoryId));
+ else if(category!=="all") list=list.filter(p=>String(p.gameName||"ອື່ນໆ")===category);
  if(sort==="oldest") list.reverse();
  else if(sort==="expensive") list.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
  else if(sort==="newest") list.reverse();
@@ -8514,7 +8585,7 @@ function refreshShopCategories(){
  select.innerHTML='<option value="all">ທຸກໝວດໝູ່</option>'+cats.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
  select.value=cats.includes(current)?current:"all";
 }
-function applyShopFilters(){refreshShopCategories();renderProducts();searchProducts();}
+function applyShopFilters(){window.__x3dSelectedCategoryId="";refreshShopCategories();renderProducts();searchProducts();}
 
 function renderProducts(){
  refreshShopCategories();
@@ -8636,7 +8707,8 @@ function normalizeSearch(value){
 
 }
 
-function searchProducts(){
+function searchProducts(loadMore=false){
+ if(!loadMore)window.__x3dShopLimit=24;
  const input=document.getElementById("search");
  const headerInput=document.getElementById("headerSearch");
  const shop=document.getElementById("shopProducts");
@@ -8711,11 +8783,14 @@ function searchProducts(){
    return;
  }
 
- results.forEach(product=>{
+ const pageResults=results.slice(0,Number(window.__x3dShopLimit||24));
+ pageResults.forEach(product=>{
    const card=createCard(product);
    if(!card)return;
    (isProductAvailable(product) ? shop : shopSold).appendChild(card);
  });
+ const oldMore=document.getElementById("x3dShopLoadMore");if(oldMore)oldMore.remove();
+ if(results.length>pageResults.length){const more=document.createElement("button");more.id="x3dShopLoadMore";more.type="button";more.className="x3d-shop-load-more";more.textContent="ໂຫຼດສິນຄ້າເພີ່ມ ("+(results.length-pageResults.length)+")";more.onclick=()=>{window.__x3dShopLimit=Number(window.__x3dShopLimit||24)+24;searchProducts(true);};shop.parentNode.appendChild(more);}
 }
 
 function handleSearchKey(event){
@@ -10294,6 +10369,7 @@ async function loadProductsFromAPI(){
         id:id,
         name:String(item.name || (old && old.name) || id),
         gameName:String(item.gameName || (old && old.game) || "Free Fire"),
+        categoryId:String(item.categoryId || ""),
         category:String(item.gameName || (old && old.game) || "Free Fire"),
         productType:String(item.productType || "game_id"),
         packageOptions:Array.isArray(item.packageOptions)?item.packageOptions:[],
@@ -10308,6 +10384,7 @@ async function loadProductsFromAPI(){
         })(),
         stock:Number(item.stock || 0) > 0,
         stockQty:Number(item.stock || 0),
+        soldCount:Number(item.soldCount || 0),
         image:String(item.imageUrl || (old && old.image) || ""),
         gallery:(Array.isArray(item.galleryUrls) ? item.galleryUrls : []).concat(
           old && Array.isArray(old.gallery) ? old.gallery : []
@@ -10318,10 +10395,12 @@ async function loadProductsFromAPI(){
       };
     });
     renderProducts();
+    loadPublicCategories();
   }catch(error){
     console.error("Load products API error:", error);
     products = [];
     renderProducts();
+    loadPublicCategories();
   }
 }
 
@@ -10783,9 +10862,18 @@ function updateLoginStatus(){
 function renderProfileAvatar(user){
   const avatar=document.getElementById("profileAvatar");
   if(!avatar)return;
-  const name=user && user.name ? String(user.name) : "User";
-  avatar.textContent=name.trim().charAt(0).toUpperCase() || "U";
+  const email=String(user&&user.email||"").trim();
+  const firstLatin=(email.match(/[a-z]/i)||["U"])[0].toUpperCase();
+  avatar.textContent=firstLatin;
   avatar.classList.remove("has-photo");
+  avatar.removeAttribute("data-email-avatar");
+  avatar.setAttribute("data-email-avatar",email.toLowerCase());
+  const photo=String(user&&(user.photoURL||user.photoUrl||user.avatarUrl||user.picture||user.profileImage)||"").trim();
+  if(photo){
+    const img=document.createElement("img");img.src=photo;img.alt="Profile photo";img.referrerPolicy="no-referrer";
+    img.onload=()=>{avatar.textContent="";avatar.appendChild(img);avatar.classList.add("has-photo");};
+    img.onerror=()=>img.remove();
+  }
 }
 
 function openProfile(){
@@ -13657,11 +13745,11 @@ body.dark-mode .reference-stock-text{
 <script id="requested-shop-update-js">
 (function(){
 const helperFileCategory='ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ';
-const labels=['ທັງໝົດ','Free Fire','Roblox','Mobile (MLBB)','ROV',helperFileCategory];
+const labels=['ທັງໝົດ','Free Fire','Mobile (MLBB)',helperFileCategory];
 let active='ທັງໝົດ';
-function gameOf(p){const t=[p.gameName,p.game,p.category,p.name,p.productName,p.description].filter(Boolean).join(' ').toLowerCase();if(t.includes('phantom')||t.includes('helper')||t.includes('game file')||t.includes('game-file')||t.includes('ໄຟຮ໌')||t.includes('ໄຟລ໌'))return helperFileCategory;if(t.includes('roblox'))return 'Roblox';if(t.includes('mobile')||t.includes('mlbb'))return 'Mobile (MLBB)';if(t.includes('football')||t.includes('pubg'))return null;if(t.includes('rov'))return 'ROV';if(t.includes('free fire'))return 'Free Fire';return p.gameName||p.game||p.category||'Free Fire'}
-function draw(){if(typeof products==='undefined'||typeof createCard!=='function')return;const list=products.filter(p=>gameOf(p)!==null&&(active===labels[0]||gameOf(p)===active));for(const prefix of ['home','shop']){const a=document.getElementById(prefix+'Products'),b=document.getElementById(prefix+'SoldProducts');if(!a||!b)continue;a.replaceChildren();b.replaceChildren();list.forEach(p=>{const card=createCard(p);const status=String(p.status||'available').trim().toLowerCase();const sold=(typeof isProductSold==='function')?isProductSold(p):(status==='sold'||(status==='available'&&Number(p.stockQty||0)<=0&&p.comingSoon!==true));if(card)(sold?b:a).appendChild(card)});if(!list.length){const msg=document.createElement('div');msg.className='search-empty';msg.textContent='ຍັງບໍ່ມີສິນຄ້າໃນໝວດນີ້';a.appendChild(msg)}}document.querySelectorAll('.game-filter-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.game===active))}
-function init(){for(const [prefix,anchor] of [['home','homeProducts'],['shop','shopProducts']]){const target=document.getElementById(anchor);if(!target)continue;const panel=document.createElement('div');panel.className='game-filter-panel';panel.innerHTML='<h2>ໄອດີເກມທັງໝົດ</h2><p>ອັບເດດສິນຄ້າໃໝ່ທຸກມື້ · ເລືອກ ID ທີ່ຖືກໃຈແລ້ວທັກຮ້ານໄດ້ເລີຍ</p><div class="game-filter-tabs"></div>';const tabs=panel.querySelector('.game-filter-tabs');labels.forEach(label=>{const b=document.createElement('button');b.type='button';b.dataset.game=label;b.textContent=label;b.addEventListener('click',()=>{active=label;draw()});tabs.appendChild(b)});target.before(panel)}draw()}
+function gameOf(p){const t=[p.gameName,p.game,p.category,p.name,p.productName,p.description].filter(Boolean).join(' ').toLowerCase();if(t.includes('phantom')||t.includes('helper')||t.includes('game file')||t.includes('game-file')||t.includes('ໄຟຮ໌')||t.includes('ໄຟລ໌'))return helperFileCategory;if(t.includes('mobile')||t.includes('mlbb'))return 'Mobile (MLBB)';if(t.includes('football')||t.includes('pubg'))return null;if(t.includes('free fire'))return 'Free Fire';return p.gameName||p.game||p.category||'Free Fire'}
+function draw(){if(typeof products==='undefined'||typeof createCard!=='function')return;const list=products.slice();for(const prefix of ['home','shop']){const a=document.getElementById(prefix+'Products'),b=document.getElementById(prefix+'SoldProducts');if(!a||!b)continue;a.replaceChildren();b.replaceChildren();list.forEach(p=>{const card=createCard(p);const status=String(p.status||'available').trim().toLowerCase();const sold=(typeof isProductSold==='function')?isProductSold(p):(status==='sold'||(status==='available'&&Number(p.stockQty||0)<=0&&p.comingSoon!==true));if(card)(sold?b:a).appendChild(card)});if(!list.length){const msg=document.createElement('div');msg.className='search-empty';msg.textContent='ຍັງບໍ່ມີສິນຄ້າໃນໝວດນີ້';a.appendChild(msg)}}document.querySelectorAll('.game-filter-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.game===active))}
+function init(){draw()}
 const oldRender=window.renderProducts;if(typeof oldRender==='function')window.renderProducts=function(){oldRender.apply(this,arguments);draw()};
 window.showAuthNotice=function(message,type){const old=document.getElementById('x3dAlert');if(old)old.remove();const overlay=document.createElement('div');overlay.id='x3dAlert';overlay.className='x3d-alert-overlay';overlay.setAttribute('role','alertdialog');overlay.setAttribute('aria-modal','true');const card=document.createElement('div');card.className='x3d-alert-card '+(type==='success'?'success':'error');const ico=document.createElement('div');ico.className='x3d-alert-icon';ico.textContent=type==='success'?'✓':'×';const title=document.createElement('h2');title.textContent=type==='success'?'ສຳເລັດ':'ເກີດຂໍ້ຜິດພາດ';const desc=document.createElement('p');desc.textContent=message;const btn=document.createElement('button');btn.textContent='ຕົກລົງ';btn.addEventListener('click',()=>overlay.remove());card.append(ico,title,desc,btn);overlay.append(card);document.body.append(overlay);btn.focus()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -14009,6 +14097,7 @@ function x2OpenTopup(){
   <nav class="x3d-admin-tabs" aria-label="Admin sections">
    <button type="button" class="active" data-admin-tab="dashboard" onclick="switchX3DAdminTab('dashboard',this)">ສະຖິຕິຮ້ານ</button>
    <button type="button" data-admin-tab="products" onclick="switchX3DAdminTab('products',this)">ຈັດການສິນຄ້າ</button>
+   <button type="button" data-admin-tab="categories" onclick="switchX3DAdminTab('categories',this)">ຈັດການໝວດໝູ່</button>
    <button type="button" data-admin-tab="orders" onclick="switchX3DAdminTab('orders',this)">ຄຳສັ່ງຊື້ <span id="x3dAdminPendingCount">0</span></button>
   </nav>
   <section id="x3dAdminDashboardSection">
@@ -14020,12 +14109,17 @@ function x2OpenTopup(){
     <article class="x3d-dashboard-card sales"><span>ຍອດຂາຍລວມ (ອະນຸມັດແລ້ວ)</span><b id="x3dDashSalesAmount">0 ₭</b><small id="x3dDashSoldCount">ຂາຍອອກ 0 ລາຍການ</small></article>
     <article class="x3d-dashboard-card stock"><span>ສິນຄ້າພ້ອມຂາຍ</span><b id="x3dDashStockCount">0</b><small>ຈຳນວນ Game ID + Code ທີ່ຍັງວ່າງ</small></article>
     <article class="x3d-dashboard-card value"><span>ມູນຄ່າສະຕັອກລວມ</span><b id="x3dDashStockValue">0 ₭</b><small>ຄິດຈາກລາຄາປັດຈຸບັນ × ຈຳນວນທີ່ວ່າງ</small></article>
+    <article class="x3d-dashboard-card total"><span>ຄຳສັ່ງຊື້ທັງໝົດ</span><b id="x3dDashTotalOrders">0</b><small>ຈຳນວນອໍເດີທັງໝົດໃນລະບົບ</small></article>
     <article class="x3d-dashboard-card pending"><span>ລໍຖ້າກວດ</span><b id="x3dDashPending">0</b><small id="x3dDashReserved">ຈອງສະຕັອກ 0 ລາຍການ</small></article>
     <article class="x3d-dashboard-card rejected"><span>ອໍເດີປະຕິເສດ</span><b id="x3dDashRejected">0</b><small>ບໍ່ນັບເປັນຍອດຂາຍ</small></article>
    </div>
    <div class="x3d-dashboard-chart-card">
     <div class="x3d-dashboard-chart-head"><div><h4>ຍອດຂາຍ 7 ມື້ຫຼ້າສຸດ</h4><p>ນັບສະເພາະອໍເດີທີ່ອະນຸມັດ</p></div><b id="x3dDashWeekTotal">0 ₭</b></div>
     <div id="x3dDashDailyChart" class="x3d-dashboard-bars"><div class="x3d-admin-orders-empty">ກຳລັງໂຫຼດສະຖິຕິ...</div></div>
+   </div>
+   <div class="x3d-dashboard-chart-card x3d-dashboard-product-card">
+    <div class="x3d-dashboard-chart-head"><div><h4>ສະຖິຕິຍອດຂາຍແຍກຕາມໝວດໝູ່</h4><p>ລວມຍອດຂາຍຈິງ ແລະຈຳນວນສິນຄ້າພ້ອມຂາຍໃນແຕ່ລະໝວດ</p></div></div>
+    <div class="x3d-dashboard-table-wrap"><table class="x3d-dashboard-product-table"><thead><tr><th>ໝວດໝູ່</th><th>ສິນຄ້າ</th><th>ຂາຍອອກ</th><th>ຍອດຂາຍ</th><th>ພ້ອມຂາຍ</th><th>ມູນຄ່າສະຕັອກ</th></tr></thead><tbody id="x3dDashCategoryRows"><tr><td colspan="6">ກຳລັງໂຫຼດ...</td></tr></tbody></table></div>
    </div>
    <div class="x3d-dashboard-chart-card x3d-dashboard-product-card">
     <div class="x3d-dashboard-chart-head"><div><h4>ສະຖິຕິແຍກຕາມສິນຄ້າ</h4><p>ຍອດຂາຍຈິງ · ຈຳນວນທີ່ຂາຍ · ຈຳນວນພ້ອມຂາຍ</p></div></div>
@@ -14039,7 +14133,9 @@ function x2OpenTopup(){
    <div class="admin-product-grid">
     <label>ປະເພດສິນຄ້າ<select id="adminProductType" onchange="toggleAdminStockFields();toggleAdminPackageOptions()"><option value="game_id">ສິນຄ້າ ID ເກມ</option><option value="code">ໂຄ້ດດີຈີຕອນ (ໂຄ້ດຊ່ວຍເລ່ນ / ໂຄ້ດທົ່ວໄປ)</option></select></label>
     <label>ລະຫັດສິນຄ້າ<input id="adminProductId" type="text" maxlength="80" placeholder="ID-0001 / CODE-0001"></label>
-    <label>ໝວດໝູ່ສິນຄ້າ (ເລືອກເກົ່າ ຫຼືພິມໝວດໃໝ່)<input id="adminGameName" list="adminCategoryOptions" maxlength="80" value="Free Fire" oninput="toggleAdminPackageOptions()" placeholder="ພິມໝວດໃໝ່ໄດ້"><datalist id="adminCategoryOptions"><option value="Free Fire"><option value="Roblox"><option value="Mobile (MLBB)"><option value="ROV"><option value="Digital Product"><option value="ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ"></datalist></label>
+    <label>ໝວດໝູ່ສິນຄ້າ<select id="adminProductCategory" onchange="syncAdminProductCategory();toggleAdminPackageOptions()" required><option value="">ກຳລັງໂຫຼດໝວດໝູ່...</option></select><small>ເລືອກໝວດໝູ່ຈາກລາຍການເທົ່ານັ້ນ</small></label>
+    <div class="admin-category-quick-create"><label for="adminNewCategoryName">ສ້າງໝວດໝູ່ໃໝ່</label><div class="admin-category-quick-row"><input id="adminNewCategoryName" type="text" maxlength="100" placeholder="ພິມຊື່ໝວດໝູ່ໃໝ່"><button type="button" id="adminCreateCategoryButton" class="product-image-admin-secondary" onclick="createAdminCategoryFromProduct()">＋ ສ້າງໝວດໝູ່</button></div><small>ສ້າງແລ້ວລະບົບຈະເລືອກໝວດໝູ່ນັ້ນໃຫ້ອັດຕະໂນມັດ</small></div>
+    <input id="adminGameName" type="hidden" value="Free Fire">
     <label class="admin-wide">ຊື່ສິນຄ້າ<input id="adminProductName" type="text" maxlength="120" placeholder="ຕົວຢ່າງ: ໂຄ້ດເຕີມເກມ / ID Free Fire"></label>
     <label>ລາຄາໜ້າສິນຄ້າ / ລາຄາເລີ່ມຕົ້ນ (ກີບ)<input id="adminProductPrice" type="number" min="0" step="1000" inputmode="numeric" placeholder="199000" required></label>
     <label>ສະຖານະສິນຄ້າ<select id="adminProductStatus"><option value="available">ພ້ອມຂາຍ</option><option value="paused">ປິດປັບປຸງສິນຄ້າ</option><option value="sold">ສິນຄ້າໝົດ (SOLD OUT)</option><option value="installment">ຕິດຜ່ອນ (ເກົ່າ)</option></select></label>
@@ -14085,10 +14181,24 @@ function x2OpenTopup(){
   </div>
   <p id="productImageAdminStatus" role="status" aria-live="polite"></p>
   </section>
-  <section id="x3dAdminOrdersSection" hidden>
+  <section id="x3dAdminCategoriesSection" hidden>
+ <div class="x3d-admin-orders-head"><div><h3>ຈັດການໝວດໝູ່ສິນຄ້າ</h3><p>ສ້າງ / ແກ້ໄຂ / ປ່ຽນ Banner / ຈັດລຳດັບ · Google Sheets</p></div><button type="button" class="x3d-admin-refresh" onclick="loadAdminCategories()">↻ ໂຫຼດໃໝ່</button></div>
+ <div class="x3d-category-admin-form">
+  <input type="hidden" id="x3dAdminCategoryId">
+  <label>ຊື່ໝວດໝູ່<input id="x3dAdminCategoryName" maxlength="100" placeholder="ເຊັ່ນ FREE FIRE"></label>
+  <label>ລຳດັບສະແດງ<input id="x3dAdminCategoryOrder" type="number" min="0" step="1" value="10"></label>
+  <label class="x3d-category-file">ຮູບ Banner<input id="x3dAdminCategoryBanner" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><img id="x3dAdminCategoryBannerPreview" hidden alt="Banner preview"></label>
+  <label class="x3d-category-file">ຮູບປົກ<input id="x3dAdminCategoryCover" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><img id="x3dAdminCategoryCoverPreview" hidden alt="Cover preview"></label>
+  <label class="x3d-category-active"><input id="x3dAdminCategoryActive" type="checkbox" checked> ເປີດສະແດງໝວດໝູ່</label>
+  <div class="x3d-category-form-actions"><button type="button" class="product-image-admin-primary" id="x3dAdminCategorySaveButton" onclick="saveAdminCategory()">ບັນທຶກໝວດໝູ່</button><button type="button" class="product-image-admin-secondary" onclick="resetAdminCategoryForm()">ລ້າງຟອມ</button></div>
+ </div>
+ <div id="x3dAdminCategoryList" class="x3d-admin-category-list"></div><p id="x3dAdminCategoryStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="x3dAdminOrdersSection" hidden>
    <div class="x3d-admin-orders-head">
     <div><h3>ຈັດການຄຳສັ່ງຊື້</h3><p>ກວດສະລິບ · ອະນຸມັດ · ປະຕິເສດ · ເບິ່ງປະຫວັດທຸກອໍເດີ</p></div>
     <button type="button" class="x3d-admin-refresh" onclick="refreshX3DAdminOrders()">↻ ໂຫຼດໃໝ່</button>
+    <button type="button" id="x3dAdminSoundToggle" class="x3d-admin-refresh" onclick="toggleX3DOrderSound()">🔊 ເປີດສຽງເວົ້າ</button>
    </div>
    <div class="x3d-admin-stats">
     <div><span>ທັງໝົດ</span><b id="x3dAdminStatAll">0</b></div>
@@ -14156,6 +14266,182 @@ function x2OpenTopup(){
 @media(max-width:600px){.product-image-admin-overlay{padding:7px}.product-image-admin-card{width:100%;padding:20px 15px 22px;border-radius:22px;max-height:97vh}.admin-panel-heading{gap:12px;margin-bottom:20px;padding-bottom:16px}.admin-panel-mark{width:48px;height:48px;flex-basis:48px;border-radius:15px}.admin-panel-heading h2{font-size:19px}.admin-panel-heading p{font-size:8px;letter-spacing:1.1px}.admin-panel-toolbar{padding:13px;border-radius:15px}.admin-stock-entry{padding:15px;border-radius:17px}.admin-panel-actions{gap:9px}}
 .admin-field-title{display:block;font-weight:900;color:#123f68;margin-bottom:8px}.admin-code-step{padding:14px;border:1px solid #c6e0f8;border-radius:14px;background:linear-gradient(135deg,#eaf5ff,#fff);display:grid;gap:10px}.admin-code-step>strong{color:#174d78}.admin-package-stock-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:12px}.admin-package-stock-chip{display:grid;gap:4px;padding:11px;border:1px solid #d5e6f5;border-radius:12px;background:#fff}.admin-package-stock-chip span{font-weight:800;color:#244d70}.admin-package-stock-chip b{font-size:18px;color:#0875c9}.admin-package-stock-chip small{color:#71879a}.admin-package-stock-chip.is-selected{border-color:#1688df;box-shadow:0 0 0 2px #1688df22}.admin-stock-entry{border-radius:20px!important;padding:22px!important}.admin-stock-entry-heading{padding-bottom:14px;border-bottom:1px solid #d7e8f7;margin-bottom:16px}.admin-stock-entry-heading strong{color:#123f68;font-size:19px!important}.admin-panel-toolbar{background:linear-gradient(120deg,#eef7ff,#fff);border:1px solid #d9eafb;border-radius:16px;padding:14px}.admin-stock-entry label small{line-height:1.6}
 </style>
+
+<script>
+let x3dPublicCategories=[],x3dAdminCategories=[],x3dCategoryPage=1;
+let x3dCategoryBannerDraft="",x3dCategoryCoverDraft="";
+function x3dCategoryProducts(c){
+ const id=String(c.categoryId||""),name=String(c.name||"");
+ return products.filter(p=>(id&&String(p.categoryId||"")===id)||String(p.gameName||"").trim()===name);
+}
+async function loadPublicCategories(){
+ try{const r=await apiRequest("getCategories",{},"GET");x3dPublicCategories=Array.isArray(r.categories)?r.categories:[];}catch(e){x3dPublicCategories=[];}
+ if(!x3dPublicCategories.length){
+  const allowedDefaults=["Free Fire","Mobile (MLBB)","ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ"];
+  const names=allowedDefaults.filter(name=>products.some(p=>String(p.gameName||"").trim().toLowerCase()===name.toLowerCase()));
+  x3dPublicCategories=names.map((name,i)=>({categoryId:"legacy-"+i,name,bannerUrl:"",coverUrl:"",sortOrder:i,active:true,legacy:true}));
+ }
+ renderCategoryShowcase();refreshAdminCategorySelect();
+}
+function renderCategoryShowcase(){
+ const root=document.getElementById("x3dCategorySections");if(!root)return;
+ root.replaceChildren();
+ const cats=x3dPublicCategories.filter(c=>c.active!==false);
+ if(!cats.length){root.textContent="ຍັງບໍ່ມີໝວດໝູ່ສິນຄ້າ";return;}
+ cats.forEach(cat=>{
+  const items=x3dCategoryProducts(cat),section=document.createElement("section");section.className="x3d-category-block";
+  const banner=document.createElement("button");banner.type="button";banner.className="x3d-category-banner";
+  if(cat.bannerUrl||cat.coverUrl)banner.style.backgroundImage='linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.02)),url("'+String(cat.bannerUrl||cat.coverUrl).replace(/"/g,"%22")+'")';
+  banner.innerHTML="<span>"+escapeHtml(cat.name)+"</span>";banner.onclick=()=>openCategoryAll(cat.categoryId,cat.name);
+  const head=document.createElement("div");head.className="x3d-category-row-head";
+  head.innerHTML="<div><h3>"+escapeHtml(cat.name)+"</h3><small>"+items.length+" ລາຍການ</small></div><button type='button' class='x3d-view-all'>ເບິ່ງທັງໝົດ →</button>";
+  head.querySelector("button").onclick=()=>openCategoryAll(cat.categoryId,cat.name);
+  const track=document.createElement("div");track.className="x3d-product-carousel";
+  const prev=document.createElement("button");prev.type="button";prev.className="x3d-carousel-arrow";prev.textContent="‹";prev.setAttribute("aria-label","ເລື່ອນຊ້າຍ");
+  const next=document.createElement("button");next.type="button";next.className="x3d-carousel-arrow";next.textContent="›";next.setAttribute("aria-label","ເລື່ອນຂວາ");
+  const viewport=document.createElement("div");viewport.className="x3d-carousel-track";
+  items.forEach(p=>{const card=createCard(p);if(card){card.classList.add("x3d-carousel-card");viewport.appendChild(card);}});
+  prev.onclick=()=>viewport.scrollBy({left:-viewport.clientWidth*.8,behavior:"smooth"});
+  next.onclick=()=>viewport.scrollBy({left:viewport.clientWidth*.8,behavior:"smooth"});
+  track.append(prev,viewport,next);
+  if(!items.length){const empty=document.createElement("div");empty.className="x3d-category-empty";empty.textContent="ຍັງບໍ່ມີສິນຄ້າໃນໝວດນີ້";track.replaceChildren(empty);}
+  section.append(banner,head,track);root.appendChild(section);
+ });
+}
+function openCategoryAll(categoryId,name){
+ const cat=(Array.isArray(x3dPublicCategories)?x3dPublicCategories:[]).find(c=>String(c.categoryId)===String(categoryId));
+ const items=cat?x3dCategoryProducts(cat):[];
+ let page=document.getElementById("x3dCategoryAllPage");
+ if(!page){
+  page=document.createElement("section");page.id="x3dCategoryAllPage";page.className="page x3d-category-all-page";
+  const home=document.getElementById("home");
+  (home&&home.parentNode?home.parentNode:document.body).appendChild(page);
+ }
+ page.replaceChildren();
+ const shell=document.createElement("div");shell.className="x3d-category-all-shell";
+ const back=document.createElement("button");back.type="button";back.className="x3d-category-all-back";back.textContent="← ກັບໜ້າຫຼັກ";back.onclick=()=>showPage("home");
+ const heading=document.createElement("div");heading.className="x3d-category-all-heading";
+ const h=document.createElement("h2");h.textContent=name||"ໝວດໝູ່";
+ const p=document.createElement("p");p.textContent="ສິນຄ້າທັງໝົດໃນໝວດນີ້ · "+items.length+" ລາຍການ";
+ heading.append(h,p);
+ const grid=document.createElement("div");grid.className="products x3d-category-all-products";
+ items.forEach(item=>{const card=createCard(item);if(card)grid.appendChild(card);});
+ if(!items.length){const empty=document.createElement("div");empty.className="search-empty";empty.textContent="ຍັງບໍ່ມີສິນຄ້າໃນໝວດນີ້";grid.appendChild(empty);}
+ shell.append(back,heading,grid);page.appendChild(shell);
+ showPage("x3dCategoryAllPage");
+}
+function refreshAdminCategorySelect(preferredId){
+ const sel=document.getElementById("adminProductCategory");if(!sel)return;
+ const current=preferredId!==undefined?String(preferredId||""):String(sel.value||"");
+ const active=x3dAdminCategories.filter(c=>c.active!==false);
+ sel.replaceChildren();
+ const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="ເລືອກໝວດໝູ່";sel.appendChild(placeholder);
+ active.forEach(c=>{const option=document.createElement("option");option.value=String(c.categoryId||"");option.textContent=String(c.name||"");sel.appendChild(option);});
+ if(current&&active.some(c=>String(c.categoryId)===current))sel.value=current;
+ else if(active.length){const preferred=active.find(c=>/free\\s*fire/i.test(c.name||""))||active[0];sel.value=String(preferred.categoryId||"");}
+ syncAdminProductCategory();
+}
+function syncAdminProductCategory(){
+ const sel=document.getElementById("adminProductCategory");
+ const c=x3dAdminCategories.find(x=>String(x.categoryId)===String(sel?.value||""));
+ const name=document.getElementById("adminGameName");
+ if(c&&name)name.value=c.name;
+}
+async function createAdminCategoryFromProduct(){
+ const input=document.getElementById("adminNewCategoryName"),btn=document.getElementById("adminCreateCategoryButton");
+ const name=String(input?.value||"").trim();
+ if(!name){productImageAdminMessage("ກະລຸນາພິມຊື່ໝວດໝູ່ກ່ອນ",true);input?.focus();return;}
+ const duplicate=x3dAdminCategories.find(c=>String(c.name||"").trim().toLowerCase()===name.toLowerCase());
+ if(duplicate){refreshAdminCategorySelect(duplicate.categoryId);if(input)input.value="";productImageAdminMessage("ໝວດໝູ່ນີ້ມີແລ້ວ ໄດ້ເລືອກໃຫ້ແລ້ວ",false);return;}
+ const old=btn?.innerHTML;
+ if(btn){btn.disabled=true;btn.classList.add("is-loading");btn.innerHTML='<span class="admin-button-spinner"></span> ກຳລັງສ້າງ...';}
+ try{
+  const r=await apiRequest("adminSaveCategory",{token:productImageAdminToken,name,sortOrder:(x3dAdminCategories.length+1)*10,active:true,bannerUrl:"",coverUrl:""});
+  if(!r||r.success!==true)throw new Error(r?.message||"ສ້າງໝວດໝູ່ບໍ່ສຳເລັດ");
+  await Promise.all([loadAdminCategories(),loadPublicCategories()]);
+  refreshAdminCategorySelect(r.categoryId);
+  if(input)input.value="";
+  productImageAdminMessage("ສ້າງໝວດໝູ່ ແລະເລືອກໃຫ້ແລ້ວ",false);
+ }catch(e){productImageAdminMessage(e.message||"ສ້າງໝວດໝູ່ບໍ່ສຳເລັດ",true);}
+ finally{if(btn){btn.disabled=false;btn.classList.remove("is-loading");btn.innerHTML=old||"＋ ສ້າງໝວດໝູ່";}}
+}
+async function loadAdminCategories(){
+ const status=document.getElementById("x3dAdminCategoryStatus");
+ try{
+  const r=await apiRequest("adminGetCategories",{token:productImageAdminToken});x3dAdminCategories=Array.isArray(r.categories)?r.categories:[];
+  refreshAdminCategorySelect();const root=document.getElementById("x3dAdminCategoryList");root.replaceChildren();
+  x3dAdminCategories.forEach((c,i)=>{
+   const row=document.createElement("article");row.className="x3d-admin-category-row";
+   row.innerHTML='<img src="'+escapeHtml(c.bannerUrl||c.coverUrl||"")+'" alt=""><div class="x3d-admin-category-meta"><b>'+escapeHtml(c.name)+'</b><small>ລຳດັບ '+Number(c.sortOrder||0)+(c.legacy?" · ໝວດເກົ່າ":"")+'</small></div><button data-a="edit">ແກ້ໄຂ</button><button data-a="up" '+(i===0?"disabled":"")+'>↑</button><button data-a="down" '+(i===x3dAdminCategories.length-1?"disabled":"")+'>↓</button><button data-a="toggle">'+(c.active===false?"ເປີດ":"ປິດ")+'</button><button data-a="delete">ລຶບ</button>';
+   row.querySelector('[data-a="edit"]').onclick=()=>editAdminCategory(c);
+   row.querySelector('[data-a="up"]').onclick=()=>reorderAdminCategory(i,-1);
+   row.querySelector('[data-a="down"]').onclick=()=>reorderAdminCategory(i,1);
+   row.querySelector('[data-a="toggle"]').onclick=()=>toggleAdminCategory(c);
+   row.querySelector('[data-a="delete"]').onclick=()=>deleteAdminCategory(c);
+   root.appendChild(row);
+  });
+  if(status)status.textContent="ໂຫຼດ "+x3dAdminCategories.length+" ໝວດໝູ່";
+ }catch(e){if(status)status.textContent=e.message||"ໂຫຼດບໍ່ສຳເລັດ";}
+}
+function editAdminCategory(c){
+ document.getElementById("x3dAdminCategoryId").value=c.categoryId||"";document.getElementById("x3dAdminCategoryName").value=c.name||"";
+ document.getElementById("x3dAdminCategoryOrder").value=Number(c.sortOrder||0);document.getElementById("x3dAdminCategoryActive").checked=c.active!==false;
+ x3dCategoryBannerDraft=c.bannerUrl||"";x3dCategoryCoverDraft=c.coverUrl||"";
+ const b=document.getElementById("x3dAdminCategoryBannerPreview"),v=document.getElementById("x3dAdminCategoryCoverPreview");
+ b.src=x3dCategoryBannerDraft;b.hidden=!x3dCategoryBannerDraft;v.src=x3dCategoryCoverDraft;v.hidden=!x3dCategoryCoverDraft;
+}
+function resetAdminCategoryForm(){
+ ["x3dAdminCategoryId","x3dAdminCategoryName"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("x3dAdminCategoryOrder").value="10";document.getElementById("x3dAdminCategoryActive").checked=true;
+ ["x3dAdminCategoryBanner","x3dAdminCategoryCover"].forEach(id=>document.getElementById(id).value="");
+ ["x3dAdminCategoryBannerPreview","x3dAdminCategoryCoverPreview"].forEach(id=>{const e=document.getElementById(id);e.src="";e.hidden=true;});
+ x3dCategoryBannerDraft="";x3dCategoryCoverDraft="";
+}
+async function uploadCategoryImage(file){
+ if(!file)return "";
+ if(file.size>5*1024*1024)throw new Error("ຮູບຕ້ອງບໍ່ເກີນ 5 MB");
+ const url=await uploadProductImageFile(file);
+ if(!url)throw new Error("ອັບໂຫຼດຮູບບໍ່ສຳເລັດ");
+ return url;
+}
+async function saveAdminCategory(){
+ const status=document.getElementById("x3dAdminCategoryStatus"),btn=document.getElementById("x3dAdminCategorySaveButton");
+ const oldLabel=btn?btn.innerHTML:"";
+ if(btn){btn.disabled=true;btn.classList.add("is-loading");btn.innerHTML='<span class="admin-button-spinner"></span> ກຳລັງບັນທຶກ...';}
+ try{
+  const name=document.getElementById("x3dAdminCategoryName").value.trim();if(!name)throw new Error("ກະລຸນາໃສ່ຊື່ໝວດໝູ່");
+  const bf=document.getElementById("x3dAdminCategoryBanner").files[0],cf=document.getElementById("x3dAdminCategoryCover").files[0];
+  if(status)status.textContent="ກຳລັງອັບໂຫຼດຮູບ ແລະບັນທຶກ...";
+  if(bf)x3dCategoryBannerDraft=await uploadCategoryImage(bf);if(cf)x3dCategoryCoverDraft=await uploadCategoryImage(cf);
+  const payload={token:productImageAdminToken,categoryId:document.getElementById("x3dAdminCategoryId").value,name,sortOrder:Number(document.getElementById("x3dAdminCategoryOrder").value||0),active:document.getElementById("x3dAdminCategoryActive").checked,bannerUrl:x3dCategoryBannerDraft,coverUrl:x3dCategoryCoverDraft};
+  const r=await apiRequest("adminSaveCategory",payload);if(!r||!r.success)throw new Error(r?.message||"ບັນທຶກບໍ່ສຳເລັດ");
+  resetAdminCategoryForm();await Promise.all([loadAdminCategories(),loadPublicCategories()]);if(status)status.textContent="ບັນທຶກສຳເລັດ";
+ }catch(e){if(status)status.textContent=e.message||"ບັນທຶກບໍ່ສຳເລັດ";}
+ finally{if(btn){btn.disabled=false;btn.classList.remove("is-loading");btn.innerHTML=oldLabel;}}
+}
+async function toggleAdminCategory(c){
+ try{await apiRequest("adminSetCategoryActive",{token:productImageAdminToken,categoryId:c.categoryId,active:c.active===false});await Promise.all([loadAdminCategories(),loadPublicCategories()]);}
+ catch(e){document.getElementById("x3dAdminCategoryStatus").textContent=e.message||"ປ່ຽນສະຖານະບໍ່ສຳເລັດ";}
+}
+async function deleteAdminCategory(c){
+ if(!confirm("ຢືນຢັນລຶບໝວດໝູ່ "+c.name+"? ລະບົບຈະກວດສິນຄ້າທີ່ຍັງຜູກຢູ່."))return;
+ try{await apiRequest("adminDeleteCategory",{token:productImageAdminToken,categoryId:c.categoryId});await Promise.all([loadAdminCategories(),loadPublicCategories()]);}
+ catch(e){document.getElementById("x3dAdminCategoryStatus").textContent=e.message||"ລຶບບໍ່ສຳເລັດ";}
+}
+async function reorderAdminCategory(index,delta){
+ const a=x3dAdminCategories.slice(),j=index+delta;if(j<0||j>=a.length)return;[a[index],a[j]]=[a[j],a[index]];
+ try{await apiRequest("adminReorderCategories",{token:productImageAdminToken,categoryIds:a.map(c=>c.categoryId)});await loadAdminCategories();}
+ catch(e){document.getElementById("x3dAdminCategoryStatus").textContent=e.message||"ຈັດລຳດັບບໍ່ສຳເລັດ";}
+}
+document.addEventListener("change",e=>{
+ if(e.target.id==="x3dAdminCategoryBanner"||e.target.id==="x3dAdminCategoryCover"){
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const img=document.getElementById(e.target.id==="x3dAdminCategoryBanner"?"x3dAdminCategoryBannerPreview":"x3dAdminCategoryCoverPreview");
+  const reader=new FileReader();reader.onload=()=>{img.src=reader.result;img.hidden=false;};reader.readAsDataURL(f);
+ }
+});
+</script>
+
 <script>
 let productImageAdminToken="";
 let productImageAdminProducts=[];
@@ -14166,9 +14452,9 @@ function openProductImageAdmin(){
  const modal=document.getElementById("productImageAdminModal");if(!modal)return;
  const admin=currentAdminUser();
  if(!admin||!admin.token){if(typeof showAuthNotice==="function")showAuthNotice("ກະລຸນາເຂົ້າລະບົບຜ່ານ Email ແລະ Password ກ່ອນ","error");if(typeof openLogin==="function")openLogin();return;}
- productImageAdminToken=admin.token;modal.classList.add("show");modal.setAttribute("aria-hidden","false");switchX3DAdminTab("dashboard",document.querySelector(".x3d-admin-tabs [data-admin-tab=dashboard]"));
+ productImageAdminToken=admin.token;loadAdminCategories();modal.classList.add("show");modal.setAttribute("aria-hidden","false");switchX3DAdminTab("dashboard",document.querySelector(".x3d-admin-tabs [data-admin-tab=dashboard]"));if(typeof startX3DOrderPolling==="function")startX3DOrderPolling();
 }
-function closeProductImageAdmin(){const m=document.getElementById("productImageAdminModal");if(m){m.classList.remove("show");m.setAttribute("aria-hidden","true");}}
+function closeProductImageAdmin(){if(typeof stopX3DOrderPolling==="function")stopX3DOrderPolling();const m=document.getElementById("productImageAdminModal");if(m){m.classList.remove("show");m.setAttribute("aria-hidden","true");}}
 function productImageAdminMessage(message,isError){const el=document.getElementById("productImageAdminStatus");if(el){el.textContent=message;el.style.color=isError?"#dc2626":"#087cff";}}
 async function refreshAdminProducts(){
  const admin=currentAdminUser();if(!admin||!admin.token){closeProductImageAdmin();return;}productImageAdminToken=admin.token;
@@ -14176,8 +14462,8 @@ async function refreshAdminProducts(){
  catch(e){productImageAdminMessage(e.message||"ບໍ່ສາມາດໂຫຼດສິນຄ້າໄດ້",true);}
 }
 function toggleAdminStockFields(){const type=document.getElementById("adminProductType").value;document.getElementById("adminCodeStockFields").hidden=type!=="code";document.getElementById("adminGameStockFields").hidden=type!=="game_id";const isNew=document.getElementById("productImageAdminProduct").value==="__new__";document.getElementById("adminStockEntryPanel").hidden=false;const stockBtn=document.getElementById("adminAddStockButton");if(stockBtn)stockBtn.hidden=isNew;const hint=document.querySelector("#adminStockEntryPanel .admin-product-stock-hint");}
-function resetAdminProductForm(){adminExistingGalleryUrls=[];adminNewGalleryFiles=[];const ids=["adminProductId","adminProductName","adminProductPrice","adminProductDescription","adminInstallmentLabel","adminStockCode","adminStockEmail","adminStockEmailKey","adminStockPassword","adminStockBackupCodes"];ids.forEach(id=>{const e=document.getElementById(id);if(e)e.value=""});document.getElementById("adminProductType").value="game_id";document.getElementById("adminGameName").value="Free Fire";toggleAdminPackageOptions();document.getElementById("adminProductStatus").value="available";document.getElementById("adminInstallmentLabel").value="";document.getElementById("adminPackageOptions").value="";toggleAdminPackageOptions();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminCoverPreview").hidden=true;document.getElementById("adminGalleryPreview").replaceChildren();document.getElementById("adminCurrentImages").replaceChildren();document.getElementById("adminProductId").readOnly=false;document.getElementById("productImageAdminSave").textContent="＋ ບັນທຶກສິນຄ້າ";document.getElementById("adminStockEntryPanel").hidden=true;toggleAdminStockFields();}
-function loadSelectedProductImageFields(){const id=document.getElementById("productImageAdminProduct").value;if(id==="__new__"||!id){resetAdminProductForm();return;}const p=productImageAdminProducts.find(x=>String(x.productId||x.id)===String(id));if(!p)return;document.getElementById("adminProductId").value=p.productId||p.id;document.getElementById("adminProductId").readOnly=true;document.getElementById("adminProductType").value=p.productType==="code"?"code":"game_id";document.getElementById("adminGameName").value=(/phantom/i.test(String(p.name||p.productName||""))?"ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ":(p.gameName||"Free Fire"));document.getElementById("adminProductName").value=p.name||"";document.getElementById("adminProductPrice").value=Number(p.price??p.Price??p.amount??p.Amount??p.unitPrice??0);document.getElementById("adminProductDescription").value=Array.isArray(p.description)?p.description.join("\n"):p.description||"";document.getElementById("adminProductStatus").value=p.status||"available";document.getElementById("adminInstallmentLabel").value=p.installmentLabel||"";document.getElementById("adminPackageOptions").value=formatAdminPackageOptions(p.packageOptions);toggleAdminPackageOptions();refreshAdminCodePackageSelect();renderAdminPackageStockSummary();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminStockCode").value="";document.getElementById("adminStockEmail").value="";document.getElementById("adminStockEmailKey").value="";document.getElementById("adminStockPassword").value="";document.getElementById("adminStockBackupCodes").value="";renderExistingGameAccounts(p);const cover=document.getElementById("adminCoverPreview");if(p.imageUrl){cover.src=p.imageUrl;cover.hidden=false;}else cover.hidden=true;adminExistingGalleryUrls=Array.isArray(p.galleryUrls)?p.galleryUrls.slice(0,20):[];adminNewGalleryFiles=[];renderAdminExistingGallery();renderAdminNewGalleryFiles();document.getElementById("productImageAdminSave").textContent="✓ ບັນທຶກການແກ້ໄຂ";document.getElementById("adminStockEntryPanel").hidden=false;toggleAdminStockFields();}
+function resetAdminProductForm(){adminExistingGalleryUrls=[];adminNewGalleryFiles=[];const ids=["adminProductId","adminProductName","adminProductPrice","adminProductDescription","adminInstallmentLabel","adminStockCode","adminStockEmail","adminStockEmailKey","adminStockPassword","adminStockBackupCodes"];ids.forEach(id=>{const e=document.getElementById(id);if(e)e.value=""});document.getElementById("adminProductType").value="game_id";document.getElementById("adminGameName").value="Free Fire";if(document.getElementById("adminProductCategory")){const ff=x3dAdminCategories.find(c=>/free\\s*fire/i.test(c.name||""))||x3dAdminCategories.find(c=>c.active!==false);document.getElementById("adminProductCategory").value=ff?String(ff.categoryId):"";syncAdminProductCategory();}toggleAdminPackageOptions();document.getElementById("adminProductStatus").value="available";document.getElementById("adminInstallmentLabel").value="";document.getElementById("adminPackageOptions").value="";toggleAdminPackageOptions();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminCoverPreview").hidden=true;document.getElementById("adminGalleryPreview").replaceChildren();document.getElementById("adminCurrentImages").replaceChildren();document.getElementById("adminProductId").readOnly=false;document.getElementById("productImageAdminSave").textContent="＋ ບັນທຶກສິນຄ້າ";document.getElementById("adminStockEntryPanel").hidden=true;toggleAdminStockFields();}
+function loadSelectedProductImageFields(){const id=document.getElementById("productImageAdminProduct").value;if(id==="__new__"||!id){resetAdminProductForm();return;}const p=productImageAdminProducts.find(x=>String(x.productId||x.id)===String(id));if(!p)return;document.getElementById("adminProductId").value=p.productId||p.id;document.getElementById("adminProductId").readOnly=true;document.getElementById("adminProductType").value=p.productType==="code"?"code":"game_id";document.getElementById("adminGameName").value=(/phantom/i.test(String(p.name||p.productName||""))?"ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ":(p.gameName||"Free Fire"));if(document.getElementById("adminProductCategory")){const c=x3dAdminCategories.find(x=>String(x.categoryId)===String(p.categoryId||""))||x3dAdminCategories.find(x=>String(x.name||"").trim()===String(p.gameName||"").trim());document.getElementById("adminProductCategory").value=c?String(c.categoryId):"";}document.getElementById("adminProductName").value=p.name||"";document.getElementById("adminProductPrice").value=Number(p.price??p.Price??p.amount??p.Amount??p.unitPrice??0);document.getElementById("adminProductDescription").value=Array.isArray(p.description)?p.description.join("\n"):p.description||"";document.getElementById("adminProductStatus").value=p.status||"available";document.getElementById("adminInstallmentLabel").value=p.installmentLabel||"";document.getElementById("adminPackageOptions").value=formatAdminPackageOptions(p.packageOptions);toggleAdminPackageOptions();refreshAdminCodePackageSelect();renderAdminPackageStockSummary();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminStockCode").value="";document.getElementById("adminStockEmail").value="";document.getElementById("adminStockEmailKey").value="";document.getElementById("adminStockPassword").value="";document.getElementById("adminStockBackupCodes").value="";renderExistingGameAccounts(p);const cover=document.getElementById("adminCoverPreview");if(p.imageUrl){cover.src=p.imageUrl;cover.hidden=false;}else cover.hidden=true;adminExistingGalleryUrls=Array.isArray(p.galleryUrls)?p.galleryUrls.slice(0,20):[];adminNewGalleryFiles=[];renderAdminExistingGallery();renderAdminNewGalleryFiles();document.getElementById("productImageAdminSave").textContent="✓ ບັນທຶກການແກ້ໄຂ";document.getElementById("adminStockEntryPanel").hidden=false;toggleAdminStockFields();}
 
 function renderAdminExistingGallery(){
  const wrap=document.getElementById("adminCurrentImages");if(!wrap)return;wrap.replaceChildren();
@@ -14261,7 +14547,12 @@ async function saveAdminProduct(){
  const price=Number(priceRaw);
  const description=document.getElementById("adminProductDescription").value.trim();
  const installmentLabel=document.getElementById("adminInstallmentLabel").value.trim();
- const gameName=document.getElementById("adminGameName").value;
+ const selectedCategoryId=document.getElementById("adminProductCategory")?.value||"";
+ const selectedCategory=x3dAdminCategories.find(c=>String(c.categoryId)===String(selectedCategoryId));
+ if(!selectedCategoryId||!selectedCategory){productImageAdminMessage("ກະລຸນາເລືອກໝວດໝູ່ສິນຄ້າ",true);return;}
+ const gameName=String(selectedCategory.name||"");
+ document.getElementById("adminGameName").value=gameName;
+ const categoryId=selectedCategoryId;
  const status=document.getElementById("adminProductStatus").value;
  const productType=document.getElementById("adminProductType").value;
  const coverFile=document.getElementById("productImageCoverFile").files[0];
@@ -14270,8 +14561,9 @@ async function saveAdminProduct(){
  if(adminExistingGalleryUrls.length+galleryFiles.length>20){productImageAdminMessage("ຮູບເພີ່ມເຕີມລວມຮູບເກົ່າບໍ່ເກີນ 20 ຮູບ",true);return;}
  if(!editing&&!coverFile){productImageAdminMessage("ກະລຸນາເລືອກຮູບປົກສິນຄ້າ",true);return;}
  btn.disabled=true;
- const oldLabel=btn.textContent;
- btn.textContent="ກຳລັງບັນທຶກ...";
+ const oldLabel=btn.innerHTML;
+ btn.classList.add("is-loading");
+ btn.innerHTML='<span class="admin-button-spinner"></span> ກຳລັງບັນທຶກ...';
  productImageAdminMessage("ກຳລັງອັບຮູບ ແລະບັນທຶກລົງ Sheets...",false);
  try{
   // Resize and upload in small parallel batches: faster without flooding Apps Script.
@@ -14287,7 +14579,7 @@ async function saveAdminProduct(){
   if(isHelperCodeProduct(gameName,productType) && !packageOptions.length) throw new Error("ກະລຸນາກຳນົດແພັກເກັດ ແລະລາຄາແຕ່ລະໄລຍະກ່ອນ");
   const displayPrice=packageOptions.length?Math.min(...packageOptions.map(x=>Number(x.price)||0)):price;
   document.getElementById("adminProductPrice").value=displayPrice;
-  const payload={token:productImageAdminToken,productId,name,price:displayPrice,description,installmentLabel,gameName,status,productType,packageOptions};
+  const payload={token:productImageAdminToken,productId,name,price:displayPrice,description,installmentLabel,gameName,categoryId,status,productType,packageOptions};
   if(editing){
    // Backend now saves product fields and image URLs in one Sheets update/API call.
    if(coverFile)payload.imageUrl=imageUrl;
@@ -14324,7 +14616,7 @@ async function saveAdminProduct(){
   adminNewGalleryFiles=[];
   productImageAdminMessage(editing?"ແກ້ໄຂສິນຄ້າສຳເລັດ · ຂໍ້ມູນແລະຮູບຖືກບັນທຶກແລ້ວ":"ເພີ່ມສິນຄ້າ ແລະສະຕັອກສຳເລັດ · ບັນທຶກລົງ Sheets ແລ້ວ",false);
  }catch(e){productImageAdminMessage(e.message||"ບັນທຶກບໍ່ສຳເລັດ",true);}
- finally{btn.disabled=false;btn.textContent=oldLabel;}
+ finally{btn.disabled=false;btn.classList.remove("is-loading");btn.innerHTML=oldLabel;}
 }
 function renderExistingGameAccounts(product){
  const panel=document.getElementById("adminExistingAccountEditor");
@@ -14494,6 +14786,10 @@ let x3dAdminOrders = [];
 let x3dAdminOrderFilter = "all";
 let x3dAdminOrderBusy = false;
 let x3dAdminDashboardBusy = false;
+let x3dAdminSeenOrderIds = null;
+let x3dOrderPollTimer = null;
+let x3dOrderSoundEnabled = false;
+let x3dOrderAudioContext = null;
 
 function formatX3DKip(value){
   return (Number(value)||0).toLocaleString("en-US")+" ₭";
@@ -14518,6 +14814,7 @@ async function refreshX3DAdminDashboard(){
     put("x3dDashPending",(Number(t.pendingOrders)||0).toLocaleString("en-US"));
     put("x3dDashReserved","ຈອງສະຕັອກ "+(Number(t.reservedStock)||0).toLocaleString("en-US")+" ລາຍການ");
     put("x3dDashRejected",(Number(t.rejectedOrders)||0).toLocaleString("en-US"));
+    put("x3dDashTotalOrders",(Number(t.totalOrders)||0).toLocaleString("en-US"));
     const days=Array.isArray(result.dailySales)?result.dailySales:[];
     const total=days.reduce((sum,d)=>sum+(Number(d.amount)||0),0);
     put("x3dDashWeekTotal",formatX3DKip(total));
@@ -14530,6 +14827,18 @@ async function refreshX3DAdminDashboard(){
         const compact=amount>=1000000?(amount/1000000).toFixed(1)+"M":amount>=1000?Math.round(amount/1000)+"K":String(amount);
         return '<div class="x3d-dashboard-bar-col" title="'+escapeHtml(formatX3DKip(amount))+' · '+Number(d.count||0)+' ອໍເດີ"><span class="x3d-dashboard-bar-value">'+(amount?compact:"0")+'</span><div class="x3d-dashboard-bar" style="height:'+height+'px"></div><span class="x3d-dashboard-bar-label">'+escapeHtml(d.label||"")+'</span></div>';
       }).join("");
+    }
+    const categoryRows=document.getElementById("x3dDashCategoryRows");
+    if(categoryRows){
+      const categories=Array.isArray(result.categoryStats)?result.categoryStats:[];
+      categoryRows.innerHTML=categories.length?categories.map(function(c){
+        return '<tr><td><strong>'+escapeHtml(c.categoryName||c.categoryId||"—")+'</strong><small>'+escapeHtml(c.categoryId||"")+'</small></td>'+ 
+          '<td>'+Number(c.productCount||0).toLocaleString("en-US")+'</td>'+ 
+          '<td>'+Number(c.soldOrders||0).toLocaleString("en-US")+'</td>'+ 
+          '<td><b>'+formatX3DKip(c.salesAmount)+'</b></td>'+ 
+          '<td><span class="x3d-dash-stock-pill">'+Number(c.availableStock||0).toLocaleString("en-US")+' ລາຍການ</span></td>'+ 
+          '<td>'+formatX3DKip(c.stockValue)+'</td></tr>';
+      }).join(""):'<tr><td colspan="6">ຍັງບໍ່ມີຂໍ້ມູນໝວດໝູ່</td></tr>';
     }
     const productRows=document.getElementById("x3dDashProductRows");
     if(productRows){
@@ -14563,6 +14872,8 @@ function switchX3DAdminTab(tab, button){
   const dashboard = document.getElementById("x3dAdminDashboardSection");
   const products = document.getElementById("x3dAdminProductsSection");
   const orders = document.getElementById("x3dAdminOrdersSection");
+  const categories = document.getElementById("x3dAdminCategoriesSection");
+  if(categories) categories.hidden = tab !== "categories";
   if(dashboard) dashboard.hidden = tab !== "dashboard";
   if(products) products.hidden = tab !== "products";
   if(orders) orders.hidden = tab !== "orders";
@@ -14574,6 +14885,11 @@ function switchX3DAdminTab(tab, button){
     if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · LIVE STORE STATISTICS";
     if(mark) mark.innerHTML = icon("chart-no-axes-combined","lg");
     refreshX3DAdminDashboard();
+  }else if(tab === "categories"){
+    if(title) title.textContent = "ຈັດການໝວດໝູ່";
+    if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · CATEGORY MANAGEMENT";
+    if(mark) mark.innerHTML = icon("layout-grid","lg");
+    loadAdminCategories();
   }else if(tab === "orders"){
     if(title) title.textContent = "ຈັດການຄຳສັ່ງຊື້";
     if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · ORDER MANAGEMENT";
@@ -14611,7 +14927,19 @@ async function refreshX3DAdminOrders(){
   box.innerHTML = '<div class="x3d-admin-orders-empty">ກຳລັງໂຫຼດອໍເດີ...</div>';
   try{
     const result = await apiRequest("adminGetOrders",{token:token});
-    x3dAdminOrders = Array.isArray(result.orders) ? result.orders : [];
+    const incomingOrders = Array.isArray(result.orders) ? result.orders : [];
+    const incomingIds = incomingOrders.map(o => String(o.orderId || "")).filter(Boolean);
+    if(x3dAdminSeenOrderIds !== null){
+      const newOrders = incomingOrders.filter(o => {
+        const id = String(o.orderId || "");
+        return id && !x3dAdminSeenOrderIds.has(id);
+      });
+      if(newOrders.length){
+        newOrders.forEach(o => showX3DNewOrderAlert(o));
+      }
+    }
+    x3dAdminSeenOrderIds = new Set(incomingIds);
+    x3dAdminOrders = incomingOrders;
     const pending = x3dAdminOrders.filter(o => String(o.status || "pending").toLowerCase() === "pending").length;
     const count = document.getElementById("x3dAdminPendingCount");
     if(count) count.textContent = String(pending);
@@ -15919,6 +16247,288 @@ body.dark-mode #shopMenuWrap .shop-drawer-logout{background:#301b25;border-color
 })();
 </script>
 
+
+<style id="x3d-premium-admin-white-blue">
+:root{--x3d-admin-blue:#087cff;--x3d-admin-cyan:#22b5ff;--x3d-admin-ink:#142238;--x3d-admin-muted:#718399;--x3d-admin-line:#dcecff;--x3d-admin-bg:#f5faff}
+.product-image-admin-overlay{background:rgba(10,28,52,.58)!important;backdrop-filter:blur(16px)!important;padding:clamp(8px,2vw,26px)!important}
+.product-image-admin-card{width:min(1180px,100%)!important;max-height:96dvh!important;padding:clamp(17px,2.7vw,34px)!important;border:1px solid #dcecff!important;border-radius:26px!important;background:#fff!important;color:var(--x3d-admin-ink)!important;box-shadow:0 28px 90px rgba(13,67,122,.22)!important}
+.admin-panel-heading{gap:15px!important;margin:0 48px 20px 0!important;padding:0 0 19px!important;border-bottom:1px solid var(--x3d-admin-line)!important}
+.admin-panel-mark{width:54px!important;height:54px!important;flex:0 0 54px!important;border-radius:17px!important;background:linear-gradient(145deg,var(--x3d-admin-blue),var(--x3d-admin-cyan))!important;box-shadow:0 8px 20px rgba(8,124,255,.2)!important}
+.admin-panel-heading h2{color:#102b49!important;font-size:clamp(19px,2.2vw,25px)!important;font-weight:950!important}
+.admin-panel-heading p{color:#7b91aa!important;font-size:9px!important;letter-spacing:1.35px!important}
+.product-image-admin-close{width:40px!important;height:40px!important;border-radius:13px!important;background:#eef7ff!important;color:#1768b5!important}
+.x3d-admin-tabs{position:sticky;top:-1px;z-index:8;display:flex;gap:8px;overflow-x:auto;padding:8px;margin:0 0 22px;border:1px solid #e0efff;border-radius:17px;background:rgba(247,251,255,.96);box-shadow:0 5px 18px rgba(20,83,145,.05);scrollbar-width:thin}
+.x3d-admin-tabs button{flex:1 0 auto;min-height:43px;padding:10px 15px;border:1px solid transparent;border-radius:12px;background:transparent;color:#60758d;font:inherit;font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer;transition:.18s}
+.x3d-admin-tabs button:hover{background:#edf7ff;color:var(--x3d-admin-blue)}
+.x3d-admin-tabs button.active{border-color:#cfe7ff;background:linear-gradient(110deg,#e8f4ff,#f5fbff);color:#0874df;box-shadow:0 4px 12px rgba(8,124,255,.09)}
+.x3d-admin-tabs button span{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:5px;padding:0 5px;border-radius:20px;background:#e2efff;color:#126bc2;font-size:10px}
+.x3d-admin-orders-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 17px}
+.x3d-admin-orders-head h3{color:#142f4e;font-size:clamp(17px,2vw,21px);font-weight:950}
+.x3d-admin-orders-head p{margin-top:5px;color:#7a8da3;font-size:11px;line-height:1.6}
+.x3d-admin-refresh{min-height:40px;padding:9px 14px;border:1px solid #cfe5fb;border-radius:12px;background:#f2f8ff;color:#176bb6;font:inherit;font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer}
+.x3d-dashboard-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0 20px}
+.x3d-dashboard-card{position:relative;min-width:0;overflow:hidden;padding:18px 17px;border:1px solid #e0edfa;border-radius:18px;background:#fff;box-shadow:0 7px 22px rgba(26,83,137,.055)}
+.x3d-dashboard-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#087cff,#4cc5ff)}
+.x3d-dashboard-card span{display:block;color:#718399;font-size:11px;font-weight:850;line-height:1.5}
+.x3d-dashboard-card b{display:block;margin-top:9px;color:#173a60;font-size:clamp(22px,2.4vw,29px);font-weight:1000;letter-spacing:-.5px;overflow-wrap:anywhere}
+.x3d-dashboard-card small{display:block;margin-top:6px;color:#91a1b3;font-size:10px;line-height:1.55}
+.x3d-dashboard-card.sales b{color:#087cff}.x3d-dashboard-card.stock b{color:#168a63}.x3d-dashboard-card.pending b{color:#d58a19}.x3d-dashboard-card.rejected b{color:#e05262}.x3d-dashboard-card.total b{color:#315fc4}.x3d-dashboard-card.value b{color:#5c69bc}
+.x3d-dashboard-chart-card{margin-top:15px;padding:19px;border:1px solid #e0edfa;border-radius:19px;background:#fff;box-shadow:0 7px 22px rgba(26,83,137,.05)}
+.x3d-dashboard-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.x3d-dashboard-chart-head h4{color:#183b60;font-size:15px;font-weight:950}
+.x3d-dashboard-chart-head p{margin-top:4px;color:#8294a8;font-size:10px}
+.x3d-dashboard-chart-head>b{color:#087cff;font-size:16px;font-weight:950}
+.x3d-dashboard-bars{min-height:150px;gap:clamp(8px,2vw,20px);align-items:end;padding:12px 6px 0;border-bottom:1px solid #e6eff8}
+.x3d-dashboard-bar{border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#38baff,#087cff);box-shadow:0 4px 12px rgba(8,124,255,.13)}
+.x3d-dashboard-bar-value,.x3d-dashboard-bar-label{color:#718399;font-size:10px}
+.x3d-dashboard-table-wrap{overflow-x:auto;border:1px solid #e6eff8;border-radius:13px}
+.x3d-dashboard-product-table{width:100%;border-collapse:collapse;min-width:650px}
+.x3d-dashboard-product-table th{padding:12px;background:#f3f8ff;color:#60758d;font-size:10px;text-align:left}
+.x3d-dashboard-product-table td{padding:12px;border-top:1px solid #edf3fa;color:#425a73;font-size:11px}
+.x3d-dashboard-product-table td strong{color:#183b60}.x3d-dashboard-product-table td small{display:block;margin-top:4px;color:#93a2b2}
+#productImageAdminEditor{padding:18px;border:1px solid #e2eef9;border-radius:20px;background:#fbfdff}
+.admin-panel-toolbar{padding:15px!important;border:1px solid #e1edf8!important;border-radius:16px!important;background:#f5faff!important}
+.admin-product-grid{gap:17px!important}
+.product-image-admin-card label{color:#31516f!important;font-size:12px!important;font-weight:850!important}
+.product-image-admin-card input,.product-image-admin-card select,.product-image-admin-card textarea{border:1px solid #d9e7f5!important;border-radius:12px!important;background:#fff!important;color:#173653!important;box-shadow:none!important}
+.product-image-admin-card input:focus,.product-image-admin-card select:focus,.product-image-admin-card textarea:focus{border-color:#2696ff!important;box-shadow:0 0 0 4px rgba(38,150,255,.12)!important}
+.admin-stock-entry{border:1px solid #d8eaff!important;border-radius:18px!important;background:#f4faff!important}
+.admin-panel-actions{border-top:1px solid #e3edf7!important}
+.product-image-admin-primary{background:linear-gradient(110deg,#087cff,#22b5ff)!important;box-shadow:0 8px 18px rgba(8,124,255,.17)!important}
+.product-image-admin-secondary{border:1px solid #d7e9fa!important;background:#eff7ff!important;color:#205985!important}
+.x3d-category-admin-form,.x3d-admin-category-row,.x3d-admin-orders-list>*{border-color:#e0edf9!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(26,83,137,.045)!important}
+.x3d-category-admin-form{padding:17px!important;background:#f8fbff!important}
+.x3d-admin-category-row{padding:12px!important;background:#fff!important}
+.x3d-admin-category-meta b{color:#173b60!important}
+.x3d-admin-category-meta small{color:#8193a7!important}
+.x3d-admin-order-filters{display:flex;gap:8px;overflow-x:auto;padding:5px 0 12px}
+.x3d-admin-order-filters button{flex:0 0 auto;padding:10px 14px;border:1px solid #dceafa;border-radius:11px;background:#fff;color:#647b94;font:inherit;font-size:11px;font-weight:850;cursor:pointer}
+.x3d-admin-order-filters button.active{border-color:#acd6ff;background:#eaf5ff;color:#0874df}
+#x3dAdminOrdersMessage,#x3dDashMessage,#x3dAdminCategoryStatus{display:block;margin-top:12px;color:#3675ad;font-size:11px;line-height:1.6}
+@media(max-width:760px){
+ .product-image-admin-card{padding:17px!important;border-radius:20px!important}
+ .x3d-dashboard-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .x3d-dashboard-card{padding:14px 12px;border-radius:15px}
+ .x3d-admin-orders-head{align-items:flex-start}
+ .x3d-admin-refresh{padding:9px 10px;font-size:11px}
+ .x3d-admin-tabs{margin-bottom:16px}
+ #productImageAdminEditor{padding:12px}
+}
+@media(max-width:430px){
+ .x3d-dashboard-cards{grid-template-columns:1fr 1fr}
+ .x3d-dashboard-card b{font-size:21px}
+ .x3d-admin-orders-head p{font-size:10px}
+ .admin-panel-heading{margin-right:42px!important}
+}
+</style>
+
+
+
+<style id="x3d-user-requested-visual-fixes">
+/* Remove duplicate category filter heading/tabs; the category showcase is the navigation. */
+.game-filter-panel{display:none!important}
+.x3d-showcase-heading{background:linear-gradient(120deg,#f8fcff,#eaf5ff 55%,#dceeff)!important;border:1px solid #b9dcff!important;box-shadow:0 10px 28px rgba(25,126,220,.10)!important;color:#123b65!important}
+.x3d-showcase-heading>span{color:#087cff!important}
+.x3d-showcase-heading h2{color:#123b65!important;text-shadow:none!important}
+.x3d-showcase-heading p{color:#587895!important}
+.x3d-category-banner{background-color:#eaf5ff!important;color:#075db4!important;border:1px solid #8ec8ff!important;box-shadow:0 8px 24px rgba(0,125,255,.12)!important}
+.x3d-category-banner span{text-shadow:none!important;color:#075db4!important}
+.x3d-category-banner span{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.x3d-product-sold-count,.x3d-product-sold-count *{display:none!important}
+#homeSiteStats,.stock-summary{display:none!important}
+#profileModal .modal-content,#profileModal .modal-dialog{max-height:90vh;overflow:hidden}
+#profileModal .profile-modern-body{max-height:calc(90vh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#profileAvatar{overflow:hidden;position:relative}
+#profileAvatar.has-photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+.x3d-category-all-page{min-height:70vh;background:#f5faff;padding:24px 0 50px}
+.x3d-category-all-shell{width:min(1200px,calc(100% - 28px));margin:0 auto}
+.x3d-category-all-back{border:1px solid #c7e2fa;background:#fff;color:#087cff;border-radius:12px;padding:10px 15px;font-weight:850;cursor:pointer}
+.x3d-category-all-heading{margin:20px 0;padding:18px 20px;background:linear-gradient(120deg,#fff,#eaf5ff);border:1px solid #c8e4ff;border-radius:18px}
+.x3d-category-all-heading h2{margin:0;color:#123b65;font-size:clamp(22px,3vw,30px)}
+.x3d-category-all-heading p{margin:6px 0 0;color:#66819a;font-size:13px}
+.x3d-category-all-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+@media(max-width:600px){.x3d-category-all-page{padding-top:14px}.x3d-category-all-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+</style>
+
+
+<style id="x3d-admin-separate-sections-fix">
+/* Each admin tab owns its own page. Never let dashboard cards bleed into other tabs. */
+#x3dAdminDashboardSection[hidden],
+#x3dAdminProductsSection[hidden],
+#x3dAdminCategoriesSection[hidden],
+#x3dAdminOrdersSection[hidden]{
+  display:none!important;
+}
+#x3dAdminDashboardSection:not([hidden]){display:block!important}
+
+/* Dashboard metrics belong only to the Statistics tab. */
+#x3dAdminOrdersSection .x3d-admin-stats{display:none!important}
+
+/* Give each management area a clear, independent workspace/card. */
+#x3dAdminProductsSection{
+  padding:18px!important;
+  border:1px solid #dcecff!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,#ffffff,#f7fbff)!important;
+  box-shadow:0 9px 28px rgba(21,91,155,.07)!important;
+}
+#x3dAdminProductsSection #productImageAdminEditor{
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#x3dAdminProductsSection .admin-panel-toolbar{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;margin-bottom:18px;padding:14px;
+  border:1px solid #e2effc;border-radius:15px;background:#f4f9ff;
+}
+#x3dAdminProductsSection .admin-product-grid{
+  padding:17px;border:1px solid #e2effc;border-radius:16px;background:#fff;
+}
+#x3dAdminCategoriesSection{
+  padding:18px!important;border:1px solid #dcecff!important;
+  border-radius:20px!important;background:linear-gradient(145deg,#fff,#f7fbff)!important;
+  box-shadow:0 9px 28px rgba(21,91,155,.07)!important;
+}
+#x3dAdminCategoriesSection .x3d-category-admin-form{
+  padding:17px;border:1px solid #e2effc;border-radius:16px;background:#fff;
+}
+#x3dAdminCategoriesSection #x3dAdminCategoryList{
+  margin-top:16px;padding:15px;border:1px solid #e2effc;
+  border-radius:16px;background:#fff;
+}
+#x3dAdminOrdersSection{
+  padding:18px!important;border:1px solid #dcecff!important;
+  border-radius:20px!important;background:linear-gradient(145deg,#fff,#f7fbff)!important;
+  box-shadow:0 9px 28px rgba(21,91,155,.07)!important;
+}
+#x3dAdminOrdersSection .x3d-admin-order-filters{
+  padding:10px;border:1px solid #e2effc;border-radius:14px;background:#f4f9ff;
+}
+#x3dAdminOrdersSection #x3dAdminOrdersList{
+  margin-top:14px;padding:14px;border:1px solid #e2effc;
+  border-radius:16px;background:#fff;
+}
+@media(max-width:620px){
+  #x3dAdminProductsSection,#x3dAdminCategoriesSection,#x3dAdminOrdersSection{padding:12px!important}
+  #x3dAdminProductsSection .admin-product-grid,
+  #x3dAdminCategoriesSection .x3d-category-admin-form{padding:12px}
+  #x3dAdminOrdersSection #x3dAdminOrdersList{padding:9px}
+}
+</style>
+
+
+<script id="x3d-admin-order-notifications">
+function x3dAdminModalIsOpen(){
+  const modal=document.getElementById("productImageAdminModal");
+  return !!(modal && modal.classList.contains("show"));
+}
+function x3dOrderSoundButton(){
+  return document.getElementById("x3dAdminSoundToggle");
+}
+function toggleX3DOrderSound(){
+  x3dOrderSoundEnabled=!x3dOrderSoundEnabled;
+  const button=x3dOrderSoundButton();
+  if(button){
+    button.classList.toggle("sound-enabled",x3dOrderSoundEnabled);
+    button.textContent=x3dOrderSoundEnabled?"🔊 ເປີດສຽງເວົ້າແລ້ວ":"🔇 ປິດສຽງເວົ້າ";
+  }
+  if(x3dOrderSoundEnabled){
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){
+        if(!x3dOrderAudioContext)x3dOrderAudioContext=new AC();
+        if(x3dOrderAudioContext.state==="suspended")x3dOrderAudioContext.resume();
+        playX3DOrderChime();
+      }
+    }catch(e){}
+  }
+}
+function playX3DOrderChime(order){
+  if(!x3dOrderSoundEnabled)return;
+  try{
+    if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window))return;
+    // Cancel an unfinished announcement so every newly detected order gets a clear announcement.
+    window.speechSynthesis.cancel();
+    const message = "ມີຄຳສັ່ງຊື້ໃໝ່ເຂົ້າມາ";
+    const utterance = new SpeechSynthesisUtterance(message);
+    utterance.lang = "lo-LA";
+    utterance.rate = 0.92;
+    utterance.pitch = 1.05;
+    utterance.volume = 1;
+    // If Lao voice is unavailable, use the browser's default voice to read the same Lao text.
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const laoVoice = voices.find(v => /^lo(-|$)/i.test(v.lang || ""));
+    if(laoVoice) utterance.voice = laoVoice;
+    window.speechSynthesis.speak(utterance);
+  }catch(e){
+    console.warn("Order voice notification unavailable:",e);
+  }
+}
+function showX3DNewOrderAlert(order){
+  playX3DOrderChime(order);
+  let toast=document.getElementById("x3dOrderToast");
+  if(!toast){
+    toast=document.createElement("div");
+    toast.id="x3dOrderToast";
+    toast.setAttribute("role","status");
+    toast.setAttribute("aria-live","polite");
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML='🛒 ມີຄຳສັ່ງຊື້ໃໝ່!<small>'+
+    escapeHtml(order.productName||order.orderId||"New order")+
+    ' · '+escapeHtml(order.customerName||"ລູກຄ້າ")+'</small>';
+  toast.classList.add("show");
+  if(window.x3dOrderToastTimer)clearTimeout(window.x3dOrderToastTimer);
+  window.x3dOrderToastTimer=setTimeout(()=>toast.classList.remove("show"),6500);
+  if(typeof refreshX3DAdminDashboard==="function")refreshX3DAdminDashboard();
+}
+function startX3DOrderPolling(){
+  if(x3dOrderPollTimer)clearInterval(x3dOrderPollTimer);
+  x3dAdminSeenOrderIds=null;
+  // First request establishes a baseline and does not announce old orders.
+  refreshX3DAdminOrders();
+  x3dOrderPollTimer=setInterval(()=>{
+    if(!x3dAdminModalIsOpen())return;
+    const admin=typeof currentAdminUser==="function"?currentAdminUser():null;
+    if(!admin||!admin.token)return;
+    refreshX3DAdminOrders();
+  },15000);
+}
+function stopX3DOrderPolling(){
+  if(x3dOrderPollTimer){clearInterval(x3dOrderPollTimer);x3dOrderPollTimer=null;}
+}
+</script>
+
+<style id="admin-category-product-fixes-20261208">
+.admin-category-quick-create{align-self:end;min-width:0;padding:12px;border:1px solid #d7e9f8;border-radius:14px;background:linear-gradient(120deg,#f0f8ff,#fff)}
+.admin-category-quick-create>label{display:block;margin:0 0 7px;font-size:12px;font-weight:900;color:#31516f}
+.admin-category-quick-row{display:flex;gap:8px;align-items:center}
+.admin-category-quick-row input{flex:1;min-width:0;margin:0!important}
+.admin-category-quick-row button{flex:0 0 auto;min-height:46px;white-space:nowrap}
+.admin-category-quick-create small{display:block;margin-top:7px;color:#7892aa;font-size:10px;line-height:1.5}
+.admin-button-spinner{display:inline-block;width:17px;height:17px;margin-right:7px;vertical-align:-3px;border:2px solid rgba(255,255,255,.42);border-top-color:#fff;border-radius:50%;animation:adminButtonSpin .7s linear infinite}
+@keyframes adminButtonSpin{to{transform:rotate(360deg)}}
+.product-image-admin-primary.is-loading,.product-image-admin-secondary.is-loading{opacity:.9;cursor:wait}
+.product-image-admin-card button:disabled{opacity:.78;cursor:wait}
+#adminCoverPreview{width:min(100%,480px);max-width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:contain;background:#07152c;padding:5px}
+#x3dAdminCategoryBannerPreview,#x3dAdminCategoryCoverPreview{display:block;width:min(100%,480px);max-width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:contain;background:#07152c;padding:5px;border:1px solid #cfe4f8;border-radius:12px}
+#mainBannerSlider{aspect-ratio:16/9!important;height:auto!important;min-height:0!important}
+#mainBannerSlider .banner-slide{object-fit:contain!important;object-position:center!important;background:#07152c!important}
+.x3d-category-banner{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:#07152c!important;aspect-ratio:16/9;min-height:0!important;height:auto!important}
+.product-image{height:auto!important;aspect-ratio:16/9;min-height:0;background:#07152c!important}
+.product-image>img{width:100%;height:100%;object-fit:contain!important;object-position:center!important;background:#07152c}
+.detail-main-image{height:auto!important;aspect-ratio:16/9;background:#07152c!important}
+.detail-main-image img{object-fit:contain!important}
+@media(max-width:600px){
+ .admin-category-quick-row{flex-direction:column;align-items:stretch}
+ .admin-category-quick-row button{width:100%}
+ #adminCoverPreview,#x3dAdminCategoryBannerPreview,#x3dAdminCategoryCoverPreview{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.admin-button-spinner{animation-duration:1.8s}}
+</style>
 </body>
 
 <style id="receipt-logo-compact-update">
