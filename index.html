@@ -6827,99 +6827,30 @@ alt="LAO GAMING PRO X3D">
     </svg>
   </button>
 
-  <div class="shop-menu-panel" id="shopMenuPanel">
-    <div class="shop-menu-title">
-      <span class="shop-menu-brand-logo"><img src="https://i.ibb.co/NgGpwtMS/ea1a5757-892f-4b28-b551-b852343e691e.jpg" alt="LAO GAMING PRO X3D logo"></span>
-      <span class="shop-menu-brand-copy"><strong>LAO GAMING PRO X3D</strong><small>ONLINE GAME SHOP</small></span>
+  <div class="shop-menu-overlay" id="shopMenuOverlay" onclick="closeShopMenu()" aria-hidden="true"></div>
+  <div class="shop-menu-panel" id="shopMenuPanel" aria-hidden="true" role="dialog" aria-label="ເມນູຮ້ານຄ້າ">
+    <div class="shop-drawer-header">
+      <div class="shop-drawer-brand">
+        <span class="shop-menu-brand-logo"><img src="https://i.ibb.co/NgGpwtMS/ea1a5757-892f-4b28-b551-b852343e691e.jpg" alt="LAO GAMING PRO X3D logo"></span>
+        <span class="shop-menu-brand-copy"><strong>LAO GAMING PRO X3D</strong><small>ONLINE GAME SHOP</small></span>
+      </div>
+      <button class="shop-drawer-close" type="button" onclick="closeShopMenu()" aria-label="ປິດເມນູ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
     </div>
-
-    <button class="shop-menu-item" type="button" onclick="shopMenuGo('home')">
-      <span class="shop-menu-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 10.5L12 3l9 7.5"/>
-          <path d="M5.5 9.5V21h13V9.5"/>
-          <path d="M9.5 21v-6h5v6"/>
-        </svg>
-      </span>
-      <span>ໜ້າຫຼັກ</span>
-    </button>
-
-    <button class="shop-menu-item" type="button" onclick="shopMenuGo('shop')">
-      <span class="shop-menu-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 8h10a5 5 0 0 1 4.8 6.4l-1 3.3a2 2 0 0 1-3.6.6l-1.6-2.3H8.4l-1.6 2.3a2 2 0 0 1-3.6-.6l-1-3.3A5 5 0 0 1 7 8Z"/>
-          <path d="M7 11v4M5 13h4"/>
-          <path d="M16.5 12.5h.01M19 14h.01"/>
-        </svg>
-      </span>
-      <span>ລາຍການສິນຄ້າ</span>
-    </button>
-
-    <button id="menuHistoryItem" class="shop-menu-item history-menu" type="button"
-            onclick="shopMenuHistory()">
-      <span class="shop-menu-icon history">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 12a9 9 0 1 0 3-6.7"/>
-          <path d="M3 4v5h5"/>
-          <path d="M12 7v5l3 2"/>
-        </svg>
-      </span>
-      <span>ປະຫວັດການຊື້</span>
-    </button>
-
-    <button id="musicMenuItem" class="shop-menu-item music-menu" type="button"
-            onclick="toggleBackgroundMusic()">
-      <span class="shop-menu-icon music">
-        <svg id="musicMenuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18V5l10-2v13"/>
-          <circle cx="6" cy="18" r="3"/>
-          <circle cx="16" cy="16" r="3"/>
-        </svg>
-      </span>
-      <span id="musicMenuText">ເປີດເພງ</span>
-    </button>
-
-    <button id="menuRegisterItem" class="shop-menu-item register-menu" type="button"
-            onclick="shopMenuRegister()">
-      <span class="shop-menu-icon register">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="8" r="4"/>
-          <path d="M2 21c.8-4 3.5-6 7-6s6.2 2 7 6"/>
-          <path d="M19 8v6M16 11h6"/>
-        </svg>
-      </span>
-      <span>ສະໝັກສະມາຊິກ</span>
-    </button>
-
-    <button id="menuProfileItem" class="shop-menu-item profile-menu" type="button"
-            onclick="shopMenuProfile()" style="display:none">
-      <span class="shop-menu-icon profile">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M4 21c.8-4 3.5-6 8-6s7.2 2 8 6"/>
-        </svg>
-      </span>
-      <span id="menuProfileText">ໂປຣໄຟລ໌</span>
-    </button>
-
-    <button id="menuLoginItem" class="shop-menu-item login-menu" type="button"
-            onclick="shopMenuLogin()">
-      <span class="shop-menu-icon login">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 17l5-5-5-5"/>
-          <path d="M15 12H3"/>
-          <path d="M21 19V5a2 2 0 0 0-2-2h-5"/>
-        </svg>
-      </span>
-      <span id="menuLoginText" class="auth-title">ເຂົ້າສູ່ລະບົບ</span>
-    </button>
+    <div class="shop-drawer-account">
+      <span class="shop-drawer-avatar" id="shopDrawerAvatar">G</span>
+      <span class="shop-drawer-account-copy"><strong id="shopDrawerName">ຍິນດີຕ້ອນຮັບ</strong><small id="shopDrawerStatus">ONLINE GAME SHOP</small></span>
+    </div>
+    <div class="shop-drawer-section-label">ເມນູຫຼັກ</div>
+    <nav class="shop-drawer-nav" aria-label="Main navigation">
+      <button class="shop-menu-item" type="button" onclick="shopMenuGo('home')"><span class="shop-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span>ໜ້າຫຼັກ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="shop-menu-item" type="button" onclick="shopMenuGo('shop')"><span class="shop-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5m8-5v5"/></svg></span><span>ລາຍການສິນຄ້າ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button id="menuHistoryItem" class="shop-menu-item history-menu" type="button" onclick="shopMenuHistory()"><span class="shop-menu-icon history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span>ປະຫວັດສັ່ງຊື້</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button id="musicMenuItem" class="shop-menu-item music-menu" type="button" onclick="toggleBackgroundMusic()"><span class="shop-menu-icon music"><svg id="musicMenuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span><span id="musicMenuText">ເປີດເພງ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button id="menuRegisterItem" class="shop-menu-item register-menu" type="button" onclick="shopMenuRegister()"><span class="shop-menu-icon register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c.8-4 3.5-6 7-6s6.2 2 7 6M19 8v6m-3-3h6"/></svg></span><span>ສະໝັກສະມາຊິກ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button id="menuLoginItem" class="shop-menu-item login-menu" type="button" onclick="shopMenuLogin()"><span class="shop-menu-icon login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M21 19V5a2 2 0 0 0-2-2h-5"/></svg></span><span id="menuLoginText" class="auth-title">ເຂົ້າສູ່ລະບົບ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button id="menuProfileItem" class="shop-menu-item profile-menu" type="button" onclick="shopMenuProfile()" style="display:none"><span class="shop-menu-icon profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 3.5-6 8-6s7.2 2 8 6"/></svg></span><span id="menuProfileText">ໂປຣໄຟລ໌</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+    </nav>
+    <div class="shop-drawer-bottom"><button id="menuLogoutItem" class="shop-drawer-logout" type="button" onclick="closeShopMenu();logoutAccount()" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M21 19V5a2 2 0 0 0-2-2h-5"/></svg><span>ອອກຈາກລະບົບ</span></button></div>
   </div>
 </div>
 
@@ -15904,6 +15835,90 @@ body:has(#profileModal.show) .header {display:none!important;visibility:hidden!i
  #detailModal .helper-detail-marketplace .detail-actions{grid-template-columns:1fr}
 }
 </style>
+
+<style id="shop-right-navigation-drawer-v3">
+#shopMenuWrap{position:static!important;z-index:12000!important}
+#shopMenuWrap .shop-menu-overlay{position:fixed;inset:0;background:rgba(8,25,48,.42);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease,visibility .26s ease;z-index:12000}
+#shopMenuWrap .shop-menu-overlay.show{opacity:1;visibility:visible;pointer-events:auto}
+#shopMenuWrap .shop-menu-panel{position:fixed!important;top:0!important;right:0!important;left:auto!important;width:min(394px,88vw)!important;max-width:88vw!important;height:100dvh!important;max-height:100dvh!important;padding:0!important;margin:0!important;border:0!important;border-left:1px solid var(--border)!important;border-radius:0!important;background:var(--white)!important;color:var(--text)!important;box-shadow:-18px 0 48px rgba(12,42,78,.20)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;opacity:1!important;visibility:visible!important;transform:translateX(105%)!important;transition:transform .30s cubic-bezier(.22,.75,.25,1)!important;transform-origin:right center!important;z-index:12001!important}
+#shopMenuWrap .shop-menu-panel.show{transform:translateX(0)!important;visibility:visible!important}
+#shopMenuWrap .shop-drawer-header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);background:var(--white);flex:0 0 auto}
+#shopMenuWrap .shop-drawer-brand{display:flex;align-items:center;gap:12px;min-width:0}
+#shopMenuWrap .shop-menu-brand-logo{width:42px;height:42px;flex:0 0 42px;border-radius:13px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 12px rgba(8,124,255,.12)}
+#shopMenuWrap .shop-menu-brand-logo img{width:100%;height:100%;object-fit:cover}
+#shopMenuWrap .shop-menu-brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+#shopMenuWrap .shop-menu-brand-copy strong{font-size:14px;font-weight:950;color:var(--text);white-space:nowrap}
+#shopMenuWrap .shop-menu-brand-copy small{font-size:9px;letter-spacing:1px;font-weight:900;color:var(--blue)}
+#shopMenuWrap .shop-drawer-close{width:40px;height:40px;display:grid;place-items:center;flex:0 0 40px;border:1px solid var(--border);border-radius:12px;background:#f3f9ff;color:#52677e;cursor:pointer}
+#shopMenuWrap .shop-drawer-close svg{width:19px;height:19px}
+#shopMenuWrap .shop-drawer-account{display:flex;align-items:center;gap:12px;padding:19px 22px 16px;flex:0 0 auto}
+#shopMenuWrap .shop-drawer-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-size:16px;font-weight:950}
+#shopMenuWrap .shop-drawer-account-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+#shopMenuWrap .shop-drawer-account-copy strong{font-size:14px;color:var(--text);font-weight:900;overflow-wrap:anywhere}
+#shopMenuWrap .shop-drawer-account-copy small{font-size:11px;color:var(--muted)}
+#shopMenuWrap .shop-drawer-section-label{padding:8px 22px 10px;color:var(--muted);font-size:11px;font-weight:800;flex:0 0 auto}
+#shopMenuWrap .shop-drawer-nav{display:flex;flex-direction:column;gap:5px;padding:0 14px 16px;flex:0 0 auto}
+#shopMenuWrap .shop-menu-item{width:100%;min-height:49px;padding:7px 10px;display:flex;align-items:center;gap:12px;border:0;border-radius:13px;background:transparent;color:var(--text);font:inherit;font-size:14px;font-weight:750;text-align:left;cursor:pointer;transition:background .16s ease,color .16s ease}
+#shopMenuWrap .shop-menu-item:hover{background:#f0f8ff;color:var(--blue);transform:none}
+#shopMenuWrap .shop-menu-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#eaf5ff;color:var(--blue)}
+#shopMenuWrap .shop-menu-icon svg{width:19px;height:19px}
+#shopMenuWrap .shop-drawer-chevron{width:16px;height:16px;margin-left:auto;color:#8abaff;flex:0 0 16px}
+#shopMenuWrap .shop-drawer-bottom{margin-top:auto;padding:14px 16px max(18px,env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--white);flex:0 0 auto}
+#shopMenuWrap .shop-drawer-logout{width:100%;min-height:48px;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #ffd9df;border-radius:13px;background:#fff6f7;color:#dc3545;font:inherit;font-size:14px;font-weight:850;text-align:left;cursor:pointer}
+#shopMenuWrap .shop-drawer-logout svg{width:19px;height:19px}
+body.shop-drawer-open{overflow:hidden!important;touch-action:none}
+body.dark-mode #shopMenuWrap .shop-menu-panel,body.dark-mode #shopMenuWrap .shop-drawer-header,body.dark-mode #shopMenuWrap .shop-drawer-bottom{background:#111a28!important;color:#edf5ff!important}
+body.dark-mode #shopMenuWrap .shop-menu-brand-copy strong,body.dark-mode #shopMenuWrap .shop-drawer-account-copy strong{color:#edf5ff!important}
+body.dark-mode #shopMenuWrap .shop-menu-item{color:#edf5ff}
+body.dark-mode #shopMenuWrap .shop-menu-item:hover{background:#172b43}
+body.dark-mode #shopMenuWrap .shop-drawer-close{background:#172b43;color:#e7f2ff}
+body.dark-mode #shopMenuWrap .shop-drawer-logout{background:#301b25;border-color:#63303c;color:#ff9aa8}
+@media(min-width:681px){#shopMenuWrap .shop-menu-panel{width:min(410px,40vw)!important}}
+@media(max-width:680px){#shopMenuWrap .shop-menu-button{margin:0!important}#shopMenuWrap .shop-menu-panel{width:min(394px,88vw)!important;max-width:88vw!important}}
+</style>
+<script id="shop-right-navigation-drawer-behavior-v3">
+(function(){
+ const originalClose=window.closeShopMenu;
+ window.closeShopMenu=function(){
+  const panel=document.getElementById('shopMenuPanel');
+  const overlay=document.getElementById('shopMenuOverlay');
+  if(panel){panel.classList.remove('show');panel.setAttribute('aria-hidden','true');}
+  if(overlay)overlay.classList.remove('show');
+  document.body.classList.remove('shop-drawer-open');
+ };
+ const originalToggle=window.toggleShopMenu;
+ window.toggleShopMenu=function(event){
+  if(event)event.stopPropagation();
+  const panel=document.getElementById('shopMenuPanel');
+  const overlay=document.getElementById('shopMenuOverlay');
+  if(!panel)return;
+  const opening=!panel.classList.contains('show');
+  if(opening){
+   if(typeof updateShopMenuAuth==='function')updateShopMenuAuth();
+   panel.classList.add('show');panel.setAttribute('aria-hidden','false');
+   if(overlay)overlay.classList.add('show');
+   document.body.classList.add('shop-drawer-open');
+  }else{window.closeShopMenu();}
+ };
+ const priorUpdate=window.updateShopMenuAuth;
+ window.updateShopMenuAuth=function(){
+  if(typeof priorUpdate==='function')priorUpdate();
+  const logged=typeof isLoggedIn==='function'&&isLoggedIn();
+  const logout=document.getElementById('menuLogoutItem');
+  const name=document.getElementById('shopDrawerName');
+  const status=document.getElementById('shopDrawerStatus');
+  const avatar=document.getElementById('shopDrawerAvatar');
+  let user=null;try{user=JSON.parse(localStorage.getItem('laogaming_user')||'null');}catch(e){}
+  if(logout)logout.style.display=logged?'flex':'none';
+  if(name)name.textContent=logged&&user&&user.name?user.name:'ຍິນດີຕ້ອນຮັບ';
+  if(status)status.textContent=logged?'ສະມາຊິກ LAO GAMING PRO X3D':'ONLINE GAME SHOP';
+  if(avatar)avatar.textContent=logged&&user&&user.name?String(user.name).trim().charAt(0).toUpperCase():'G';
+ };
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closeShopMenu();});
+ window.addEventListener('resize',function(){if(window.innerWidth>680){/* keep the same right-side drawer on desktop */}});
+})();
+</script>
+
 </body>
 
 <style id="receipt-logo-compact-update">
