@@ -8911,12 +8911,6 @@ function openDetail(id){
             <button type="button" class="detail-copy-code" onclick='navigator.clipboard && navigator.clipboard.writeText(${JSON.stringify(String(product.id ?? ""))}).then(()=>{this.textContent="ຄັດລອກແລ້ວ";setTimeout(()=>this.textContent="ຄັດລອກ",1400)}).catch(()=>{})'>ຄັດລອກ</button>
           </div>`}
 
-          ${helperProduct ? "" : (
-            available
-            ? `<div class="detail-price" id="detailTotalPrice">${product.price!=null ? formatPrice(Number(product.price) * window.detailSelectedQty) : "ສອບຖາມລາຄາ"}</div>`
-            : `<div class="detail-price detail-price-sold" id="detailTotalPrice">${product.price!=null ? formatPrice(product.price) : "ສິນຄ້າຂາຍແລ້ວ"}</div>`
-          )}
-
           ${helperProduct ? "" : `<div class="detail-stock ${available?"":"sold"}">
             <span class="detail-stock-symbol">${available ? "✓" : "!"}</span>
             <span>${available ? `ສິນຄ້າເຫຼືອ <strong>${qty}</strong> ໂຕ` : "ສິນຄ້າຂາຍແລ້ວ"}</span>
@@ -8970,6 +8964,13 @@ function openDetail(id){
             </div>
           </div>
 
+          ${helperProduct ? "" : `<div class="detail-price-summary" aria-live="polite">
+            <span class="detail-price-summary-label">ລາຄາລວມທັງໝົດ</span>
+            ${available
+              ? `<strong class="detail-price" id="detailTotalPrice">${product.price!=null ? formatPrice(Number(product.price) * window.detailSelectedQty) : "ສອບຖາມລາຄາ"}</strong>`
+              : `<strong class="detail-price detail-price-sold" id="detailTotalPrice">${product.price!=null ? formatPrice(product.price) : "ສິນຄ້າຂາຍແລ້ວ"}</strong>`}
+          </div>`}
+
           ${helperProduct ? `<section class="helper-total-panel" aria-live="polite"><div class="helper-total-label">ຍອດທີ່ຕ້ອງຊຳລະ</div><div class="helper-total-price" id="detailTotalPrice">${formatPrice((Number(product.packageOptions[0].price)||0)*Math.max(1,window.detailSelectedQty||1))}</div><div class="helper-total-divider"></div><div class="helper-total-row"><span>ແພັກເກັດ</span><b id="helperSummaryPackage">${escapeHtml(product.packageOptions[0].name||"")}</b></div><div class="helper-total-row"><span>ລາຄາຕໍ່ຊິ້ນ</span><b id="helperSummaryUnitPrice">${formatPrice(product.packageOptions[0].price)}</b></div><div class="helper-total-row"><span>ຈຳນວນ</span><b id="helperSummaryQty">${available ? 1 : 0}</b></div><div class="helper-total-row helper-total-grand"><span>ຍອດລວມ</span><b id="helperSummaryTotal">${formatPrice((Number(product.packageOptions[0].price)||0)*Math.max(1,window.detailSelectedQty||1))}</b></div></section>` : ""}
 
           <div class="detail-actions">
@@ -8983,6 +8984,15 @@ function openDetail(id){
             </a>
           </div>
         </div>
+
+        ${helperProduct ? "" : `<section class="x3d-product-information" aria-label="ຂໍ້ມູນສິນຄ້າ">
+          <h3><span class="x3d-product-information-icon">ⓘ</span> ຂໍ້ມູນສິນຄ້າ</h3>
+          <div class="x3d-product-information-row"><span>ໝວດໝູ່</span><strong>${escapeHtml(String(product.category || product.gameName || "—"))}</strong></div>
+          <div class="x3d-product-information-row"><span>ສະຖານະ</span><strong class="${available ? "is-available" : "is-sold"}">${available ? "ພ້ອມຂາຍ" : "ຂາຍແລ້ວ"}</strong></div>
+          <div class="x3d-product-information-row"><span>ຄົງເຫຼືອ</span><strong>${Math.max(0,qty).toLocaleString("en-US")} ຊິ້ນ</strong></div>
+          <div class="x3d-product-information-row"><span>ຂາຍໄປແລ້ວ</span><strong>${Math.max(0,Number(product.soldCount || 0)).toLocaleString("en-US")} ຊິ້ນ</strong></div>
+          <div class="x3d-product-information-row"><span>ປະເພດສິນຄ້າ</span><strong>${escapeHtml(String(product.productType || "game_id"))}</strong></div>
+        </section>`}
       </div>
     </div>
   `;
@@ -16529,6 +16539,80 @@ function stopX3DOrderPolling(){
 }
 @media(prefers-reduced-motion:reduce){.admin-button-spinner{animation-duration:1.8s}}
 </style>
+
+<style id="x3d-product-detail-layout-final">
+/* Product detail layout: image + metadata on left, purchase flow on right */
+#detailModal .detail-layout{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.04fr) minmax(360px,.96fr)!important;
+  grid-template-areas:"media side" "information side"!important;
+  align-items:start!important;
+  gap:18px 22px!important;
+}
+#detailModal .detail-media{grid-area:media!important;min-width:0!important}
+#detailModal .detail-side{grid-area:side!important;min-width:0!important}
+#detailModal .x3d-product-information{
+  grid-area:information!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:18px 20px!important;
+  border:1px solid #d8e8f7!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#fff 0%,#f4faff 100%)!important;
+  box-shadow:0 8px 24px rgba(22,87,145,.07)!important;
+}
+#detailModal .x3d-product-information h3{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  margin:0 0 10px!important;color:#172b43!important;font-size:15px!important;font-weight:900!important;
+}
+#detailModal .x3d-product-information-icon{
+  display:inline-grid!important;place-items:center!important;width:28px!important;height:28px!important;
+  border-radius:9px!important;background:#e8f5ff!important;color:#087dcc!important;font-size:17px!important;
+}
+#detailModal .x3d-product-information-row{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;padding:11px 2px!important;border-bottom:1px solid #e8eff6!important;
+  color:#718096!important;font-size:13px!important;
+}
+#detailModal .x3d-product-information-row:last-child{border-bottom:0!important;padding-bottom:2px!important}
+#detailModal .x3d-product-information-row strong{color:#23364c!important;font-weight:850!important;text-align:right!important}
+#detailModal .x3d-product-information-row strong.is-available{color:#15965a!important}
+#detailModal .x3d-product-information-row strong.is-sold{color:#dc4545!important}
+#detailModal .detail-price-summary{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;width:100%!important;margin:0!important;padding:14px 16px!important;
+  border:1px solid #cfe4f8!important;border-radius:15px!important;
+  background:linear-gradient(120deg,#edf7ff 0%,#fff 100%)!important;
+  box-shadow:0 6px 18px rgba(16,115,190,.07)!important;
+}
+#detailModal .detail-price-summary-label{color:#536b83!important;font-size:13px!important;font-weight:850!important}
+#detailModal .detail-price-summary .detail-price{
+  display:block!important;margin:0!important;padding:0!important;background:none!important;border:0!important;
+  color:#087fc9!important;font-size:clamp(23px,2.3vw,30px)!important;font-weight:950!important;
+  line-height:1.2!important;text-align:right!important;box-shadow:none!important;
+}
+#detailModal .detail-price-summary .detail-price-sold{color:#d94343!important}
+#detailModal .detail-quantity-control{margin-bottom:10px!important}
+@media(max-width:850px){
+  #detailModal .detail-layout{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"media" "side" "information"!important;
+    gap:14px!important;
+  }
+}
+@media(max-width:520px){
+  #detailModal .detail-layout{gap:12px!important}
+  #detailModal .detail-media{padding:10px!important;border-radius:17px!important}
+  #detailModal .detail-side{padding:14px!important;border-radius:17px!important;gap:12px!important}
+  #detailModal .detail-name{font-size:21px!important;line-height:1.4!important}
+  #detailModal .detail-quantity-control{min-height:62px!important;padding:9px 12px!important;border-radius:14px!important}
+  #detailModal .detail-price-summary{padding:13px 14px!important;border-radius:14px!important}
+  #detailModal .detail-price-summary .detail-price{font-size:25px!important}
+  #detailModal .x3d-product-information{padding:15px!important;border-radius:16px!important}
+  #detailModal .x3d-product-information-row{padding:10px 1px!important;font-size:12px!important}
+}
+</style>
+
 </body>
 
 <style id="receipt-logo-compact-update">
