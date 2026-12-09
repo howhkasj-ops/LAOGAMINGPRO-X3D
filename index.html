@@ -6805,44 +6805,204 @@ main, .page, .page.active, .home, .shop-page, .history-page,
 @media(max-width:620px){#x3dOrderToast{top:72px;right:10px;max-width:calc(100vw - 20px)}}
 </style>
 
+
+<style id="x3d-helper-description-top-panel-final">
+#detailModal .helper-detail-marketplace .helper-detail-features{
+  display:block!important;
+  order:0!important;
+  width:100%!important;
+  margin:0 0 14px!important;
+  padding:16px!important;
+  border:1px solid #d5dfec!important;
+  border-radius:16px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+  visibility:visible!important;
+  opacity:1!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#detailModal .helper-detail-marketplace .helper-detail-features .detail-features-heading{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:0 0 12px!important;
+}
+#detailModal .helper-detail-marketplace .helper-detail-features .detail-features-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:7px!important;
+}
+#detailModal .helper-detail-marketplace .helper-detail-features .detail-feature-card{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:8px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#detailModal .helper-detail-marketplace .helper-package-panel{
+  margin-top:0!important;
+}
+@media(min-width:760px){
+  #detailModal .helper-detail-marketplace .helper-detail-features .detail-features-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+</style>
+
+
+<style id="x3d-disable-three-entry-notice-banners">
+#welcomeNotice,
+#welcomeNotice.show,
+body.welcome-notice-open{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+</style>
+
+
+<style id="x3d-helper-product-summary-reference-layout">
+#detailModal .helper-detail-marketplace .detail-media{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+}
+#detailModal .helper-detail-marketplace .helper-product-summary-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:7px!important;
+  margin:0!important;
+  padding:14px 16px 16px!important;
+  border:1px solid #d5dfec!important;
+  border-top:0!important;
+  border-radius:0 0 16px 16px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+#detailModal .helper-detail-marketplace .detail-media .detail-main-image{
+  border-radius:16px 16px 0 0!important;
+}
+#detailModal .helper-detail-marketplace .helper-product-summary-name{
+  color:#17365f!important;
+  font-size:16px!important;
+  font-weight:850!important;
+  line-height:1.35!important;
+}
+#detailModal .helper-detail-marketplace .helper-product-summary-stock{
+  color:#7187a7!important;
+  font-size:12px!important;
+  font-weight:650!important;
+}
+#detailModal .helper-detail-marketplace .helper-product-summary-price{
+  color:#075bdf!important;
+  font-size:17px!important;
+  font-weight:900!important;
+}
+#detailModal .helper-detail-marketplace .helper-detail-features{
+  margin:14px 0!important;
+  padding:15px 16px!important;
+  border:1px solid #d5dfec!important;
+  border-radius:16px!important;
+  background:#fff!important;
+}
+#detailModal .helper-detail-marketplace .helper-page-heading{
+  margin:0 0 12px!important;
+}
+#detailModal .helper-detail-marketplace .helper-package-panel{
+  margin:0 0 14px!important;
+}
+@media(max-width:760px){
+  #detailModal .helper-detail-marketplace .detail-layout{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:0!important;
+  }
+  #detailModal .helper-detail-marketplace .detail-media,
+  #detailModal .helper-detail-marketplace .detail-side{
+    width:100%!important;
+    max-width:none!important;
+  }
+  #detailModal .helper-detail-marketplace .detail-media .detail-main-image{
+    min-height:220px!important;
+    max-height:42vh!important;
+    border-radius:16px 16px 0 0!important;
+  }
+  #detailModal .helper-detail-marketplace .detail-side{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:0!important;
+    margin-top:0!important;
+  }
+  #detailModal .helper-detail-marketplace .helper-detail-features{
+    order:0!important;
+  }
+  #detailModal .helper-detail-marketplace .helper-page-heading{
+    order:1!important;
+  }
+  #detailModal .helper-detail-marketplace .helper-package-panel{
+    order:2!important;
+  }
+  #detailModal .helper-detail-marketplace .helper-quantity-control{
+    order:3!important;
+  }
+  #detailModal .helper-detail-marketplace .helper-total-panel{
+    order:4!important;
+  }
+  #detailModal .helper-detail-marketplace .detail-actions{
+    order:5!important;
+  }
+}
+</style>
+
+
+<style id="x3d-breadcrumb-above-product-image">
+#detailModal .detail-media .detail-breadcrumb-above-image{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:7px!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+  padding:0 2px!important;
+  color:#8492a6!important;
+  font-size:12px!important;
+  line-height:1.6!important;
+}
+#detailModal .detail-media .detail-breadcrumb-above-image a{
+  color:#087cff!important;
+  text-decoration:none!important;
+  font-weight:800!important;
+  cursor:pointer!important;
+}
+#detailModal .detail-media .detail-breadcrumb-above-image b{
+  color:#9ca3af!important;
+  font-size:17px!important;
+  font-weight:500!important;
+}
+#detailModal .detail-media .detail-breadcrumb-above-image strong{
+  color:#52677f!important;
+  font-weight:750!important;
+}
+#detailModal .helper-detail-marketplace .detail-media .detail-breadcrumb-above-image{
+  display:flex!important;
+}
+@media(max-width:760px){
+  #detailModal .detail-media .detail-breadcrumb-above-image{
+    margin:0 0 10px!important;
+    font-size:11px!important;
+  }
+}
+</style>
+
 </head>
 
 <body>
-
-<!-- ===== WELCOME / IMPORTANT NOTICE POPUP ===== -->
-<div id="welcomeNotice" class="welcome-notice" role="dialog" aria-modal="true" aria-labelledby="welcomeNoticeTitle">
-  <div class="welcome-notice-backdrop" onclick="closeWelcomeNotice()"></div>
-  <div class="welcome-notice-card welcome-notice-card-double">
-    <button class="welcome-notice-close" type="button" onclick="closeWelcomeNotice()" aria-label="ປິດ">×</button>
-    <div class="welcome-notice-slider" aria-label="ປ້າຍແຈ້ງເຕືອນ">
-      <button class="welcome-slide-arrow welcome-slide-prev" type="button" onclick="setWelcomeNoticeSlide(welcomeNoticeSlideIndex - 1)" aria-label="ປ້າຍກ່ອນໜ້າ">‹</button>
-      <button class="welcome-slide-arrow welcome-slide-next" type="button" onclick="setWelcomeNoticeSlide(welcomeNoticeSlideIndex + 1)" aria-label="ປ້າຍຖັດໄປ">›</button>
-      <div class="welcome-notice-track" id="welcomeNoticeTrack">
-        <div class="welcome-notice-slide">
-          <img src="https://i.postimg.cc/CZg6kYrL/file-000000007be482079d04a875dac92df0.png" alt="ປ້າຍແຈ້ງເຕືອນ 1" loading="eager">
-        </div>
-        <div class="welcome-notice-slide">
-          <img src="https://i.postimg.cc/XZbDd31N/file-000000007bf48211aec32b632dbf91a2.png" alt="ປ້າຍແຈ້ງເຕືອນ 2" loading="eager">
-        </div>
-        <div class="welcome-notice-slide">
-          <img src="https://i.postimg.cc/N5ZnGR1p/file-00000000db748207b71483090c7b973e.png" alt="ປ້າຍແຈ້ງເຕືອນ 3" loading="eager">
-        </div>
-      </div>
-    </div>
-    <div class="welcome-notice-actions">
-      <button class="welcome-enter-btn" type="button" onclick="closeWelcomeNotice()">
-        <span class="welcome-btn-icon" aria-hidden="true">✕</span>
-        <span>ປິດອອກເລີຍ</span>
-      </button>
-      <button class="welcome-day-btn" type="button" onclick="hideWelcomeForHour()">
-        <span class="welcome-btn-icon" aria-hidden="true">◷</span>
-        <span>ບໍ່ສະແດງອີກ 1 ຊົ່ວໂມງ</span>
-      </button>
-    </div>
-    <div id="welcomeNoticeTitle" class="welcome-notice-caption">ກົດລູກສອນເພື່ອເບິ່ງປ້າຍຖັດໄປ</div>
-  </div>
-</div>
-
 
 <canvas id="snowCanvas"></canvas>
 
@@ -8818,6 +8978,25 @@ function clearSearch(){
 
 }
 
+function normalizeProductDescription(value){
+  // Accept arrays, normal text with real line breaks, and escaped \n from Sheets/API.
+  let lines = [];
+  if(Array.isArray(value)){
+    lines = value.flatMap(item => String(item ?? '').split(/\r\n|\r|\n|\\r\\n|\\n|\\r|\\n/));
+  }else if(typeof value === "string" && value.trim()){
+    let raw = value.trim();
+    // Some older API rows store a JSON array as a string.
+    if((raw.startsWith("[") && raw.endsWith("]"))){
+      try{
+        const parsed = JSON.parse(raw);
+        if(Array.isArray(parsed)) return normalizeProductDescription(parsed);
+      }catch(e){}
+    }
+    lines = raw.split(/\r\n|\r|\n|\\r\\n|\\n|\\r|\\n/);
+  }
+  return lines.map(line => String(line).trim()).filter(Boolean);
+}
+
 function openDetail(id){
   const product=products.find(p=>String(p.id)===String(id));
   if(!product)return;
@@ -8889,6 +9068,9 @@ function openDetail(id){
 
       <div class="detail-layout">
         <div class="detail-media">
+          <nav class="detail-breadcrumb detail-breadcrumb-above-image" aria-label="breadcrumb">
+            <a href="#home" onclick="closeDetail();showPage('home');return false;">ໜ້າຫຼັກ</a><b>›</b><a href="#homeProducts" onclick="closeDetail();showPage('home');document.getElementById('homeProducts')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">ລາຍການສິນຄ້າ</a><b>›</b><strong>ລາຍລະອຽດ</strong>
+          </nav>
           <div class="detail-main-image gallery-stage">
             <img id="detailMainImage" src="${product.image}" alt="${product.name}">
             <button class="gallery-nav gallery-prev" type="button" onclick="moveDetailImage(-1)" aria-label="ຮູບກ່ອນໜ້າ">&#10094;</button>
@@ -8896,12 +9078,25 @@ function openDetail(id){
             <span class="gallery-counter" id="galleryCounter">1 / ${detailGallery.length}</span>
           </div>
           ${galleryHTML ? `<div class="gallery detail-gallery">${galleryHTML}</div>` : ""}
+          ${helperProduct ? `<section class="helper-product-summary-card" aria-label="ຂໍ້ມູນສິນຄ້າ">
+            <strong class="helper-product-summary-name">${escapeHtml(product.name||"")}</strong>
+            <span class="helper-product-summary-stock" id="helperProductSummaryStock">${initialHelperPackage ? `ເຫຼືອ ${Math.max(0,Math.floor(Number(initialHelperPackage.stockQty!=null?initialHelperPackage.stockQty:initialHelperPackage.stock)||0))} ອັນ` : "ສິນຄ້າໝົດ"}</span>
+            <b class="helper-product-summary-price" id="helperProductSummaryPrice">${initialHelperPackage ? formatPrice(initialHelperPackage.price) : "ສິນຄ້າໝົດ"}</b>
+          </section>` : ""}
         </div>
 
         <div class="detail-side">
-          <nav class="detail-breadcrumb" aria-label="breadcrumb">
-            <a href="#home" onclick="closeDetail();showPage('home');return false;">ໜ້າຫຼັກ</a><b>›</b><a href="#homeProducts" onclick="closeDetail();showPage('home');document.getElementById('homeProducts')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">ລາຍການສິນຄ້າ</a><b>›</b><strong>ລາຍລະອຽດ</strong>
-          </nav>
+
+
+          ${helperProduct ? `<section class="detail-features-panel helper-detail-features" aria-label="ລາຍລະອຽດສິນຄ້າ">
+            <div class="detail-features-heading">
+              <span class="detail-features-heading-icon">${icon("check","sm")}</span>
+              <div><div class="detail-features-title">ລາຍລະອຽດສິນຄ້າ</div><div class="detail-features-subtitle">ຄຸນສົມບັດຂອງໄຟລ໌ຊ່ວຍເລ່ນ</div></div>
+            </div>
+            <div class="detail-features-grid">${normalizeProductDescription(product.description).map((desc,index)=>`
+              <div class="detail-feature-card"><span class="detail-feature-icon">${icon(index===0?"zap":index===1?"shield-check":"check","sm")}</span><span class="detail-feature-text">${escapeHtml(desc)}</span></div>
+            `).join("") || `<div class="detail-feature-card"><span class="detail-feature-icon">${icon("info","sm")}</span><span class="detail-feature-text">ຍັງບໍ່ມີລາຍລະອຽດ</span></div>`}</div>
+          </section>` : ""}
 
           ${helperProduct ? `<div class="helper-page-heading"><span>◷</span><div><strong>ເລືອກແພັກເກັດ</strong><small>${escapeHtml(product.name||"")}</small></div></div>` : `<h2 class="detail-name">${product.name}</h2>`}
           ${helperProduct ? "" : `<div class="detail-product-code">
@@ -8925,12 +9120,12 @@ function openDetail(id){
               </div>
             </div>
             <div class="detail-features-grid">
-              ${(Array.isArray(product.description) ? product.description : []).map((desc,index)=>`
+              ${normalizeProductDescription(product.description).map((desc,index)=>`
                 <div class="detail-feature-card">
                   <span class="detail-feature-icon">${icon(index===0?"google":index===1?"shield-check":"check","sm")}</span>
-                  <span class="detail-feature-text">${String(desc).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}</span>
+                  <span class="detail-feature-text">${escapeHtml(desc)}</span>
                 </div>
-              `).join("")}
+              `).join("") || `<div class="detail-feature-card detail-feature-empty"><span class="detail-feature-icon">${icon("info","sm")}</span><span class="detail-feature-text">ຍັງບໍ່ມີລາຍລະອຽດ</span></div>`}
             </div>
           </section>`}
 
@@ -8941,15 +9136,7 @@ function openDetail(id){
 
           ${helperProduct ? `<section class="helper-package-panel" aria-label="ເລືອກແພັກເກັດ"><div class="helper-package-options">${product.packageOptions.map((p,i)=>`<button type="button" class="helper-package-option ${i===window.activeHelperPackageIndex?'selected':''}" onclick="selectHelperPackage(${i})" aria-pressed="${i===window.activeHelperPackageIndex?'true':'false'}" ${(Number(p.stockQty!=null?p.stockQty:p.stock)||0)<=0?'disabled':''}><strong>${escapeHtml(p.name)}</strong>${p.duration ? `<span class="helper-package-duration">${escapeHtml(p.duration)}</span>` : ""}<b>${formatPrice(p.price)}</b><small>${(Number(p.stockQty!=null?p.stockQty:p.stock)||0)>0?'ເຫຼືອ '+Math.floor(Number(p.stockQty!=null?p.stockQty:p.stock))+' ອັນ':'ສິນຄ້າໝົດ'}</small></button>`).join("")}</div></section>` : ""}
 
-          ${helperProduct ? `<section class="detail-features-panel helper-detail-features" aria-label="ລາຍລະອຽດສິນຄ້າ">
-            <div class="detail-features-heading">
-              <span class="detail-features-heading-icon">${icon("check","sm")}</span>
-              <div><div class="detail-features-title">ລາຍລະອຽດສິນຄ້າ</div><div class="detail-features-subtitle">ຄຸນສົມບັດຂອງໄຟລ໌ຊ່ວຍເລ່ນ</div></div>
-            </div>
-            <div class="detail-features-grid">${(Array.isArray(product.description) ? product.description : String(product.description||"").split(/\\r?\\n/)).map(x=>String(x).trim()).filter(Boolean).map((desc,index)=>`
-              <div class="detail-feature-card"><span class="detail-feature-icon">${icon(index===0?"zap":index===1?"shield-check":"check","sm")}</span><span class="detail-feature-text">${escapeHtml(desc)}</span></div>
-            `).join("") || `<div class="detail-feature-card"><span class="detail-feature-icon">${icon("info","sm")}</span><span class="detail-feature-text">ຍັງບໍ່ມີລາຍລະອຽດ</span></div>`}</div>
-          </section>` : ""}
+
 
           <div class="detail-quantity-control ${helperProduct ? "helper-quantity-control" : ""}" aria-label="ເລືອກຈຳນວນສິນຄ້າ">
             <span class="detail-quantity-label">ຈຳນວນ</span>
@@ -9014,6 +9201,10 @@ function selectHelperPackage(index){
  window.activeHelperPackagePrice=Number(item.price)||0;
  window.activeHelperPackageId=String(item.packageId||"");
  window.activeHelperPackageStock=Math.max(0,Math.floor(Number(item.stockQty??item.stock)||0));
+ const summaryPrice=document.getElementById("helperProductSummaryPrice");
+ const summaryStock=document.getElementById("helperProductSummaryStock");
+ if(summaryPrice)summaryPrice.textContent=formatPrice(item.price);
+ if(summaryStock)summaryStock.textContent=window.activeHelperPackageStock>0?`ເຫຼືອ ${window.activeHelperPackageStock} ອັນ`:"ສິນຄ້າໝົດ";
  window.detailSelectedQty=Math.min(Math.max(1,Number(window.detailSelectedQty||1)),Math.max(1,window.activeHelperPackageStock));
  const qtyValue=document.getElementById("detailQtyValue");if(qtyValue)qtyValue.textContent=String(window.detailSelectedQty);
  const qtyMinus=document.getElementById("detailQtyMinus"),qtyPlus=document.getElementById("detailQtyPlus");
@@ -10371,7 +10562,7 @@ async function loadProductsFromAPI(){
       if(Array.isArray(description)){
         description = description;
       }else if(typeof description === "string" && description.trim()){
-        description = description.split(/\\r?\\n/).map(function(line){return line.trim();}).filter(Boolean);
+        description = normalizeProductDescription(description);
       }else{
         description = old && Array.isArray(old.description) ? old.description : [];
       }
@@ -13229,7 +13420,7 @@ function moveAnnouncementToTop(){
 
 document.addEventListener("DOMContentLoaded", function(){
   moveAnnouncementToTop();
-  setTimeout(openWelcomeNotice, 180);
+  // Welcome notice carousel removed as requested.
 });
 
 document.addEventListener("keydown", function(event){
@@ -16113,9 +16304,18 @@ body:has(#profileModal.show) .header {display:none!important;visibility:hidden!i
 #detailModal .helper-detail-marketplace .detail-media .detail-main-image img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
 #detailModal .helper-detail-marketplace .detail-breadcrumb,
 #detailModal .helper-detail-marketplace .detail-stock,
-#detailModal .helper-detail-marketplace .detail-features-panel:not(.helper-package-panel),
 #detailModal .helper-detail-marketplace .detail-trust-note,
 #detailModal .helper-detail-marketplace .detail-price{display:none!important}
+
+/* Keep the helper-file product description visible below the package choices. */
+#detailModal .helper-detail-marketplace .helper-detail-features{
+  display:block!important;
+  visibility:visible!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  margin:14px 0!important;
+}
 #detailModal .helper-detail-marketplace .detail-side{width:100%!important;max-width:none!important;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 #detailModal .helper-page-heading{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:15px 18px;border:1px solid #bfd5ff;border-radius:15px;background:#fff;color:#0755d9}
 #detailModal .helper-page-heading>span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#e8f0ff;font-size:24px}
@@ -21737,5 +21937,51 @@ html, body {
  #detailModal:has(.helper-detail-marketplace) .helper-package-options{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
  #detailModal:has(.helper-detail-marketplace) .helper-package-option{min-height:112px!important;padding:11px 9px!important}
  #detailModal:has(.helper-detail-marketplace) .helper-total-price{font-size:29px!important}
+}
+</style>
+
+<style id="helper-detail-description-visibility-fix">
+#detailModal:has(.helper-detail-marketplace) .helper-detail-marketplace .helper-detail-features{
+  display:block!important;
+  visibility:visible!important;
+  position:relative!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  opacity:1!important;
+  margin:14px 0!important;
+}
+#detailModal:has(.helper-detail-marketplace) .helper-detail-marketplace .helper-detail-features .detail-features-grid,
+#detailModal:has(.helper-detail-marketplace) .helper-detail-marketplace .helper-detail-features .detail-feature-card{
+  display:grid!important;
+  visibility:visible!important;
+}
+#detailModal:has(.helper-detail-marketplace) .helper-detail-marketplace .helper-detail-features .detail-feature-card{
+  display:flex!important;
+}
+</style>
+
+<style id="helper-description-above-package-fix">
+#detailModal .helper-detail-marketplace .helper-detail-features{
+  display:block!important;
+  order:-1!important;
+  width:100%!important;
+  margin:0 0 14px!important;
+  padding:15px!important;
+  border:1px solid #dce8f6!important;
+  border-radius:15px!important;
+  background:#fff!important;
+  box-shadow:0 5px 18px rgba(18,49,85,.04)!important;
+}
+#detailModal .helper-detail-marketplace .helper-detail-features .detail-features-grid{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:8px!important;
+}
+#detailModal .helper-detail-marketplace .helper-detail-features .detail-feature-card{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:9px!important;
+  min-width:0!important;
 }
 </style>
