@@ -7000,6 +7000,32 @@ body.welcome-notice-open{
 }
 </style>
 
+
+<style id="site-language-switcher-style">
+.shop-language-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:12px 14px 15px;padding:12px 13px;border:1px solid #d8efff;
+  border-radius:13px;background:#f2f9ff;color:#18324d;
+  font:800 12px Arial,"Noto Sans Lao",sans-serif;
+}
+.shop-language-row label{line-height:1.5}
+.shop-language-row select{
+  max-width:132px;min-width:108px;padding:9px 28px 9px 10px;
+  border:1px solid #b9ddf6;border-radius:10px;background:#fff;
+  color:#087cff;font:900 12px Arial,"Noto Sans Lao",sans-serif;
+  outline:none;cursor:pointer;
+}
+.shop-language-row select:focus{
+  border-color:#087cff;box-shadow:0 0 0 3px rgba(8,124,255,.12);
+}
+#google_translate_element{position:fixed!important;left:-9999px!important;top:-9999px!important;
+  width:1px!important;height:1px!important;overflow:hidden!important}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}
+body{top:0!important}
+.goog-te-gadget{font-size:0!important}
+.goog-tooltip,.goog-tooltip:hover{display:none!important}
+</style>
+
 </head>
 
 <body>
@@ -7062,6 +7088,14 @@ alt="LAO GAMING PRO X3D">
     <div class="shop-drawer-account">
       <span class="shop-drawer-avatar" id="shopDrawerAvatar">G</span>
       <span class="shop-drawer-account-copy"><strong id="shopDrawerName">ຍິນດີຕ້ອນຮັບ</strong><small id="shopDrawerStatus">ONLINE GAME SHOP</small></span>
+    </div>
+    <div class="shop-language-row">
+      <label for="siteLanguageSelect">🌐 ປ່ຽນພາສາ / Language</label>
+      <select id="siteLanguageSelect" aria-label="ເລືອກພາສາ">
+        <option value="lo">ລາວ</option>
+        <option value="th">ไทย</option>
+        <option value="en">English</option>
+      </select>
     </div>
     <div class="shop-drawer-section-label">ເມນູຫຼັກ</div>
     <nav class="shop-drawer-nav" aria-label="Main navigation">
@@ -16834,6 +16868,80 @@ function stopX3DOrderPolling(){
   #detailModal .x3d-product-information-row{padding:10px 1px!important;font-size:12px!important}
 }
 </style>
+
+
+<div id="google_translate_element" aria-hidden="true"></div>
+<script id="site-language-switcher-script">
+(function(){
+  var languageSelect = document.getElementById('siteLanguageSelect');
+  var supported = ['lo','th','en'];
+
+  function setTranslateCookie(lang){
+    var value = '/lo/' + lang;
+    document.cookie = 'googtrans=' + value + ';path=/;max-age=31536000;SameSite=Lax';
+    try {
+      var host = location.hostname;
+      if (host && host.indexOf('.') !== -1) {
+        var parts = host.split('.');
+        var root = '.' + parts.slice(-2).join('.');
+        document.cookie = 'googtrans=' + value + ';path=/;domain=' + root + ';max-age=31536000;SameSite=Lax';
+      }
+    } catch(e) {}
+  }
+
+  function currentLanguage(){
+    var match = document.cookie.match(/(?:^|;\s*)googtrans=\/lo\/([a-z-]+)/i);
+    return match && supported.indexOf(match[1]) !== -1 ? match[1] : 'lo';
+  }
+
+  window.googleTranslateElementInit = function(){
+    if (!window.google || !google.translate) return;
+    new google.translate.TranslateElement({
+      pageLanguage:'lo',
+      includedLanguages:'lo,th,en',
+      autoDisplay:false
+    }, 'google_translate_element');
+
+    var tries = 0;
+    var timer = setInterval(function(){
+      var combo = document.querySelector('#google_translate_element select.goog-te-combo');
+      if (combo) {
+        clearInterval(timer);
+        var lang = currentLanguage();
+        if (languageSelect) languageSelect.value = lang;
+        if (lang !== 'lo') {
+          combo.value = lang;
+          combo.dispatchEvent(new Event('change'));
+        }
+      } else if (++tries > 80) {
+        clearInterval(timer);
+      }
+    }, 250);
+  };
+
+  if (languageSelect) {
+    languageSelect.value = currentLanguage();
+    languageSelect.addEventListener('change', function(){
+      var lang = this.value;
+      if (supported.indexOf(lang) === -1) return;
+      setTranslateCookie(lang);
+      if (lang === 'lo') {
+        // Returning to the original language is most reliable after reloading.
+        location.reload();
+        return;
+      }
+      var combo = document.querySelector('#google_translate_element select.goog-te-combo');
+      if (combo) {
+        combo.value = lang;
+        combo.dispatchEvent(new Event('change'));
+      } else {
+        location.reload();
+      }
+    });
+  }
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 
 </body>
 
