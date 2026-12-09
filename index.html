@@ -14493,7 +14493,12 @@ function renderCategoryShowcase(){
   const items=x3dCategoryProducts(cat),section=document.createElement("section");section.className="x3d-category-block";
   const banner=document.createElement("button");banner.type="button";banner.className="x3d-category-banner";
   if(cat.bannerUrl||cat.coverUrl)banner.style.backgroundImage='linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.02)),url("'+String(cat.bannerUrl||cat.coverUrl).replace(/"/g,"%22")+'")';
-  banner.innerHTML="<span>"+escapeHtml(cat.name)+"</span>";banner.onclick=()=>openCategoryAll(cat.categoryId,cat.name);
+  const bannerName=String(cat.name||"").trim();
+  // Hide only the overlay labels for these three categories; keep category headings and all other content.
+  const normalizedBannerName=bannerName.toLowerCase().replace(/[^a-z0-9ກ-ໄ]/g,"");
+  const hideBannerName=normalizedBannerName.includes("mobilelegends") || normalizedBannerName==="mlbb" || normalizedBannerName.includes("freefire") || normalizedBannerName.includes("roblox") || normalizedBannerName==="rov" || normalizedBannerName==="aov" || normalizedBannerName.includes("gaminghelp") || normalizedBannerName.includes("ສິນຄ້າໄຟຮ໌ຊ່ວຍເລ່ນ");
+  banner.innerHTML=hideBannerName?"":"<span>"+escapeHtml(cat.name)+"</span>";
+  banner.onclick=()=>openCategoryAll(cat.categoryId,cat.name);
   const head=document.createElement("div");head.className="x3d-category-row-head";
   head.innerHTML="<div><h3>"+escapeHtml(cat.name)+"</h3><small>"+items.length+" ລາຍການ</small></div><button type='button' class='x3d-view-all'>ເບິ່ງທັງໝົດ →</button>";
   head.querySelector("button").onclick=()=>openCategoryAll(cat.categoryId,cat.name);
