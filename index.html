@@ -8943,11 +8943,15 @@ function searchProducts(loadMore=false){
    return;
  }
 
- const pageResults=results.slice(0,Number(window.__x3dShopLimit||24));
+ // Always show available products first and sold products underneath.
+ // Keep the original order within each group and apply this before pagination.
+ const orderedResults=results.filter(product=>!isProductSold(product))
+   .concat(results.filter(product=>isProductSold(product)));
+ const pageResults=orderedResults.slice(0,Number(window.__x3dShopLimit||24));
  pageResults.forEach(product=>{
    const card=createCard(product);
    if(!card)return;
-   (isProductAvailable(product) ? shop : shopSold).appendChild(card);
+   (isProductSold(product) ? shopSold : shop).appendChild(card);
  });
  const oldMore=document.getElementById("x3dShopLoadMore");if(oldMore)oldMore.remove();
  if(results.length>pageResults.length){const more=document.createElement("button");more.id="x3dShopLoadMore";more.type="button";more.className="x3d-shop-load-more";more.textContent="ໂຫຼດສິນຄ້າເພີ່ມ ("+(results.length-pageResults.length)+")";more.onclick=()=>{window.__x3dShopLimit=Number(window.__x3dShopLimit||24)+24;searchProducts(true);};shop.parentNode.appendChild(more);}
@@ -13949,7 +13953,7 @@ const helperFileCategory='ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ';
 const labels=['ທັງໝົດ','Free Fire','Mobile (MLBB)',helperFileCategory];
 let active='ທັງໝົດ';
 function gameOf(p){const t=[p.gameName,p.game,p.category,p.name,p.productName,p.description].filter(Boolean).join(' ').toLowerCase();if(t.includes('phantom')||t.includes('helper')||t.includes('game file')||t.includes('game-file')||t.includes('ໄຟຮ໌')||t.includes('ໄຟລ໌'))return helperFileCategory;if(t.includes('mobile')||t.includes('mlbb'))return 'Mobile (MLBB)';if(t.includes('football')||t.includes('pubg'))return null;if(t.includes('free fire'))return 'Free Fire';return p.gameName||p.game||p.category||'Free Fire'}
-function draw(){if(typeof products==='undefined'||typeof createCard!=='function')return;const list=products.slice();for(const prefix of ['home','shop']){const a=document.getElementById(prefix+'Products'),b=document.getElementById(prefix+'SoldProducts');if(!a||!b)continue;a.replaceChildren();b.replaceChildren();list.forEach(p=>{const card=createCard(p);const status=String(p.status||'available').trim().toLowerCase();const sold=(typeof isProductSold==='function')?isProductSold(p):(status==='sold'||(status==='available'&&Number(p.stockQty||0)<=0&&p.comingSoon!==true));if(card)(sold?b:a).appendChild(card)});if(!list.length){const msg=document.createElement('div');msg.className='search-empty';msg.textContent='ຍັງບໍ່ມີສິນຄ້າໃນໝວດນີ້';a.appendChild(msg)}}document.querySelectorAll('.game-filter-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.game===active))}
+function draw(){if(typeof products==='undefined'||typeof createCard!=='function')return;const list=x3dSortAvailableFirst(products);for(const prefix of ['home','shop']){const a=document.getElementById(prefix+'Products'),b=document.getElementById(prefix+'SoldProducts');if(!a||!b)continue;a.replaceChildren();b.replaceChildren();list.forEach(p=>{const card=createCard(p);const status=String(p.status||'available').trim().toLowerCase();const sold=(typeof isProductSold==='function')?isProductSold(p):(status==='sold'||(status==='available'&&Number(p.stockQty||0)<=0&&p.comingSoon!==true));if(card)(sold?b:a).appendChild(card)});if(!list.length){const msg=document.createElement('div');msg.className='search-empty';msg.textContent='ຍັງບໍ່ມີສິນຄ້າໃນໝວດນີ້';a.appendChild(msg)}}document.querySelectorAll('.game-filter-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.game===active))}
 function init(){draw()}
 const oldRender=window.renderProducts;if(typeof oldRender==='function')window.renderProducts=function(){oldRender.apply(this,arguments);draw()};
 window.showAuthNotice=function(message,type){const old=document.getElementById('x3dAlert');if(old)old.remove();const overlay=document.createElement('div');overlay.id='x3dAlert';overlay.className='x3d-alert-overlay';overlay.setAttribute('role','alertdialog');overlay.setAttribute('aria-modal','true');const card=document.createElement('div');card.className='x3d-alert-card '+(type==='success'?'success':'error');const ico=document.createElement('div');ico.className='x3d-alert-icon';ico.textContent=type==='success'?'✓':'×';const title=document.createElement('h2');title.textContent=type==='success'?'ສຳເລັດ':'ເກີດຂໍ້ຜິດພາດ';const desc=document.createElement('p');desc.textContent=message;const btn=document.createElement('button');btn.textContent='ຕົກລົງ';btn.addEventListener('click',()=>overlay.remove());card.append(ico,title,desc,btn);overlay.append(card);document.body.append(overlay);btn.focus()};
@@ -14471,9 +14475,22 @@ function x2OpenTopup(){
 <script>
 let x3dPublicCategories=[],x3dAdminCategories=[],x3dCategoryPage=1;
 let x3dCategoryBannerDraft="",x3dCategoryCoverDraft="";
+// One shared ordering rule for every product display: in-stock first, sold-out last.
+function x3dSortAvailableFirst(items){
+ const list=Array.isArray(items)?items.slice():[];
+ const available=[],sold=[];
+ list.forEach(p=>{
+  const status=String(p&&p.status||"available").trim().toLowerCase();
+  const isSold=(typeof isProductSold==="function")
+   ? isProductSold(p)
+   : (status==="sold"||status==="sold_out"||status==="sold out"||status==="soldout"||(status==="available"&&Number(p&&p.stockQty||0)<=0&&p.comingSoon!==true));
+  (isSold?sold:available).push(p);
+ });
+ return available.concat(sold);
+}
 function x3dCategoryProducts(c){
  const id=String(c.categoryId||""),name=String(c.name||"");
- return products.filter(p=>(id&&String(p.categoryId||"")===id)||String(p.gameName||"").trim()===name);
+ return x3dSortAvailableFirst(products.filter(p=>(id&&String(p.categoryId||"")===id)||String(p.gameName||"").trim()===name));
 }
 async function loadPublicCategories(){
  try{const r=await apiRequest("getCategories",{},"GET");x3dPublicCategories=Array.isArray(r.categories)?r.categories:[];}catch(e){x3dPublicCategories=[];}
@@ -14506,7 +14523,7 @@ function renderCategoryShowcase(){
   const prev=document.createElement("button");prev.type="button";prev.className="x3d-carousel-arrow";prev.textContent="‹";prev.setAttribute("aria-label","ເລື່ອນຊ້າຍ");
   const next=document.createElement("button");next.type="button";next.className="x3d-carousel-arrow";next.textContent="›";next.setAttribute("aria-label","ເລື່ອນຂວາ");
   const viewport=document.createElement("div");viewport.className="x3d-carousel-track";
-  items.forEach(p=>{const card=createCard(p);if(card){card.classList.add("x3d-carousel-card");viewport.appendChild(card);}});
+  x3dSortAvailableFirst(items).forEach(p=>{const card=createCard(p);if(card){card.classList.add("x3d-carousel-card");viewport.appendChild(card);}});
   prev.onclick=()=>viewport.scrollBy({left:-viewport.clientWidth*.8,behavior:"smooth"});
   next.onclick=()=>viewport.scrollBy({left:viewport.clientWidth*.8,behavior:"smooth"});
   track.append(prev,viewport,next);
@@ -14531,7 +14548,7 @@ function openCategoryAll(categoryId,name){
  const p=document.createElement("p");p.textContent="ສິນຄ້າທັງໝົດໃນໝວດນີ້ · "+items.length+" ລາຍການ";
  heading.append(h,p);
  const grid=document.createElement("div");grid.className="products x3d-category-all-products";
- items.forEach(item=>{const card=createCard(item);if(card)grid.appendChild(card);});
+ x3dSortAvailableFirst(items).forEach(item=>{const card=createCard(item);if(card)grid.appendChild(card);});
  if(!items.length){const empty=document.createElement("div");empty.className="search-empty";empty.textContent="ຍັງບໍ່ມີສິນຄ້າໃນໝວດນີ້";grid.appendChild(empty);}
  shell.append(back,heading,grid);page.appendChild(shell);
  showPage("x3dCategoryAllPage");
