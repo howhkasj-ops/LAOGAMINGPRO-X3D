@@ -9817,7 +9817,7 @@ if(!checkbox || !checkbox.checked){
   }catch(cacheError){ console.warn("History cache error:",cacheError); }
 
   // Refresh the catalog immediately: the selected account is now reserved.
-  await loadProductsFromAPI();
+  await loadProductsFromAPI(true);
   closePayment();
   showAuthNotice("ສົ່ງສະລິບແລ້ວ • ກຳລັງກວດສອບ • Order: "+(result.orderId||"OK"),"success");
   sessionStorage.removeItem("laogaming_pending_product");
@@ -10589,9 +10589,15 @@ function safeOrdersForLocalCache(orders){
   });
 }
 
-async function loadProductsFromAPI(){
+let productsApiLoading = false;
+let productsApiLastLoadedAt = 0;
+async function loadProductsFromAPI(force){
+  if(productsApiLoading) return;
+  if(!force && Date.now()-productsApiLastLoadedAt<12000) return;
+  productsApiLoading = true;
   try{
     const result = await apiRequest("getProducts", {}, "GET");
+    productsApiLastLoadedAt = Date.now();
     const apiProducts = Array.isArray(result.products) ? result.products : [];
     products = apiProducts.map(function(item){
       const id = String(item.productId || item.id || "");
@@ -10640,6 +10646,8 @@ async function loadProductsFromAPI(){
     products = [];
     renderProducts();
     loadPublicCategories();
+  } finally {
+    productsApiLoading = false;
   }
 }
 
@@ -10663,7 +10671,7 @@ function startLiveStockRefresh(){
     if(document.visibilityState === "visible"){
       loadProductsFromAPI();
     }
-  }, 15000);
+  }, 60000);
 }
 startLiveStockRefresh();
 document.addEventListener("visibilitychange", function(){
@@ -14754,7 +14762,7 @@ async function uploadProductImageBatch(entries){
  const workers=Array.from({length:Math.min(3,entries.length)},()=>worker());
  await Promise.all(workers);return output;
 }
-function isHelperCodeProduct(gameName,productType){return productType==="code" && /ຊ່ວຍເລ່ນ|helper|phantom/i.test(String(gameName||""));}
+function isHelperCodeProduct(gameName,productType){return productType==="code" && /ຊ່ວຍເລ່ນ|gaming\s*help|helper|phantom/i.test(String(gameName||""));}
 function toggleAdminPackageOptions(){const helper=isHelperCodeProduct(document.getElementById("adminGameName").value,document.getElementById("adminProductType").value);const wrap=document.getElementById("adminPackageOptionsWrap");if(wrap)wrap.hidden=!helper;refreshAdminCodePackageSelect();}
 function parseAdminPackageOptions(){
  const oldProduct=productImageAdminProducts.find(p=>String(p.productId||p.id)===String(document.getElementById("adminProductId").value||""));
@@ -14846,28 +14854,24 @@ async function saveAdminProduct(){
   }else{
    const helperNew=isHelperCodeProduct(gameName,productType);
    const initialCodes=productType==="code"?document.getElementById("adminStockCode").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean):[];
-   const selectedPackageLabel=helperNew?String(document.getElementById("adminCodePackageSelect").selectedOptions[0]?.textContent||"").split(" · ")[0].trim():"";
+   const selectedPackageId=helperNew?String(document.getElementById("adminCodePackageSelect").value||""):"";
    const stockPayload=productType==="code"
     ?{stockCodes:helperNew?[]:initialCodes}
     :{loginEmail:document.getElementById("adminStockEmail").value.trim(),emailKey:document.getElementById("adminStockEmailKey").value.trim(),loginPassword:document.getElementById("adminStockPassword").value,backupCodes:parseAdminBackupCodes()};
    if(productType==="code"&&!helperNew&&!stockPayload.stockCodes.length)throw new Error("ກະລຸນາໃສ່ໂຄ້ດຢ່າງໜ້ອຍ 1 ໂຄ້ດ");
-   if(helperNew&&initialCodes.length&&!selectedPackageLabel)throw new Error("ກະລຸນາເລືອກແພັກເກັດກ່ອນເພີ່ມໂຄ້ດ");
+   if(helperNew&&initialCodes.length&&!selectedPackageId)throw new Error("ກະລຸນາເລືອກແພັກເກັດກ່ອນເພີ່ມໂຄ້ດ");
    if(productType==="game_id"&&(!stockPayload.loginEmail||!stockPayload.loginPassword))throw new Error("ກະລຸນາໃສ່ Email ແລະ Password ຂອງ ID ເກມ");
    const result=await apiRequest("adminAddProductWithStock",{...payload,...stockPayload,imageUrl,galleryUrls,productType,stockMode:productType==="code"?"codes":"accounts",active:true});
    if(!result||result.success!==true)throw new Error("ບັນທຶກສິນຄ້າ ຫຼືສະຕັອກບໍ່ສຳເລັດ");
    // Helper-code products get package IDs from the backend when created. Add any
    // codes typed into the new-product form only after resolving that real ID.
    if(helperNew&&initialCodes.length){
-    const fresh=await apiRequest("adminGetProducts",{token:productImageAdminToken});
-    const createdProduct=(fresh.products||[]).find(x=>String(x.productId||x.id)===String(result.productId||productId));
-    const targetPackage=(createdProduct?.packageOptions||[]).find(x=>String(x.name||"").trim()===selectedPackageLabel);
-    if(!targetPackage?.packageId)throw new Error("ສ້າງສິນຄ້າແລ້ວ ແຕ່ບໍ່ພົບ ID ແພັກເກັດ. ເຂົ້າແກ້ໄຂສິນຄ້າແລ້ວເພີ່ມໂຄ້ດອີກຄັ້ງ.");
-    for(const code of initialCodes) await apiRequest("adminAddCode",{token:productImageAdminToken,productId:result.productId||productId,code,packageId:targetPackage.packageId});
+    await apiRequest("adminAddCodes",{token:productImageAdminToken,productId:result.productId||productId,codes:initialCodes,packageId:selectedPackageId});
     document.getElementById("adminStockCode").value="";
    }
   }
   // Refresh both views together to avoid serial waiting.
-  await Promise.all([refreshAdminProducts(),loadProductsFromAPI()]);
+  await Promise.all([refreshAdminProducts(),loadProductsFromAPI(true)]);
   select.value=productId;
   loadSelectedProductImageFields();
   adminNewGalleryFiles=[];
@@ -14947,7 +14951,7 @@ async function addAdminInventory(){
   if(type==="code"){
    const codes=document.getElementById("adminStockCode").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
    if(!codes.length)throw new Error("ກະລຸນາໃສ່ໂຄ້ດຢ່າງໜ້ອຍ 1 ລາຍການ");
-   const helper=isHelperCodeProduct(document.getElementById("adminGameName").value,type);const packageId=helper?document.getElementById("adminCodePackageSelect").value:"";if(helper&&!packageId)throw new Error("ກະລຸນາເລືອກແພັກເກັດກ່ອນເພີ່ມໂຄ້ດ");for(const code of codes) await apiRequest("adminAddCode",{token:productImageAdminToken,productId,code,packageId});
+   const helper=isHelperCodeProduct(document.getElementById("adminGameName").value,type);const packageId=helper?document.getElementById("adminCodePackageSelect").value:"";if(helper&&!packageId)throw new Error("ກະລຸນາເລືອກແພັກເກັດກ່ອນເພີ່ມໂຄ້ດ");await apiRequest("adminAddCodes",{token:productImageAdminToken,productId,codes,packageId});
    document.getElementById("adminStockCode").value="";
    productImageAdminMessage("ບັນທຶກໂຄ້ດ "+codes.length+" ລາຍການລົງ CodeStock ສຳເລັດ",false);
   }else{
@@ -14961,7 +14965,7 @@ async function addAdminInventory(){
    ["adminStockEmail","adminStockEmailKey","adminStockPassword","adminStockBackupCodes"].forEach(id=>document.getElementById(id).value="");
    productImageAdminMessage("ບັນທຶກ Email / Key / Password / Backup Codes ລົງ GameAccounts ສຳເລັດ",false);
   }
-  await refreshAdminProducts();document.getElementById("productImageAdminProduct").value=productId;loadSelectedProductImageFields();await loadProductsFromAPI();
+  await refreshAdminProducts();document.getElementById("productImageAdminProduct").value=productId;loadSelectedProductImageFields();await loadProductsFromAPI(true);
  }catch(e){productImageAdminMessage(e.message||"ບັນທຶກສະຕັອກບໍ່ສຳເລັດ",true);}finally{btn.disabled=false;}
 }
 function renderAdminNewGalleryFiles(){const wrap=document.getElementById("adminGalleryPreview");if(!wrap)return;wrap.replaceChildren();adminNewGalleryFiles.forEach((file,index)=>{const chip=document.createElement("div");chip.className="admin-image-chip";const img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt=file.name;const remove=document.createElement("button");remove.type="button";remove.className="admin-image-remove";remove.textContent="×";remove.title="Remove image";remove.onclick=()=>{adminNewGalleryFiles.splice(index,1);renderAdminNewGalleryFiles();};chip.append(img,remove);wrap.appendChild(chip);});}
@@ -15181,7 +15185,9 @@ async function refreshX3DAdminOrders(){
   const box = document.getElementById("x3dAdminOrdersList");
   if(!token || !box) return;
   x3dAdminOrderBusy = true;
-  box.innerHTML = '<div class="x3d-admin-orders-empty">ກຳລັງໂຫຼດອໍເດີ...</div>';
+  if(!Array.isArray(x3dAdminOrders) || !x3dAdminOrders.length){
+    box.innerHTML = '<div class="x3d-admin-orders-empty">ກຳລັງໂຫຼດອໍເດີ...</div>';
+  }
   try{
     const result = await apiRequest("adminGetOrders",{token:token});
     const incomingOrders = Array.isArray(result.orders) ? result.orders : [];
@@ -16761,7 +16767,7 @@ function startX3DOrderPolling(){
     const admin=typeof currentAdminUser==="function"?currentAdminUser():null;
     if(!admin||!admin.token)return;
     refreshX3DAdminOrders();
-  },15000);
+  },10000);
 }
 function stopX3DOrderPolling(){
   if(x3dOrderPollTimer){clearInterval(x3dOrderPollTimer);x3dOrderPollTimer=null;}
