@@ -14417,6 +14417,7 @@ function x2OpenTopup(){
    <button type="button" data-admin-tab="products" onclick="switchX3DAdminTab('products',this)">ຈັດການສິນຄ້າ</button>
    <button type="button" data-admin-tab="categories" onclick="switchX3DAdminTab('categories',this)">ຈັດການໝວດໝູ່</button>
    <button type="button" data-admin-tab="orders" onclick="switchX3DAdminTab('orders',this)">ຄຳສັ່ງຊື້ <span id="x3dAdminPendingCount">0</span></button>
+   <button type="button" data-admin-tab="agents" onclick="switchX3DAdminTab('agents',this);loadAgentAdminList()">ຈັດການຕົວແທນ</button>
   </nav>
   <section id="x3dAdminDashboardSection">
    <div class="x3d-admin-orders-head">
@@ -14498,6 +14499,11 @@ function x2OpenTopup(){
    <p class="product-image-admin-hint">ຮູບຈະຖືກອັບໂຫຼດເຂົ້າ Google Drive ແລະບັນທຶກລິ້ງຮູບໃຫ້ອັດຕະໂນມັດ. ລາຄາຈະບັນທຶກໃນ Google Sheets.</p>
   </div>
   <p id="productImageAdminStatus" role="status" aria-live="polite"></p>
+  </section>
+  <section id="x3dAdminAgentsSection" hidden>
+   <div class="x3d-admin-orders-head"><div><h3>ຈັດການຕົວແທນ</h3><p>ສ້າງຄີສະໝັກ · ເບິ່ງລາຍຊື່ · ບັນທຶກຍອດຂາຍລາຍເດືອນ</p></div><button type="button" class="x3d-admin-refresh" onclick="loadAgentAdminList()">↻ ໂຫຼດໃໝ່</button></div>
+   <div class="x3d-agent-card"><h2>ສ້າງຄີສະໝັກຕົວແທນໃໝ່</h2><p class="x3d-agent-muted">ຄີສຸ່ມບໍ່ຊ້ຳກັນ ແລະໃຊ້ໄດ້ຄັ້ງດຽວ.</p><button id="agentCreateKeyButton" class="x3d-agent-btn" style="margin-top:14px" type="button">＋ ສ້າງຄີໃໝ່</button><div id="agentKeyResult"></div></div>
+   <div class="x3d-agent-card"><h2>ລາຍຊື່ຕົວແທນ ແລະຍອດຂາຍ</h2><p class="x3d-agent-muted">ປ້ອນຍອດລວມຂອງເດືອນນີ້. ເປົ້າໝາຍ 300,000 ກີບ/ເດືອນ.</p><div id="agentAdminNotice"></div><div id="agentAdminList" class="x3d-agent-table-wrap">ກຳລັງໂຫຼດ...</div></div>
   </section>
   <section id="x3dAdminCategoriesSection" hidden>
  <div class="x3d-admin-orders-head"><div><h3>ຈັດການໝວດໝູ່ສິນຄ້າ</h3><p>ສ້າງ / ແກ້ໄຂ / ປ່ຽນ Banner / ຈັດລຳດັບ · Google Sheets</p></div><button type="button" class="x3d-admin-refresh" onclick="loadAdminCategories()">↻ ໂຫຼດໃໝ່</button></div>
@@ -15232,6 +15238,8 @@ function switchX3DAdminTab(tab, button){
   const products = document.getElementById("x3dAdminProductsSection");
   const orders = document.getElementById("x3dAdminOrdersSection");
   const categories = document.getElementById("x3dAdminCategoriesSection");
+  const agents = document.getElementById("x3dAdminAgentsSection");
+  if(agents) agents.hidden = tab !== "agents";
   if(categories) categories.hidden = tab !== "categories";
   if(dashboard) dashboard.hidden = tab !== "dashboard";
   if(products) products.hidden = tab !== "products";
@@ -15249,6 +15257,10 @@ function switchX3DAdminTab(tab, button){
     if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · CATEGORY MANAGEMENT";
     if(mark) mark.innerHTML = icon("layout-grid","lg");
     loadAdminCategories();
+  }else if(tab === "agents"){
+    if(title) title.textContent = "ຈັດການຕົວແທນ";
+    if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · AGENT MANAGEMENT";
+    if(mark) mark.innerHTML = "♛";
   }else if(tab === "orders"){
     if(title) title.textContent = "ຈັດການຄຳສັ່ງຊື້";
     if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · ORDER MANAGEMENT";
@@ -22248,3 +22260,227 @@ html, body {
 #x3dCategorySections .x3d-category-banner{display:flex!important;visibility:visible!important;min-height:128px!important;background-color:#eaf5ff!important;background-repeat:no-repeat!important;background-position:center!important;background-size:cover!important;position:relative!important;overflow:hidden!important}
 @media(max-width:600px){#contactChannelDetail .contact-channel-hero{min-height:135px}#contactChannelDetail .contact-channel-hero img{width:48px;height:48px}}
 </style>
+
+
+<style id="x3d-agent-system-styles">
+.x3d-agent-page{width:min(1120px,calc(100% - 28px));margin:0 auto;padding:30px 0 70px;min-height:70vh}
+.x3d-agent-hero{position:relative;overflow:hidden;padding:28px;border-radius:25px;background:linear-gradient(125deg,#071a35,#075dbb 62%,#20a9ff);color:#fff;box-shadow:0 20px 50px #087cff2b}
+.x3d-agent-hero:after{content:"";position:absolute;width:260px;height:260px;right:-75px;top:-120px;border-radius:50%;border:35px solid #ffffff14}
+.x3d-agent-eyebrow{font-size:11px;font-weight:900;letter-spacing:2px;color:#b9e4ff}
+.x3d-agent-hero h1{font-size:clamp(24px,4vw,34px);font-weight:1000;margin:10px 0}
+.x3d-agent-hero p{font-size:13px;line-height:1.8;color:#e4f4ff;max-width:700px}
+.x3d-agent-card{margin-top:18px;padding:22px;border:1px solid #d8eaff;border-radius:20px;background:#fff;box-shadow:0 12px 35px #087cff12}
+.x3d-agent-card h2{font-size:18px;color:#102b4c;margin-bottom:7px}
+.x3d-agent-muted{color:#718399;font-size:12px;line-height:1.8}
+.x3d-agent-field{display:grid;gap:7px;margin-top:15px}
+.x3d-agent-field label{font-size:12px;font-weight:900;color:#314967}
+.x3d-agent-field input{width:100%;height:49px;padding:0 14px;border:1px solid #cfe3f7;border-radius:12px;font:700 14px Arial,"Noto Sans Lao",sans-serif;outline:none}
+.x3d-agent-field input:focus{border-color:#168cff;box-shadow:0 0 0 3px #168cff18}
+.x3d-agent-btn{min-height:47px;padding:12px 17px;border:0;border-radius:12px;background:linear-gradient(110deg,#087cff,#20a9ff);color:#fff;font:900 13px Arial,"Noto Sans Lao",sans-serif;cursor:pointer;box-shadow:0 8px 18px #087cff25}
+.x3d-agent-btn:disabled{opacity:.6;cursor:wait}
+.x3d-agent-btn.secondary{background:#eff7ff;color:#0869c7;border:1px solid #cde6ff;box-shadow:none}
+.x3d-agent-contact-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.x3d-agent-contact{display:flex;align-items:center;justify-content:center;gap:8px;min-height:45px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:900;color:#0869c7;background:#eff7ff;border:1px solid #d3eaff}
+.x3d-agent-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.x3d-agent-step{padding:15px;border:1px solid #deedfb;border-radius:15px;background:#f8fbff}
+.x3d-agent-step b{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#087cff;color:#fff;font-size:12px;margin-bottom:9px}
+.x3d-agent-step strong{font-size:12px;color:#15365d}
+.x3d-agent-step p{font-size:11px;line-height:1.7;color:#718399;margin-top:5px}
+.x3d-agent-profile{display:flex;align-items:center;gap:14px}
+.x3d-agent-avatar{width:62px;height:62px;border-radius:18px;object-fit:cover;background:#e8f4ff;border:2px solid #d5eaff;display:grid;place-items:center;color:#087cff;font-size:22px;font-weight:1000;overflow:hidden;flex:0 0 62px}
+.x3d-agent-avatar img{width:100%;height:100%;object-fit:cover}
+.x3d-agent-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.x3d-agent-stat{padding:17px;border:1px solid #dcecff;border-radius:16px;background:linear-gradient(145deg,#fff,#f2f8ff)}
+.x3d-agent-stat small{display:block;color:#718399;font-size:11px;font-weight:800}
+.x3d-agent-stat strong{display:block;margin-top:8px;color:#0869c7;font-size:clamp(17px,3vw,24px);font-weight:1000;font-variant-numeric:tabular-nums}
+.x3d-agent-progress{height:12px;background:#eaf2fb;border-radius:20px;overflow:hidden;margin:12px 0 7px}
+.x3d-agent-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#087cff,#23c3ff);border-radius:20px;transition:width .35s}
+.x3d-agent-status{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:99px;background:#e9f9ef;color:#16803d;font-size:11px;font-weight:900}
+.x3d-agent-status.off{background:#fff0f0;color:#d52d36}
+.x3d-agent-table-wrap{overflow:auto;margin-top:14px}
+.x3d-agent-table{width:100%;border-collapse:collapse;min-width:720px;font-size:12px}
+.x3d-agent-table th,.x3d-agent-table td{padding:12px 10px;border-bottom:1px solid #e5eef8;text-align:left;vertical-align:middle}
+.x3d-agent-table th{background:#f3f8ff;color:#48617f;font-weight:900}
+.x3d-agent-table input{width:130px;height:38px;border:1px solid #cfe1f3;border-radius:9px;padding:0 9px;font-weight:800}
+.x3d-agent-notice{margin-top:12px;padding:12px 14px;border-radius:12px;background:#eff7ff;color:#075db4;font-size:12px;font-weight:800;line-height:1.7}
+.x3d-agent-notice.error{background:#fff0f0;color:#bd252d}
+.x3d-agent-notice.auth-required{background:linear-gradient(100deg,#073b78,#087fd1);color:#fff!important}
+.x3d-agent-key-result{margin-top:13px;padding:15px;border-radius:14px;background:#071a35;color:#fff;overflow-wrap:anywhere}
+.x3d-agent-key-result code{display:block;font-size:17px;letter-spacing:1px;font-weight:1000;margin:8px 0}
+.x3d-agent-back{margin-bottom:14px;border:0;background:transparent;color:#087cff;font-weight:900;cursor:pointer}
+@media(max-width:680px){.x3d-agent-page{padding-top:18px}.x3d-agent-hero{padding:21px;border-radius:19px}.x3d-agent-card{padding:17px}.x3d-agent-steps{grid-template-columns:1fr}.x3d-agent-stats{grid-template-columns:1fr}.x3d-agent-contact-row{grid-template-columns:1fr}}
+
+/* Agent application screen — compact blue/black mobile design */
+.x3d-agent-page{max-width:760px;margin:0 auto;padding:14px 12px 28px;color:#12345b;font-family:inherit}
+.x3d-agent-page>.x3d-agent-back{display:inline-flex;align-items:center;padding:9px 15px;border-radius:30px;background:#eaf3ff;color:#1457a8;font-size:12px}
+#agentRegisterPage .x3d-agent-hero{display:flex;align-items:center;gap:13px;margin:5px 0 20px;padding:0;background:transparent;border:0;box-shadow:none;color:#12345b}
+#agentRegisterPage .x3d-agent-hero:before{content:"♛";display:grid;place-items:center;flex:0 0 66px;width:66px;height:66px;border-radius:20px;background:linear-gradient(145deg,#087cff,#0054d8);color:white;font-size:34px;box-shadow:0 0 0 5px #e9f3ff}
+#agentRegisterPage .x3d-agent-eyebrow{display:none}
+#agentRegisterPage .x3d-agent-hero h1{font-size:20px;margin:0 0 4px;color:#123d78}
+#agentRegisterPage .x3d-agent-hero p{font-size:12px;line-height:1.55;margin:0;color:#8194ad}
+#agentRegisterPage .x3d-agent-card{padding:14px 12px;margin:0 0 14px;border:1px solid #d7e5f5;border-radius:18px;background:#fff;box-shadow:none}
+#agentRegisterPage .x3d-agent-card:nth-of-type(2){background:#050505;border:0;border-radius:17px;color:white;padding:12px}
+#agentRegisterPage .x3d-agent-card:nth-of-type(2) h2{font-size:12px;color:#8fbfff;margin:0 0 8px;font-weight:800}
+#agentRegisterPage .x3d-agent-card:nth-of-type(2) .x3d-agent-muted{display:none}
+#agentRegisterPage .x3d-agent-field label{display:none}
+#agentRegisterPage .x3d-agent-field input{height:50px;border:1.5px solid #ff8c9c;border-radius:14px;background:#edf4ff;color:#174b8b;font-size:15px;letter-spacing:1px;padding:0 16px}
+#agentRegisterPage .x3d-agent-field input::placeholder{color:#8ba9d4;opacity:1}
+#agentRegisterPage .x3d-agent-btn{min-height:47px;border-radius:13px;background:linear-gradient(100deg,#0787d2,#159bd8);color:#fff;font-weight:900}
+#agentRegisterPage .x3d-agent-card:nth-of-type(2) .x3d-agent-contact-row{display:none}
+#agentRegisterPage .x3d-agent-card:nth-of-type(3) h2{font-size:14px;color:#1b4b85}
+#agentRegisterPage .x3d-agent-steps{grid-template-columns:1fr;gap:8px}
+#agentRegisterPage .x3d-agent-step{display:grid;grid-template-columns:30px 1fr;column-gap:10px;padding:4px 2px;border:0;background:transparent}
+#agentRegisterPage .x3d-agent-step b{grid-row:span 2;border-radius:50%;width:28px;height:28px;margin:0;background:#087cff}
+#agentRegisterPage .x3d-agent-step strong{font-size:12px;color:#234d7e}
+#agentRegisterPage .x3d-agent-step p{font-size:11px;margin:1px 0 0;line-height:1.5}
+#agentRegisterPage .x3d-agent-card:nth-of-type(4) h2{font-size:14px}
+#x3dAdminAgentsSection[hidden]{display:none!important}
+#x3dAdminAgentsSection:not([hidden]){display:block!important}
+@media(max-width:680px){#agentRegisterPage .x3d-agent-steps{grid-template-columns:1fr}}
+</style>
+<script id="x3d-agent-system">
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const money = n => Math.max(0,Number(n)||0).toLocaleString("en-US")+" ກີບ";
+const agentApi = (action,data={}) => apiRequest(action,data,"POST");
+const userNow = () => typeof getLoggedInUser==="function" ? getLoggedInUser() : null;
+let adminAgentsCache=[];
+
+function ensureAgentPages(){
+  if(!$("agentRegisterPage")){
+    const section=document.createElement("section");
+    section.id="agentRegisterPage";section.className="page";
+    section.innerHTML=`
+      <div class="x3d-agent-page">
+        <button class="x3d-agent-back" type="button" onclick="showPage('home')">← ກັບໜ້າຫຼັກ</button>
+        <div class="x3d-agent-hero"><div class="x3d-agent-eyebrow">LAO GAMING PRO X3D</div><h1>ສະໝັກຕົວແທນ</h1><p>ຍິນດີຕ້ອນຮັບ<br><b>ONLINE GAME SHOP</b><br>ເຂົ້າຮ່ວມເປັນຕົວແທນຈຳໜ່າຍສິນຄ້າກັບ LAO GAMING PRO X3D. ຕ້ອງມີບັນຊີລູກຄ້າ ແລະຄີຈາກ Admin.</p></div>
+        <div class="x3d-agent-card">
+          <h2>ໃສ່ຄີສະໝັກຕົວແທນ</h2><p class="x3d-agent-muted">ຄີແຕ່ລະອັນໃຊ້ໄດ້ຄັ້ງດຽວ ແລະຜູກກັບບັນຊີທີ່ກຳລັງ Login.</p>
+          <div class="x3d-agent-field"><label for="agentJoinKey">AGENT ACTIVATION KEY</label><input id="agentJoinKey" type="text" autocomplete="off" placeholder="XXXX-XXXX-XXXX"></div>
+          <button id="agentJoinButton" class="x3d-agent-btn" style="width:100%;margin-top:14px" type="button">ສະໝັກຕົວແທນ</button>
+          <div id="agentJoinNotice" aria-live="polite"></div>
+          <div class="x3d-agent-contact-row"><a class="x3d-agent-contact" href="https://wa.me/8562092978004" target="_blank" rel="noopener">WhatsApp Admin</a><a class="x3d-agent-contact" href="https://www.facebook.com/share/18x82jMTpz/" target="_blank" rel="noopener">Facebook Admin</a></div>
+        </div>
+        <div class="x3d-agent-card"><h2>ວິທີສະໝັກຕົວແທນ</h2>
+          <div class="x3d-agent-steps">
+            <div class="x3d-agent-step"><b>1</b><strong>ຕິດຕໍ່ແອັດມິນ</strong><p>ເລືອກ WhatsApp ຫຼື Facebook ທາງດ້ານເທິງ.</p></div>
+            <div class="x3d-agent-step"><b>2</b><strong>ຂໍຄີສະໝັກ</strong><p>ແຈ້ງວ່າຕ້ອງການສະໝັກຕົວແທນ. Admin ຈະສ້າງຄີສ່ວນຕົວໃຫ້.</p></div>
+            <div class="x3d-agent-step"><b>3</b><strong>ໃສ່ຄີແລະສະໝັກ</strong><p>Login ເຂົ້າເວັບ, ໃສ່ຄີ ແລະກົດສະໝັກຕົວແທນ.</p></div>
+          </div>
+        </div>
+        <div class="x3d-agent-card"><h2>ເງື່ອນໄຂຕົວແທນ</h2><p class="x3d-agent-muted">ຕ້ອງເຮັດຍອດຂາຍໃຫ້ໄດ້ 300,000 ກີບຕໍ່ເດືອນ. Admin ເປັນຜູ້ບັນທຶກຍອດຂາຍ. ລະບົບກວດຍອດໃນວັນທີ 1 ຂອງເດືອນ; ຖ້າຍອດຂອງເດືອນກ່ອນບໍ່ຮອດເປົ້າໝາຍ ສິດຕົວແທນຈະຖືກລະງັບ ແລະຕ້ອງຂໍຄີໃໝ່ຈາກ Admin.</p></div>
+      </div>`;
+    document.body.appendChild(section);
+  }
+  if(!$("agentDashboardPage")){
+    const section=document.createElement("section");section.id="agentDashboardPage";section.className="page";
+    section.innerHTML=`<div class="x3d-agent-page"><button class="x3d-agent-back" type="button" onclick="showPage('home')">← ກັບໜ້າຫຼັກ</button><div class="x3d-agent-hero"><div class="x3d-agent-eyebrow">AGENT CENTER</div><h1>ຍິນດີຕ້ອນຮັບ</h1><p>ONLINE GAME SHOP · ພື້ນທີ່ຈັດການຕົວແທນ LAO GAMING PRO X3D</p></div><div id="agentDashboardContent" class="x3d-agent-card">ກຳລັງໂຫຼດ...</div></div>`;
+    document.body.appendChild(section);
+  }
+
+}
+
+function addAgentMenuItems(){
+  const nav=document.querySelector(".shop-drawer-nav");if(!nav||$("menuAgentRegister"))return;
+  const register=$("menuRegisterItem");
+  const add=(id,label,action)=>{const b=document.createElement("button");b.id=id;b.type="button";b.className="shop-menu-item";b.innerHTML=`<span class="shop-menu-icon" aria-hidden="true">✦</span><span>${label}</span><span class="shop-drawer-chevron">›</span>`;b.addEventListener("click",action);nav.insertBefore(b,register||null);return b;};
+  add("menuAgentRegister","ສະໝັກຕົວແທນ",()=>{closeShopMenu();openAgentRegister();});
+  add("menuAgentDashboard","ໜ້າຕົວແທນ",()=>{closeShopMenu();openAgentDashboard();}).hidden=true;
+}
+
+function agentNotice(id,msg,error=false){
+ const el=$(id);if(!el)return;el.className="x3d-agent-notice"+(error?" error":"");el.textContent=msg;
+}
+function openAgentRegister(){
+ ensureAgentPages();showPage("agentRegisterPage");
+ const user=userNow();
+ if(!user){agentNotice("agentJoinNotice","ກະລຸນາ Login ເຂົ້າເວັບກ່ອນ ແລ້ວຈຶ່ງສະໝັກຕົວແທນ.",true);return;}
+ agentDashboardRefresh().then(data=>{if(data&&data.isAgent){agentNotice("agentJoinNotice","ບັນຊີນີ້ເປັນຕົວແທນແລ້ວ. ເຂົ້າເບິ່ງໜ້າຕົວແທນໄດ້.");}});
+}
+async function submitAgentRegistration(){
+ const user=userNow();if(!user){agentNotice("agentJoinNotice","ກະລຸນາ Login ກ່ອນສະໝັກ.",true);return;}
+ const key=$("agentJoinKey").value.trim().toUpperCase();if(!key){agentNotice("agentJoinNotice","ກະລຸນາໃສ່ຄີສະໝັກ.",true);return;}
+ const btn=$("agentJoinButton");btn.disabled=true;btn.textContent="ກຳລັງກວດສອບຄີ...";
+ try{const result=await agentApi("agentRegister",{token:user.token,key});agentNotice("agentJoinNotice",result.message||"ສະໝັກສຳເລັດ.");$("agentJoinKey").value="";await agentDashboardRefresh();setTimeout(openAgentDashboard,650);}
+ catch(e){agentNotice("agentJoinNotice",e.message||"ສະໝັກບໍ່ສຳເລັດ.",true);}
+ finally{btn.disabled=false;btn.textContent="ສະໝັກຕົວແທນ";}
+}
+async function agentDashboardRefresh(){
+ const user=userNow();if(!user||!user.token)return null;
+ try{const data=await agentApi("agentDashboard",{token:user.token});const dash=$("menuAgentDashboard");if(dash)dash.hidden=!data.isAgent;return data;}
+ catch(e){console.warn("Agent dashboard refresh:",e);return null;}
+}
+async function openAgentDashboard(){
+ ensureAgentPages();showPage("agentDashboardPage");
+ const box=$("agentDashboardContent");box.textContent="ກຳລັງໂຫຼດຂໍ້ມູນ...";
+ const user=userNow();if(!user){box.innerHTML='<div class="x3d-agent-notice error">ກະລຸນາ Login ເຂົ້າເວັບກ່ອນ.</div>';return;}
+ try{
+  const d=await agentApi("agentDashboard",{token:user.token});
+  if(!d.isAgent){box.innerHTML='<h2>ທ່ານຍັງບໍ່ໄດ້ສະໝັກຕົວແທນ</h2><p class="x3d-agent-muted">ໃສ່ຄີຈາກ Admin ເພື່ອເປີດໃຊ້ລະບົບຕົວແທນ.</p><button class="x3d-agent-btn" onclick="openAgentRegister()">ສະໝັກຕົວແທນ</button>';return;}
+  const a=d.agent||{};const avatar=a.profileImage?`<img src="${String(a.profileImage).replace(/"/g,"&quot;")}" alt="Profile">`:String(a.name||"A").slice(0,1).toUpperCase();
+  box.innerHTML=`<div class="x3d-agent-profile"><div class="x3d-agent-avatar">${avatar}</div><div><h2>${escapeHtml(a.name||"Agent")}</h2><p class="x3d-agent-muted">${escapeHtml(a.email||"")} · ID ${escapeHtml(a.agentId||"")}</p><span class="x3d-agent-status ${d.active?"":"off"}">${d.active?"● ຕົວແທນກຳລັງໃຊ້ງານ":"● ລະງັບສິດຕົວແທນ"}</span></div></div>
+  <div class="x3d-agent-stats"><div class="x3d-agent-stat"><small>ຍອດຂາຍເດືອນນີ້</small><strong>${money(d.sales)}</strong></div><div class="x3d-agent-stat"><small>ເປົ້າໝາຍຕໍ່ເດືອນ</small><strong>${money(d.goal)}</strong></div><div class="x3d-agent-stat"><small>ຍອດທີ່ຍັງຂາດ</small><strong>${money(d.remaining)}</strong></div></div>
+  <div style="margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>ຄວາມຄືບໜ້າຍອດຂາຍ</b><b>${d.progress}%</b></div><div class="x3d-agent-progress"><span style="width:${d.progress}%"></span></div><p class="x3d-agent-muted">ເດືອນ ${escapeHtml(d.monthStart)} · ກວດຍອດທຸກວັນທີ 1</p>
+  ${d.active?'<div class="x3d-agent-notice">ບັນຊີຕົວແທນຂອງທ່ານຍັງໃຊ້ງານໄດ້. ກະລຸນາຮັກສາຍອດໃຫ້ຮອດ 300,000 ກີບທຸກໆເດືອນ.</div>':'<div class="x3d-agent-notice error">ຍອດຂາຍເດືອນກ່ອນບໍ່ຮອດ 300,000 ກີບ. ສິດຕົວແທນຖືກລະງັບ. ກະລຸນາຕິດຕໍ່ Admin ເພື່ອຂໍຄີໃໝ່.</div>'}`;
+  const dash=$("menuAgentDashboard");if(dash)dash.hidden=false;
+ }catch(e){const raw=String(e&&e.message||"");const authRequired=/Customer login required/i.test(raw);const message=authRequired?"ກະລຸນາເຂົ້າລະບົບລູກຄ້າກ່ອນ ຈຶ່ງສາມາດເຂົ້າໜ້າຕົວແທນໄດ້.":(raw||"ໂຫຼດຂໍ້ມູນບໍ່ສຳເລັດ");box.innerHTML=`<div class="x3d-agent-notice error${authRequired?" auth-required":""}">${escapeHtml(message)}</div>`;}
+}
+async function openAgentAdmin(){
+ const user=userNow();
+ if(!user||String(user.role||"user").toLowerCase()==="user"){alert("ສະເພາະ Admin ເທົ່ານັ້ນ.");return;}
+ const modal=document.getElementById("productImageAdminModal");
+ if(!modal){alert("ບໍ່ພົບໜ້າ Admin.");return;}
+ if(typeof openProductImageAdmin==="function")openProductImageAdmin();
+ setTimeout(()=>{const tab=document.querySelector('.x3d-admin-tabs button[data-admin-tab="agents"]');if(tab)switchX3DAdminTab("agents",tab);loadAgentAdminList();},80);
+}
+async function createAgentKey(){
+ const user=userNow();const btn=$("agentCreateKeyButton");btn.disabled=true;btn.textContent="ກຳລັງສ້າງ...";
+ try{const r=await agentApi("adminCreateAgentKey",{token:user.token,adminEmail:user.email});$("agentKeyResult").innerHTML=`<div class="x3d-agent-key-result"><b>ຄີສະໝັກໃໝ່</b><code id="agentNewKey">${escapeHtml(r.key)}</code><button class="x3d-agent-btn secondary" id="agentCopyKeyButton" type="button">ຄັດລອກຄີ</button><p class="x3d-agent-muted" style="color:#c9e5ff;margin-top:8px">ຄີນີ້ສະແດງຄັ້ງດຽວ. ກະລຸນາຄັດລອກກ່ອນປິດໜ້າ.</p></div>`;$("agentCopyKeyButton").onclick=()=>navigator.clipboard.writeText(r.key).then(()=>{$("agentCopyKeyButton").textContent="ຄັດລອກແລ້ວ";}).catch(()=>agentNotice("agentAdminNotice","ກະລຸນາເລືອກຄີແລ້ວຄັດລອກເອງ."));}
+ catch(e){agentNotice("agentAdminNotice",e.message||"ສ້າງຄີບໍ່ສຳເລັດ",true);}
+ finally{btn.disabled=false;btn.textContent="＋ ສ້າງຄີໃໝ່";}
+}
+async function loadAgentAdminList(){
+ const user=userNow();const wrap=$("agentAdminList");wrap.textContent="ກຳລັງໂຫຼດ...";
+ try{const r=await agentApi("adminGetAgents",{token:user.token});adminAgentsCache=r.agents||[];
+ if(!adminAgentsCache.length){wrap.innerHTML='<p class="x3d-agent-muted">ຍັງບໍ່ມີຜູ້ສະໝັກຕົວແທນ.</p>';return;}
+ wrap.innerHTML=`<table class="x3d-agent-table"><thead><tr><th>ໂປຣໄຟລ໌</th><th>ສະຖານະ</th><th>ຍອດຂາຍເດືອນນີ້</th><th>ປ້ອນຍອດ (ກີບ)</th><th>ບັນທຶກ</th></tr></thead><tbody>${adminAgentsCache.map((a,i)=>`<tr><td><b>${escapeHtml(a.name)}</b><br><small>${escapeHtml(a.email)}<br>${escapeHtml(a.agentId)}</small></td><td>${a.status==="active"?"🟢 ໃຊ້ງານ":"🔴 ລະງັບ"}</td><td><b>${money(a.sales)}</b><br><small>${a.progress}% / ${money(a.goal)}</small></td><td><input type="number" min="0" step="1000" id="agentSalesInput${i}" value="${Number(a.sales)||0}" aria-label="ຍອດຂາຍ"></td><td><button class="x3d-agent-btn" data-save-agent="${i}" type="button">ບັນທຶກ</button></td></tr>`).join("")}</tbody></table>`;
+ wrap.querySelectorAll("[data-save-agent]").forEach(btn=>btn.addEventListener("click",()=>saveAgentSales(Number(btn.dataset.saveAgent))));
+ }catch(e){wrap.innerHTML=`<div class="x3d-agent-notice error">${escapeHtml(e.message||"ໂຫຼດລາຍຊື່ບໍ່ສຳເລັດ")}</div>`;}
+}
+async function saveAgentSales(index){
+ const a=adminAgentsCache[index],input=$("agentSalesInput"+index),user=userNow();if(!a||!input)return;
+ const btn=document.querySelector(`[data-save-agent="${index}"]`);btn.disabled=true;
+ try{const r=await agentApi("adminSetAgentSales",{token:user.token,agentId:a.agentId,salesAmount:Number(input.value),adminEmail:user.email});agentNotice("agentAdminNotice","ບັນທຶກຍອດຂາຍ "+money(r.salesAmount)+" ສຳເລັດ.");await loadAgentAdminList();}
+ catch(e){agentNotice("agentAdminNotice",e.message||"ບັນທຶກບໍ່ສຳເລັດ",true);}
+ finally{btn.disabled=false;}
+}
+function syncAgentMenu(){
+ const user=userNow();
+ const name=$("shopDrawerName"),status=$("shopDrawerStatus");
+ if(name&&user)name.textContent=user.name||user.email||"ສະມາຊິກ";
+ if(status&&user)status.textContent="ONLINE GAME SHOP";
+ const avatar=$("shopDrawerAvatar");
+ if(avatar&&user){
+   if(user.profileImage){avatar.innerHTML=`<img src="${String(user.profileImage).replace(/"/g,"&quot;")}" alt="Profile" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`;}
+   else avatar.textContent=String(user.name||user.email||"U").trim().slice(0,1).toUpperCase();
+ }
+ if(user&&String(user.role||"user")==="user")agentDashboardRefresh();
+}
+document.addEventListener("DOMContentLoaded",()=>{
+ ensureAgentPages();addAgentMenuItems();
+ if($("agentJoinButton"))$("agentJoinButton").addEventListener("click",submitAgentRegistration);
+ if($("agentCreateKeyButton"))$("agentCreateKeyButton").addEventListener("click",createAgentKey);
+ syncAgentMenu();
+ const oldUpdate=window.updateLoginStatus;
+ if(typeof oldUpdate==="function"&&!oldUpdate.__agentWrapped){
+  const wrapped=function(){const out=oldUpdate.apply(this,arguments);syncAgentMenu();return out;};
+  wrapped.__agentWrapped=true;window.updateLoginStatus=wrapped;
+ }
+});
+window.addEventListener("pageshow",syncAgentMenu);
+window.openAgentRegister=openAgentRegister;
+window.openAgentDashboard=openAgentDashboard;
+window.openAgentAdmin=openAgentAdmin;
+})();
+</script>
