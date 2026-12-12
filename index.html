@@ -14622,22 +14622,30 @@ function renderCategoryShowcase(){
  cats.forEach(cat=>{
   const items=x3dCategoryProducts(cat),section=document.createElement("section");section.className="x3d-category-block";
   const banner=document.createElement("button");banner.type="button";banner.className="x3d-category-banner";
-  banner.style.background="#fff";
-  banner.innerHTML="";
-  // Show the banner image saved by Admin (Google Sheets/API).
-  // Keep the category name in the heading below the artwork.
-  if(cat.bannerUrl){
+  // Support the field names used by both the public API and older saved category records.
+  const bannerValue=cat.bannerUrl||cat.bannerURL||cat.bannerImageUrl||cat.bannerImage||cat.banner||cat.imageUrl||cat.coverUrl||cat.coverURL||"";
+  const bannerUrl=typeof bannerValue==="string"?bannerValue.trim():"";
+  banner.style.position="relative";
+  banner.style.background="linear-gradient(110deg,#eaf5ff,#d7edff 52%,#eef8ff)";
+  banner.style.backgroundImage="none";
+  banner.replaceChildren();
+  if(bannerUrl){
    const bannerImage=document.createElement("img");
-   bannerImage.src=String(cat.bannerUrl);
+   bannerImage.src=bannerUrl;
    bannerImage.alt=String(cat.name||"Category banner");
    bannerImage.loading="lazy";
    bannerImage.decoding="async";
    bannerImage.draggable=false;
-   bannerImage.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;";
-   bannerImage.addEventListener("error",()=>{bannerImage.remove();});
+   bannerImage.style.cssText="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;";
+   bannerImage.addEventListener("error",()=>{
+    bannerImage.remove();
+    banner.style.background="linear-gradient(110deg,#eaf5ff,#d7edff 52%,#eef8ff)";
+   },{once:true});
    banner.appendChild(bannerImage);
+  }else{
+   // Keep the slot visible and identifiable if the public API has not returned a banner URL.
+   banner.style.background="linear-gradient(110deg,#eaf5ff,#d7edff 52%,#eef8ff)";
   }
-  banner.style.position="relative";
   banner.style.color="#fff";
   banner.setAttribute("aria-label", "ເປີດໝວດໝູ່ສິນຄ້າ");
   banner.onclick=()=>openCategoryAll(cat.categoryId,cat.name);
@@ -22237,6 +22245,6 @@ html, body {
 #contactChannelDetail .contact-channel-cta span{font-size:21px;line-height:1}
 /* Keep all three category banner slots visible on the storefront. */
 #x3dCategorySections .x3d-category-block{display:block!important;visibility:visible!important}
-#x3dCategorySections .x3d-category-banner{display:flex!important;visibility:visible!important;min-height:128px!important;background:#fff!important}
+#x3dCategorySections .x3d-category-banner{display:flex!important;visibility:visible!important;min-height:128px!important;background-color:#eaf5ff!important;background-repeat:no-repeat!important;background-position:center!important;background-size:cover!important;position:relative!important;overflow:hidden!important}
 @media(max-width:600px){#contactChannelDetail .contact-channel-hero{min-height:135px}#contactChannelDetail .contact-channel-hero img{width:48px;height:48px}}
 </style>
