@@ -14623,9 +14623,21 @@ function renderCategoryShowcase(){
   const items=x3dCategoryProducts(cat),section=document.createElement("section");section.className="x3d-category-block";
   const banner=document.createElement("button");banner.type="button";banner.className="x3d-category-banner";
   banner.style.background="#fff";
-  banner.style.backgroundImage="none";
-  // Keep category names out of the banner artwork; names remain in the section heading below.
   banner.innerHTML="";
+  // Show the banner image saved by Admin (Google Sheets/API).
+  // Keep the category name in the heading below the artwork.
+  if(cat.bannerUrl){
+   const bannerImage=document.createElement("img");
+   bannerImage.src=String(cat.bannerUrl);
+   bannerImage.alt=String(cat.name||"Category banner");
+   bannerImage.loading="lazy";
+   bannerImage.decoding="async";
+   bannerImage.draggable=false;
+   bannerImage.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;";
+   bannerImage.addEventListener("error",()=>{bannerImage.remove();});
+   banner.appendChild(bannerImage);
+  }
+  banner.style.position="relative";
   banner.style.color="#fff";
   banner.setAttribute("aria-label", "ເປີດໝວດໝູ່ສິນຄ້າ");
   banner.onclick=()=>openCategoryAll(cat.categoryId,cat.name);
