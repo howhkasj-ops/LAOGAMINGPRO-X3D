@@ -11134,21 +11134,36 @@ function renderProfileAvatar(user){
   if(!avatar)return;
   const email=String(user&&user.email||"").trim();
   const firstLatin=(email.match(/[a-z]/i)||["U"])[0].toUpperCase();
-  avatar.innerHTML="";
+  avatar.replaceChildren();
   avatar.textContent=firstLatin;
   avatar.classList.remove("has-photo");
-  avatar.removeAttribute("data-email-avatar");
   avatar.setAttribute("data-email-avatar",email.toLowerCase());
-  const photo=String(user&&(user.profileImage||user.photoURL||user.photoUrl||user.avatarUrl||user.picture)||"").trim();
-  if(!photo)return;
+  const savedPhoto=String(user&&(user.profileImage||user.photoURL||user.photoUrl||user.avatarUrl||user.picture)||"").trim();
+  if(!savedPhoto)return;
+  // Try several Google Drive image endpoints for the same saved file.
+  const idMatch=savedPhoto.match(/[?&]id=([a-zA-Z0-9_-]+)/)||savedPhoto.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  const fileId=idMatch&&idMatch[1];
+  const candidates=[];
+  if(fileId){
+    candidates.push("https://lh3.googleusercontent.com/d/"+fileId);
+    candidates.push("https://drive.google.com/thumbnail?id="+encodeURIComponent(fileId)+"&sz=w600");
+    candidates.push("https://drive.google.com/uc?export=view&id="+encodeURIComponent(fileId));
+  }
+  candidates.push(savedPhoto);
+  const urls=[...new Set(candidates)];
   const img=document.createElement("img");
   img.alt="Profile photo";
   img.loading="eager";
   img.decoding="async";
   img.referrerPolicy="no-referrer";
-  img.onload=()=>{avatar.innerHTML="";avatar.appendChild(img);avatar.classList.add("has-photo");};
-  img.onerror=()=>{img.remove();avatar.classList.remove("has-photo");console.warn("Profile image could not be loaded:",photo);};
-  img.src=photo+(photo.includes("?")?"&":"?")+"profile_image_refresh=1";
+  let attempt=0;
+  img.onload=()=>{avatar.replaceChildren(img);avatar.classList.add("has-photo");};
+  img.onerror=()=>{
+    attempt++;
+    if(attempt<urls.length){img.src=urls[attempt];}
+    else{img.remove();avatar.classList.remove("has-photo");console.warn("Profile image could not be loaded from Drive. Check file sharing permissions.",savedPhoto);}
+  };
+  img.src=urls[0];
 }
 
 async function uploadProfilePhoto(file){
