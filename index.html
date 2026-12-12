@@ -11134,16 +11134,21 @@ function renderProfileAvatar(user){
   if(!avatar)return;
   const email=String(user&&user.email||"").trim();
   const firstLatin=(email.match(/[a-z]/i)||["U"])[0].toUpperCase();
+  avatar.innerHTML="";
   avatar.textContent=firstLatin;
   avatar.classList.remove("has-photo");
   avatar.removeAttribute("data-email-avatar");
   avatar.setAttribute("data-email-avatar",email.toLowerCase());
-  const photo=String(user&&(user.photoURL||user.photoUrl||user.avatarUrl||user.picture||user.profileImage)||"").trim();
-  if(photo){
-    const img=document.createElement("img");img.src=photo;img.alt="Profile photo";img.referrerPolicy="no-referrer";
-    img.onload=()=>{avatar.textContent="";avatar.appendChild(img);avatar.classList.add("has-photo");};
-    img.onerror=()=>img.remove();
-  }
+  const photo=String(user&&(user.profileImage||user.photoURL||user.photoUrl||user.avatarUrl||user.picture)||"").trim();
+  if(!photo)return;
+  const img=document.createElement("img");
+  img.alt="Profile photo";
+  img.loading="eager";
+  img.decoding="async";
+  img.referrerPolicy="no-referrer";
+  img.onload=()=>{avatar.innerHTML="";avatar.appendChild(img);avatar.classList.add("has-photo");};
+  img.onerror=()=>{img.remove();avatar.classList.remove("has-photo");console.warn("Profile image could not be loaded:",photo);};
+  img.src=photo+(photo.includes("?")?"&":"?")+"profile_image_refresh=1";
 }
 
 async function uploadProfilePhoto(file){
@@ -11160,9 +11165,23 @@ async function uploadProfilePhoto(file){
  finally{const input=document.getElementById("profilePhotoFile");if(input)input.value="";}
 }
 
-function openProfile(){
-  const user=getLoggedInUser();
+async function openProfile(){
+  let user=getLoggedInUser();
   if(!user){ showAuthNotice("ກະລຸນາລັອກອິນກ່ອນ","error"); openLogin(); return; }
+  // Always refresh the saved profile photo from the API so it survives logout/login
+  // and does not depend only on an older browser localStorage value.
+  if(user.token){
+    try{
+      const me=await apiRequest("me",{token:user.token},"POST");
+      const serverUser=me&& (me.user||me.admin);
+      if(serverUser){
+        user={...user,...serverUser,id:serverUser.id||user.id,role:serverUser.role||user.role,
+          profileImage:serverUser.profileImage||user.profileImage||""};
+        if(user.profileImage)user.photoURL=user.profileImage;
+        localStorage.setItem("laogaming_user",JSON.stringify(user));
+      }
+    }catch(error){console.warn("Profile refresh failed; using saved profile:",error);}
+  }
 
   const name=user.name || "User";
   const email=user.email || "-";
