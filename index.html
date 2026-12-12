@@ -14503,6 +14503,7 @@ function x2OpenTopup(){
   <section id="x3dAdminAgentsSection" hidden>
    <div class="x3d-admin-orders-head"><div><h3>ຈັດການຕົວແທນ</h3><p>ສ້າງຄີສະໝັກ · ເບິ່ງລາຍຊື່ · ບັນທຶກຍອດຂາຍລາຍເດືອນ</p></div><button type="button" class="x3d-admin-refresh" onclick="loadAgentAdminList()">↻ ໂຫຼດໃໝ່</button></div>
    <div class="x3d-agent-card"><h2>ສ້າງຄີສະໝັກຕົວແທນໃໝ່</h2><p class="x3d-agent-muted">ຄີສຸ່ມບໍ່ຊ້ຳກັນ ແລະໃຊ້ໄດ້ຄັ້ງດຽວ.</p><button id="agentCreateKeyButton" class="x3d-agent-btn" style="margin-top:14px" type="button">＋ ສ້າງຄີໃໝ່</button><div id="agentKeyResult"></div></div>
+   <div class="x3d-agent-card"><h2>ບັນທຶກລາຍການຂາຍຕົວແທນ</h2><p class="x3d-agent-muted">Admin ກວດສອບ ID ຮ້ານ/ສິນຄ້າ ແລ້ວປ້ອນລາຄາຂາຍ ແລະຄ່າຄອມມິດຊັນເອງ. ຍອດຈະເພີ່ມໃຫ້ຕົວແທນອັດຕະໂນມັດ.</p><div class="x3d-agent-admin-sale-form"><label>ເລືອກຕົວແທນ<select id="agentSaleAgent"></select></label><label>ID ຮ້ານ / ID ສິນຄ້າ<input id="agentSaleShopItemId" placeholder="ເຊັ່ນ ID-0048"></label><label>ລາຄາຂາຍ (ກີບ)<input id="agentSaleAmount" type="number" min="1" step="1000" placeholder="200000"></label><label>ຄ່າຄອມມິດຊັນ (ກີບ)<input id="agentSaleCommission" type="number" min="0" step="1000" placeholder="20000"></label><label>ໝາຍເຫດ (ຖ້າມີ)<input id="agentSaleNote" maxlength="300" placeholder="ລາຍລະອຽດເພີ່ມເຕີມ"></label><button class="x3d-agent-btn" id="agentRecordSaleButton" type="button" onclick="recordAgentSale()">＋ ເພີ່ມຍອດຂາຍ</button></div></div>
    <div class="x3d-agent-card"><h2>ລາຍຊື່ຕົວແທນ ແລະຍອດຂາຍ</h2><p class="x3d-agent-muted">ປ້ອນຍອດລວມຂອງເດືອນນີ້. ເປົ້າໝາຍ 300,000 ກີບ/ເດືອນ.</p><div id="agentAdminNotice"></div><div id="agentAdminList" class="x3d-agent-table-wrap">ກຳລັງໂຫຼດ...</div></div>
   </section>
   <section id="x3dAdminCategoriesSection" hidden>
@@ -22420,9 +22421,10 @@ async function openAgentDashboard(){
   if(!d.isAgent){box.innerHTML='<h2>ທ່ານຍັງບໍ່ໄດ້ສະໝັກຕົວແທນ</h2><p class="x3d-agent-muted">ໃສ່ຄີຈາກ Admin ເພື່ອເປີດໃຊ້ລະບົບຕົວແທນ.</p><button class="x3d-agent-btn" onclick="openAgentRegister()">ສະໝັກຕົວແທນ</button>';return;}
   const a=d.agent||{};const avatar=a.profileImage?`<img src="${String(a.profileImage).replace(/"/g,"&quot;")}" alt="Profile">`:String(a.name||"A").slice(0,1).toUpperCase();
   box.innerHTML=`<div class="x3d-agent-profile"><div class="x3d-agent-avatar">${avatar}</div><div><h2>${escapeHtml(a.name||"Agent")}</h2><p class="x3d-agent-muted">${escapeHtml(a.email||"")} · ID ${escapeHtml(a.agentId||"")}</p><span class="x3d-agent-status ${d.active?"":"off"}">${d.active?"● ຕົວແທນກຳລັງໃຊ້ງານ":"● ລະງັບສິດຕົວແທນ"}</span></div></div>
-  <div class="x3d-agent-stats"><div class="x3d-agent-stat"><small>ຍອດຂາຍເດືອນນີ້</small><strong>${money(d.sales)}</strong></div><div class="x3d-agent-stat"><small>ເປົ້າໝາຍຕໍ່ເດືອນ</small><strong>${money(d.goal)}</strong></div><div class="x3d-agent-stat"><small>ຍອດທີ່ຍັງຂາດ</small><strong>${money(d.remaining)}</strong></div></div>
+  <div class="x3d-agent-stats"><div class="x3d-agent-stat"><small>ຍອດຂາຍເດືອນນີ້</small><strong>${money(d.sales)}</strong></div><div class="x3d-agent-stat"><small>ເປົ້າໝາຍຕໍ່ເດືອນ</small><strong>${money(d.goal)}</strong></div><div class="x3d-agent-stat"><small>ຍອດທີ່ຍັງຂາດ</small><strong>${money(d.remaining)}</strong></div><div class="x3d-agent-stat"><small>ຄ່າຄອມລໍຖ້າຈ່າຍ</small><strong>${money(d.pendingCommission||0)}</strong></div></div>
   <div style="margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>ຄວາມຄືບໜ້າຍອດຂາຍ</b><b>${d.progress}%</b></div><div class="x3d-agent-progress"><span style="width:${d.progress}%"></span></div><p class="x3d-agent-muted">ເດືອນ ${escapeHtml(d.monthStart)} · ກວດຍອດທຸກວັນທີ 1</p>
-  ${d.active?'<div class="x3d-agent-notice">ບັນຊີຕົວແທນຂອງທ່ານຍັງໃຊ້ງານໄດ້. ກະລຸນາຮັກສາຍອດໃຫ້ຮອດ 300,000 ກີບທຸກໆເດືອນ.</div>':'<div class="x3d-agent-notice error">ຍອດຂາຍເດືອນກ່ອນບໍ່ຮອດ 300,000 ກີບ. ສິດຕົວແທນຖືກລະງັບ. ກະລຸນາຕິດຕໍ່ Admin ເພື່ອຂໍຄີໃໝ່.</div>'}`;
+  ${d.active?'<div class="x3d-agent-notice">ບັນຊີຕົວແທນຂອງທ່ານກຳລັງໃຊ້ງານ. ຮັກສາຍອດໃຫ້ຮອດ 300,000 ກີບທຸກເດືອນ.</div>':'<div class="x3d-agent-notice error">ສິດຕົວແທນຖືກລະງັບ. ກະລຸນາຕິດຕໍ່ Admin ເພື່ອຂໍຄີໃໝ່.</div>'}
+  <div class="x3d-agent-card" style="margin-top:16px"><h2>ປະຫວັດລາຍການຂາຍ</h2>${(d.salesRecords||[]).length?`<div class="x3d-agent-table-wrap"><table class="x3d-agent-table"><thead><tr><th>ID ສິນຄ້າ</th><th>ລາຄາຂາຍ</th><th>ຄ່າຄອມ</th><th>ສະຖານະເງິນ</th></tr></thead><tbody>${d.salesRecords.map(x=>`<tr><td>${escapeHtml(x.shopItemId)}</td><td>${money(x.saleAmount)}</td><td>${money(x.commissionAmount)}</td><td>${x.payoutStatus==="paid"?"🟢 ຈ່າຍແລ້ວ":"🟡 ລໍຖ້າ Admin ໂອນ"}</td></tr>`).join("")}</tbody></table></div>`:'<p class="x3d-agent-muted">ຍັງບໍ່ມີລາຍການຂາຍ. ເມື່ອ Admin ບັນທຶກຍອດ ລາຍການຈະສະແດງຢູ່ນີ້.</p>'}</div>`;
   const dash=$("menuAgentDashboard");if(dash)dash.hidden=false;
  }catch(e){const raw=String(e&&e.message||"");const authRequired=/Customer login required/i.test(raw);const message=authRequired?"ກະລຸນາເຂົ້າລະບົບລູກຄ້າກ່ອນ ຈຶ່ງສາມາດເຂົ້າໜ້າຕົວແທນໄດ້.":(raw||"ໂຫຼດຂໍ້ມູນບໍ່ສຳເລັດ");box.innerHTML=`<div class="x3d-agent-notice error${authRequired?" auth-required":""}">${escapeHtml(message)}</div>`;}
 }
@@ -22444,8 +22446,8 @@ async function loadAgentAdminList(){
  const user=userNow();const wrap=$("agentAdminList");wrap.textContent="ກຳລັງໂຫຼດ...";
  try{const r=await agentApi("adminGetAgents",{token:user.token});adminAgentsCache=r.agents||[];
  if(!adminAgentsCache.length){wrap.innerHTML='<p class="x3d-agent-muted">ຍັງບໍ່ມີຜູ້ສະໝັກຕົວແທນ.</p>';return;}
- wrap.innerHTML=`<table class="x3d-agent-table"><thead><tr><th>ໂປຣໄຟລ໌</th><th>ສະຖານະ</th><th>ຍອດຂາຍເດືອນນີ້</th><th>ປ້ອນຍອດ (ກີບ)</th><th>ບັນທຶກ</th></tr></thead><tbody>${adminAgentsCache.map((a,i)=>`<tr><td><b>${escapeHtml(a.name)}</b><br><small>${escapeHtml(a.email)}<br>${escapeHtml(a.agentId)}</small></td><td>${a.status==="active"?"🟢 ໃຊ້ງານ":"🔴 ລະງັບ"}</td><td><b>${money(a.sales)}</b><br><small>${a.progress}% / ${money(a.goal)}</small></td><td><input type="number" min="0" step="1000" id="agentSalesInput${i}" value="${Number(a.sales)||0}" aria-label="ຍອດຂາຍ"></td><td><button class="x3d-agent-btn" data-save-agent="${i}" type="button">ບັນທຶກ</button></td></tr>`).join("")}</tbody></table>`;
- wrap.querySelectorAll("[data-save-agent]").forEach(btn=>btn.addEventListener("click",()=>saveAgentSales(Number(btn.dataset.saveAgent))));
+ const sel=$("agentSaleAgent");if(sel)sel.innerHTML=adminAgentsCache.map(a=>`<option value="${escapeHtml(a.agentId)}">${escapeHtml(a.name)} · ${escapeHtml(a.agentId)}</option>`).join("");
+ wrap.innerHTML=`<table class="x3d-agent-table"><thead><tr><th>ໂປຣໄຟລ໌</th><th>ສະຖານະ</th><th>ຍອດຂາຍເດືອນນີ້</th><th>ຄ່າຄອມລວມ</th><th>ຄ່າຄອມລໍຖ້າຈ່າຍ</th></tr></thead><tbody>${adminAgentsCache.map((a)=>`<tr><td><b>${escapeHtml(a.name)}</b><br><small>${escapeHtml(a.email)}<br>${escapeHtml(a.agentId)}</small></td><td>${a.status==="active"?"🟢 ກຳລັງໃຊ້ງານ":"🔴 ລະງັບສິດ"}</td><td><b>${money(a.sales)}</b><br><small>${a.progress}% / ${money(a.goal)}</small></td><td><b>${money(a.commissionTotal||0)}</b></td><td><b>${money(a.pendingCommission||0)}</b></td></tr>`).join("")}</tbody></table><div style="margin-top:18px"><h3>ລາຍການຂາຍ ແລະການໂອນເງິນ</h3>${adminAgentsCache.map(a=>{const rows=a.salesRecords||[];return rows.length?`<div style="margin:12px 0;padding:12px;border:1px solid #dce8f5;border-radius:12px"><b>${escapeHtml(a.name)} · ${escapeHtml(a.agentId)}</b><div class="x3d-agent-table-wrap"><table class="x3d-agent-table"><thead><tr><th>ID ສິນຄ້າ</th><th>ລາຄາຂາຍ</th><th>ຄ່າຄອມ</th><th>ການຈ່າຍ</th><th>ຈັດການ</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${escapeHtml(x.shopItemId)}</td><td>${money(x.saleAmount)}</td><td>${money(x.commissionAmount)}</td><td>${x.payoutStatus==="paid"?"🟢 ຈ່າຍແລ້ວ":"🟡 ລໍຖ້າຈ່າຍ"}</td><td>${x.payoutStatus==="paid"?"—":`<button class="x3d-agent-btn" type="button" onclick="updateAgentPayout('${escapeHtml(x.recordId)}','paid')">ຢືນຢັນໂອນແລ້ວ</button>`}</td></tr>`).join("")}</tbody></table></div></div>`:""}).join("")||'<p class="x3d-agent-muted">ຍັງບໍ່ມີລາຍການຂາຍທີ່ບັນທຶກ.</p>'}</div><p class="x3d-agent-muted" style="margin-top:12px">ເປົ້າໝາຍ 300,000 ກີບ/ເດືອນ. ບັນທຶກລາຍການແຍກຕໍ່ ID ແລະກຳນົດຄ່າຄອມເອງໄດ້.</p>`;
  }catch(e){wrap.innerHTML=`<div class="x3d-agent-notice error">${escapeHtml(e.message||"ໂຫຼດລາຍຊື່ບໍ່ສຳເລັດ")}</div>`;}
 }
 async function saveAgentSales(index){
@@ -22454,6 +22456,16 @@ async function saveAgentSales(index){
  try{const r=await agentApi("adminSetAgentSales",{token:user.token,agentId:a.agentId,salesAmount:Number(input.value),adminEmail:user.email});agentNotice("agentAdminNotice","ບັນທຶກຍອດຂາຍ "+money(r.salesAmount)+" ສຳເລັດ.");await loadAgentAdminList();}
  catch(e){agentNotice("agentAdminNotice",e.message||"ບັນທຶກບໍ່ສຳເລັດ",true);}
  finally{btn.disabled=false;}
+}
+async function recordAgentSale(){
+ const user=userNow(),agentId=$("agentSaleAgent").value,shopItemId=$("agentSaleShopItemId").value.trim(),saleAmount=Number($("agentSaleAmount").value),commissionAmount=Number($("agentSaleCommission").value),note=$("agentSaleNote").value.trim(),btn=$("agentRecordSaleButton");
+ if(!agentId||!shopItemId||!Number.isFinite(saleAmount)||saleAmount<=0||!Number.isFinite(commissionAmount)||commissionAmount<0||commissionAmount>saleAmount){agentNotice("agentAdminNotice","ກະລຸນາເລືອກຕົວແທນ ແລະກວດສອບ ID, ລາຄາຂາຍ ແລະຄ່າຄອມມິດຊັນ.",true);return;}
+ btn.disabled=true;btn.textContent="ກຳລັງບັນທຶກ...";
+ try{const r=await agentApi("adminRecordAgentSale",{token:user.token,adminEmail:user.email,agentId,shopItemId,saleAmount,commissionAmount,note});agentNotice("agentAdminNotice","ເພີ່ມຍອດຂາຍສຳເລັດ. ຍອດລວມເດືອນນີ້: "+money(r.salesAmount));$("agentSaleShopItemId").value="";$("agentSaleAmount").value="";$("agentSaleCommission").value="";$("agentSaleNote").value="";await loadAgentAdminList();}
+ catch(e){agentNotice("agentAdminNotice",e.message||"ບັນທຶກລາຍການບໍ່ສຳເລັດ",true);}finally{btn.disabled=false;btn.textContent="＋ ເພີ່ມຍອດຂາຍ";}
+}
+async function updateAgentPayout(recordId,status){
+ const user=userNow();try{await agentApi("adminUpdateAgentPayout",{token:user.token,adminEmail:user.email,recordId,payoutStatus:status});agentNotice("agentAdminNotice",status==="paid"?"ບັນທຶກວ່າໂອນເງິນແລ້ວ.":"ປ່ຽນກັບເປັນລໍຖ້າຈ່າຍ.");await loadAgentAdminList();}catch(e){agentNotice("agentAdminNotice",e.message||"ປ່ຽນສະຖານະຈ່າຍເງິນບໍ່ສຳເລັດ",true);}
 }
 function syncAgentMenu(){
  const user=userNow();
@@ -22484,3 +22496,7 @@ window.openAgentDashboard=openAgentDashboard;
 window.openAgentAdmin=openAgentAdmin;
 })();
 </script>
+
+<style id="x3d-agent-ledger-admin-style">
+.x3d-agent-admin-sale-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.x3d-agent-admin-sale-form label{display:grid;gap:6px;color:#345577;font-size:12px;font-weight:800}.x3d-agent-admin-sale-form input,.x3d-agent-admin-sale-form select{width:100%;min-height:43px;border:1px solid #cbdced;border-radius:10px;padding:9px 11px;background:#f8fbff;color:#173c68}.x3d-agent-admin-sale-form button{align-self:end}.x3d-agent-table td{vertical-align:top}@media(max-width:650px){.x3d-agent-admin-sale-form{grid-template-columns:1fr}}
+</style>
