@@ -15127,41 +15127,46 @@ if(!window.__x3dDashboardRefreshTimer){
   },300000);
 }
 function switchX3DAdminTab(tab, button){
+  // Keep all admin workspaces independent on desktop and mobile.
+  const sections = {
+    dashboard: document.getElementById("x3dAdminDashboardSection"),
+    products: document.getElementById("x3dAdminProductsSection"),
+    categories: document.getElementById("x3dAdminCategoriesSection"),
+    orders: document.getElementById("x3dAdminOrdersSection")
+  };
   document.querySelectorAll(".x3d-admin-tabs button").forEach(function(el){
-    el.classList.toggle("active", el === button);
+    const active = el === button || (!button && el.getAttribute("data-admin-tab") === tab);
+    el.classList.toggle("active", active);
+    el.setAttribute("aria-selected", active ? "true" : "false");
   });
-  const dashboard = document.getElementById("x3dAdminDashboardSection");
-  const products = document.getElementById("x3dAdminProductsSection");
-  const orders = document.getElementById("x3dAdminOrdersSection");
-  const categories = document.getElementById("x3dAdminCategoriesSection");
-  if(categories) categories.hidden = tab !== "categories";
-  if(dashboard) dashboard.hidden = tab !== "dashboard";
-  if(products) products.hidden = tab !== "products";
-  if(orders) orders.hidden = tab !== "orders";
+  Object.keys(sections).forEach(function(key){
+    const section = sections[key];
+    if(!section) return;
+    const visible = key === tab;
+    section.hidden = !visible;
+    section.style.display = visible ? "block" : "none";
+    section.setAttribute("aria-hidden", visible ? "false" : "true");
+  });
+
   const title = document.getElementById("productImageAdminTitle");
   const subtitle = document.querySelector("#productImageAdminModal .admin-panel-heading p");
   const mark = document.querySelector("#productImageAdminModal .admin-panel-mark");
-  if(tab === "dashboard"){
-    if(title) title.textContent = "ສະຖິຕິຮ້ານ";
-    if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · LIVE STORE STATISTICS";
-    if(mark) mark.innerHTML = icon("chart-no-axes-combined","lg");
-    refreshX3DAdminDashboard();
-  }else if(tab === "categories"){
-    if(title) title.textContent = "ຈັດການໝວດໝູ່";
-    if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · CATEGORY MANAGEMENT";
-    if(mark) mark.innerHTML = icon("layout-grid","lg");
-    loadAdminCategories();
-  }else if(tab === "orders"){
-    if(title) title.textContent = "ຈັດການຄຳສັ່ງຊື້";
-    if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · ORDER MANAGEMENT";
-    if(mark) mark.innerHTML = icon("clipboard-list","lg");
-    refreshX3DAdminOrders();
-  }else{
-    if(title) title.textContent = "ຈັດການສິນຄ້າ";
-    if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · PRODUCT MANAGEMENT";
-    if(mark) mark.innerHTML = icon("settings","lg");
-    refreshAdminProducts();
-  }
+  const labels = {
+    dashboard: ["ສະຖິຕິຮ້ານ", "LAO GAMING PRO X3D · LIVE STORE STATISTICS", "chart-no-axes-combined"],
+    products: ["ຈັດການສິນຄ້າ", "LAO GAMING PRO X3D · PRODUCT MANAGEMENT", "settings"],
+    categories: ["ຈັດການໝວດໝູ່", "LAO GAMING PRO X3D · CATEGORY MANAGEMENT", "layout-grid"],
+    orders: ["ຈັດການຄຳສັ່ງຊື້", "LAO GAMING PRO X3D · ORDER MANAGEMENT", "clipboard-list"]
+  };
+  const info = labels[tab] || labels.dashboard;
+  if(title) title.textContent = info[0];
+  if(subtitle) subtitle.textContent = info[1];
+  if(mark && typeof icon === "function") mark.innerHTML = icon(info[2], "lg");
+
+  // Defer data loading until after the selected section has been made visible.
+  if(tab === "dashboard") refreshX3DAdminDashboard();
+  else if(tab === "products") refreshAdminProducts();
+  else if(tab === "categories") loadAdminCategories();
+  else if(tab === "orders") refreshX3DAdminOrders();
 }
 
 function x3dAdminOrderDate(value){
@@ -15206,10 +15211,11 @@ async function refreshX3DAdminOrders(){
     const pending = x3dAdminOrders.filter(o => String(o.status || "pending").toLowerCase() === "pending").length;
     const count = document.getElementById("x3dAdminPendingCount");
     if(count) count.textContent = String(pending);
-    document.getElementById("x3dAdminStatAll").textContent = String(x3dAdminOrders.length);
-    document.getElementById("x3dAdminStatPending").textContent = String(pending);
-    document.getElementById("x3dAdminStatCompleted").textContent = String(x3dAdminOrders.filter(o => ["completed","approved"].includes(String(o.status||"").toLowerCase())).length);
-    document.getElementById("x3dAdminStatRejected").textContent = String(x3dAdminOrders.filter(o => String(o.status||"").toLowerCase() === "rejected").length);
+    const setOrderCount = function(id, value){const node=document.getElementById(id);if(node)node.textContent=String(value);};
+    setOrderCount("x3dAdminStatAll", x3dAdminOrders.length);
+    setOrderCount("x3dAdminStatPending", pending);
+    setOrderCount("x3dAdminStatCompleted", x3dAdminOrders.filter(o => ["completed","approved"].includes(String(o.status||"").toLowerCase())).length);
+    setOrderCount("x3dAdminStatRejected", x3dAdminOrders.filter(o => String(o.status||"").toLowerCase() === "rejected").length);
     renderX3DAdminOrders();
   }catch(error){
     box.innerHTML = '<div class="x3d-admin-orders-empty">ໂຫຼດອໍເດີບໍ່ສຳເລັດ: '+escapeHtml(error.message || "API Error")+'</div>';
@@ -22121,3 +22127,72 @@ html, body {
   min-width:0!important;
 }
 </style>
+
+
+<!-- X3D Admin desktop/mobile visibility and loading compatibility patch -->
+<style id="x3d-admin-desktop-visibility-patch">
+#x3dAdminDashboardSection[hidden],
+#x3dAdminProductsSection[hidden],
+#x3dAdminCategoriesSection[hidden],
+#x3dAdminOrdersSection[hidden]{display:none!important;visibility:hidden!important}
+#x3dAdminDashboardSection:not([hidden]),
+#x3dAdminProductsSection:not([hidden]),
+#x3dAdminCategoriesSection:not([hidden]),
+#x3dAdminOrdersSection:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none}
+#productImageAdminModal .product-image-admin-card{box-sizing:border-box;min-width:0;width:min(1180px,calc(100vw - 36px));max-height:96vh;max-height:96dvh;overflow-x:hidden;overflow-y:auto}
+#productImageAdminModal .x3d-admin-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;min-width:0}
+#productImageAdminModal section{min-width:0}
+#productImageAdminModal .x3d-dashboard-chart-card,
+#productImageAdminModal #productImageAdminEditor,
+#productImageAdminModal #x3dAdminOrdersList{min-width:0;max-width:100%}
+@media(max-width:760px){
+ #productImageAdminModal .product-image-admin-card{width:100%;max-height:97dvh}
+ #productImageAdminModal .x3d-admin-tabs{flex-wrap:wrap!important}
+}
+</style>
+<script id="x3d-admin-desktop-loading-patch">
+(function(){
+  // Keep a visible status when an admin request fails instead of leaving an empty panel.
+  const originalProductsRefresh = window.refreshAdminProducts;
+  if(typeof originalProductsRefresh === "function"){
+    window.refreshAdminProducts = async function(){
+      const status = document.getElementById("productImageAdminStatus");
+      if(status) status.textContent = "ກຳລັງໂຫຼດລາຍການສິນຄ້າ...";
+      try{
+        await originalProductsRefresh();
+        const select = document.getElementById("productImageAdminProduct");
+        if(select && select.options.length <= 1 && status && !status.textContent.trim())
+          status.textContent = "ຍັງບໍ່ພົບສິນຄ້າໃນລະບົບ ຫຼື API ບໍ່ໄດ້ສົ່ງລາຍການກັບມາ";
+      }catch(error){
+        if(status) status.textContent = "ໂຫຼດສິນຄ້າບໍ່ສຳເລັດ: " + (error.message || "API Error");
+        console.error("Admin products loading failed:", error);
+      }
+    };
+  }
+  const originalOrdersRefresh = window.refreshX3DAdminOrders;
+  if(typeof originalOrdersRefresh === "function"){
+    window.refreshX3DAdminOrders = async function(){
+      const box = document.getElementById("x3dAdminOrdersList");
+      if(box && !box.children.length) box.innerHTML = '<div class="x3d-admin-orders-empty">ກຳລັງໂຫຼດອໍເດີ...</div>';
+      try{ await originalOrdersRefresh(); }
+      catch(error){
+        if(box) box.innerHTML = '<div class="x3d-admin-orders-empty">ໂຫຼດອໍເດີບໍ່ສຳເລັດ: '+String(error.message||"API Error").replace(/[&<>"']/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];})+'</div>';
+        console.error("Admin orders loading failed:", error);
+      }
+    };
+  }
+  // Re-apply the selected tab when the modal is opened, including on wide desktop screens.
+  document.addEventListener("DOMContentLoaded", function(){
+    const modal = document.getElementById("productImageAdminModal");
+    if(!modal) return;
+    const observer = new MutationObserver(function(){
+      if(modal.classList.contains("show")){
+        const active = modal.querySelector(".x3d-admin-tabs button.active") || modal.querySelector('[data-admin-tab="dashboard"]');
+        const tab = active && active.getAttribute("data-admin-tab") || "dashboard";
+        if(typeof window.switchX3DAdminTab === "function") window.switchX3DAdminTab(tab, active);
+      }
+    });
+    observer.observe(modal, {attributes:true,attributeFilter:["class"]});
+  });
+})();
+</script>
