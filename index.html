@@ -15262,6 +15262,8 @@ function switchX3DAdminTab(tab, button){
     if(title) title.textContent = "ຈັດການຕົວແທນ";
     if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · AGENT MANAGEMENT";
     if(mark) mark.innerHTML = "♛";
+    // Reload agent records whenever the Admin opens the Agents tab.
+    if(typeof loadAgentAdminList === "function") loadAgentAdminList();
   }else if(tab === "orders"){
     if(title) title.textContent = "ຈັດການຄຳສັ່ງຊື້";
     if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · ORDER MANAGEMENT";
