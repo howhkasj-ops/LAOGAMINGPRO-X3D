@@ -22317,7 +22317,7 @@ html, body {
 .x3d-agent-page{max-width:760px;margin:0 auto;padding:14px 12px 28px;color:#12345b;font-family:inherit}
 .x3d-agent-page>.x3d-agent-back{display:inline-flex;align-items:center;padding:9px 15px;border-radius:30px;background:#eaf3ff;color:#1457a8;font-size:12px}
 #agentRegisterPage .x3d-agent-hero{display:flex;align-items:center;gap:13px;margin:5px 0 20px;padding:0;background:transparent;border:0;box-shadow:none;color:#12345b}
-#agentRegisterPage .x3d-agent-hero:before{content:"♛";display:grid;place-items:center;flex:0 0 66px;width:66px;height:66px;border-radius:20px;background:linear-gradient(145deg,#087cff,#0054d8);color:white;font-size:34px;box-shadow:0 0 0 5px #e9f3ff}
+#agentRegisterPage .x3d-agent-hero:before{content:"";display:block;flex:0 0 66px;width:66px;height:66px;border-radius:20px;background-color:#087cff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='10' cy='7' r='4'/%3E%3Cpath d='M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:34px;box-shadow:0 0 0 5px #e9f3ff}
 #agentRegisterPage .x3d-agent-eyebrow{display:none}
 #agentRegisterPage .x3d-agent-hero h1{font-size:20px;margin:0 0 4px;color:#123d78}
 #agentRegisterPage .x3d-agent-hero p{font-size:12px;line-height:1.55;margin:0;color:#8194ad}
@@ -22340,12 +22340,29 @@ html, body {
 #x3dAdminAgentsSection[hidden]{display:none!important}
 #x3dAdminAgentsSection:not([hidden]){display:block!important}
 @media(max-width:680px){#agentRegisterPage .x3d-agent-steps{grid-template-columns:1fr}}
+.x3d-agent-payout-card{border:1px solid #b9dcff!important;background:linear-gradient(145deg,#f7fbff,#fff)!important}
+.x3d-agent-payout-card h2{color:#075eb7}
+#agentPayoutQrSend:disabled{opacity:.65;cursor:wait}
 </style>
 <script id="x3d-agent-system">
 (function(){
 "use strict";
 const $ = id => document.getElementById(id);
 const money = n => Math.max(0,Number(n)||0).toLocaleString("en-US")+" ກີບ";
+const agentIcon = (name) => {
+ const paths={
+  user:'<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  inbox:'<path d="M4 4h16l2 11v5H2v-5L4 4Z"/><path d="M2 15h6l2 3h4l2-3h6"/>',
+  wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h18M16 14h2"/><path d="M6 5V3h12v2"/>',
+  receipt:'<path d="M4 3h16v18l-4-2-4 2-4-2-4 2V3Z"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M17 20h4M20 18v3"/>'
+ };
+ return `<svg class="x3d-agent-svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[name]||paths.shield}</svg>`;
+};
 const agentApi = (action,data={}) => apiRequest(action,data,"POST");
 const userNow = () => typeof getLoggedInUser==="function" ? getLoggedInUser() : null;
 let adminAgentsCache=[];
@@ -22387,7 +22404,7 @@ function ensureAgentPages(){
 function addAgentMenuItems(){
   const nav=document.querySelector(".shop-drawer-nav");if(!nav||$("menuAgentRegister"))return;
   const register=$("menuRegisterItem");
-  const add=(id,label,action)=>{const b=document.createElement("button");b.id=id;b.type="button";b.className="shop-menu-item";b.innerHTML=`<span class="shop-menu-icon" aria-hidden="true">✦</span><span>${label}</span><span class="shop-drawer-chevron">›</span>`;b.addEventListener("click",action);nav.insertBefore(b,register||null);return b;};
+  const add=(id,label,action)=>{const b=document.createElement("button");b.id=id;b.type="button";b.className="shop-menu-item";b.innerHTML=`<span class="shop-menu-icon" aria-hidden="true">${agentIcon("user")}</span><span>${label}</span><span class="shop-drawer-chevron">›</span>`;b.addEventListener("click",action);nav.insertBefore(b,register||null);return b;};
   add("menuAgentRegister","ສະໝັກຕົວແທນ",()=>{closeShopMenu();openAgentRegister();});
   add("menuAgentDashboard","ໜ້າຕົວແທນ",()=>{closeShopMenu();openAgentDashboard();}).hidden=true;
 }
@@ -22426,9 +22443,26 @@ async function openAgentDashboard(){
   <div class="x3d-agent-stats"><div class="x3d-agent-stat"><small>ຍອດຂາຍເດືອນນີ້</small><strong>${money(d.sales)}</strong></div><div class="x3d-agent-stat"><small>ເປົ້າໝາຍຕໍ່ເດືອນ</small><strong>${money(d.goal)}</strong></div><div class="x3d-agent-stat"><small>ຍອດທີ່ຍັງຂາດ</small><strong>${money(d.remaining)}</strong></div><div class="x3d-agent-stat"><small>ຄ່າຄອມລໍຖ້າຈ່າຍ</small><strong>${money(d.pendingCommission||0)}</strong></div></div>
   <div style="margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>ຄວາມຄືບໜ້າຍອດຂາຍ</b><b>${d.progress}%</b></div><div class="x3d-agent-progress"><span style="width:${d.progress}%"></span></div><p class="x3d-agent-muted">ເດືອນ ${escapeHtml(d.monthStart)} · ກວດຍອດທຸກວັນທີ 1</p>
   ${d.active?'<div class="x3d-agent-notice">ບັນຊີຕົວແທນຂອງທ່ານກຳລັງໃຊ້ງານ. ຮັກສາຍອດໃຫ້ຮອດ 300,000 ກີບທຸກເດືອນ.</div>':'<div class="x3d-agent-notice error">ສິດຕົວແທນຖືກລະງັບ. ກະລຸນາຕິດຕໍ່ Admin ເພື່ອຂໍຄີໃໝ່.</div>'}
-  <div class="x3d-agent-card" style="margin-top:16px"><h2>ປະຫວັດລາຍການຂາຍ</h2>${(d.salesRecords||[]).length?`<div class="x3d-agent-table-wrap"><table class="x3d-agent-table"><thead><tr><th>ID ສິນຄ້າ</th><th>ລາຄາຂາຍ</th><th>ຄ່າຄອມ</th><th>ສະຖານະເງິນ</th></tr></thead><tbody>${d.salesRecords.map(x=>`<tr><td>${escapeHtml(x.shopItemId)}</td><td>${money(x.saleAmount)}</td><td>${money(x.commissionAmount)}</td><td>${x.payoutStatus==="paid"?"🟢 ຈ່າຍແລ້ວ":"🟡 ລໍຖ້າ Admin ໂອນ"}</td></tr>`).join("")}</tbody></table></div>`:'<p class="x3d-agent-muted">ຍັງບໍ່ມີລາຍການຂາຍ. ເມື່ອ Admin ບັນທຶກຍອດ ລາຍການຈະສະແດງຢູ່ນີ້.</p>'}</div>`;
+  <div class="x3d-agent-card x3d-agent-payout-card" style="margin-top:16px"><h2>ຂໍຮັບເງິນຄ່າຄອມມິດຊັນ</h2><p class="x3d-agent-muted">ສົ່ງ QR ໜຶ່ງຄັ້ງຕໍ່ຄິວ. ລະບົບຈະຈັດເລກຄິວຕາມລຳດັບ ແລະແຈ້ງເຕືອນ Admin ທາງໜ້າແອັດມິນ/ອີເມວ.</p>${a.payoutQrUrl?`<img src="${escapeHtml(a.payoutQrUrl)}" alt="QR ຮັບເງິນ" style="display:block;width:190px;height:190px;object-fit:contain;margin:12px auto;border:1px solid #d8eaff;border-radius:14px;padding:8px;background:#fff">`:""}<label style="display:block;margin-top:12px;font-weight:800;font-size:12px">ເລືອກຮູບ QR ຮັບເງິນ (JPG/PNG/WEBP)</label><input id="agentPayoutQrFile" type="file" accept="image/jpeg,image/png,image/webp" style="width:100%;margin-top:8px;padding:12px;border:1px solid #d8eaff;border-radius:12px;background:#f7fbff"><button id="agentPayoutQrSend" class="x3d-agent-btn" type="button" style="width:100%;margin-top:12px" onclick="submitAgentPayoutQR()" ${a.payoutRequestStatus==="requested"?"disabled":""}>ສົ່ງ QR ເຂົ້າຄິວຂໍຮັບເງິນ</button><div id="agentPayoutQrNotice" aria-live="polite" style="margin-top:10px">${a.payoutRequestStatus==="requested"?"🟡 ມີຄິວລໍຖ້າ Admin ກວດສອບ. ຍັງສົ່ງຄິວໃໝ່ບໍ່ໄດ້.":(a.payoutRequestStatus==="paid"?"🟢 Admin ຢືນຢັນຈ່າຍແລ້ວ":"ຄ່າຄອມທີ່ລໍຖ້າ: "+money(d.pendingCommission||0))}</div></div>
+  <div class="x3d-agent-card" style="margin-top:16px"><h2>ປະຫວັດລາຍການຂາຍ</h2>${(d.salesRecords||[]).length?`<div class="x3d-agent-table-wrap"><table class="x3d-agent-table"><thead><tr><th>ID ສິນຄ້າ</th><th>ລາຄາຂາຍ</th><th>ຄ່າຄອມ</th><th>ສະຖານະເງິນ</th></tr></thead><tbody>${d.salesRecords.map(x=>`<tr><td>${escapeHtml(x.shopItemId)}</td><td>${money(x.saleAmount)}</td><td>${money(x.commissionAmount)}</td><td>${x.payoutStatus==="paid"?`${agentIcon("check")} ຈ່າຍແລ້ວ`:"🟡 ລໍຖ້າ Admin ໂອນ"}</td></tr>`).join("")}</tbody></table></div>`:'<p class="x3d-agent-muted">ຍັງບໍ່ມີລາຍການຂາຍ. ເມື່ອ Admin ບັນທຶກຍອດ ລາຍການຈະສະແດງຢູ່ນີ້.</p>'}</div>`;
   const dash=$("menuAgentDashboard");if(dash)dash.hidden=false;
  }catch(e){const raw=String(e&&e.message||"");const authRequired=/Customer login required/i.test(raw);const message=authRequired?"ກະລຸນາເຂົ້າລະບົບລູກຄ້າກ່ອນ ຈຶ່ງສາມາດເຂົ້າໜ້າຕົວແທນໄດ້.":(raw||"ໂຫຼດຂໍ້ມູນບໍ່ສຳເລັດ");box.innerHTML=`<div class="x3d-agent-notice error${authRequired?" auth-required":""}">${escapeHtml(message)}</div>`;}
+}
+
+async function submitAgentPayoutQR(){
+ const user=userNow(),fileInput=$("agentPayoutQrFile"),btn=$("agentPayoutQrSend"),notice=$("agentPayoutQrNotice");
+ if(!user||!user.token){notice.textContent="ກະລຸນາ Login ກ່ອນ.";return;}
+ const file=fileInput&&fileInput.files&&fileInput.files[0];
+ if(!file){notice.textContent="ກະລຸນາເລືອກຮູບ QR ກ່ອນ.";return;}
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>5*1024*1024){notice.textContent="ຮອງຮັບ JPG, PNG, WEBP ແລະຂະໜາດບໍ່ເກີນ 5 MB.";return;}
+ btn.disabled=true;btn.textContent="ກຳລັງສົ່ງ QR...";
+ try{
+  const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("ອ່ານຮູບ QR ບໍ່ສຳເລັດ"));reader.readAsDataURL(file);});
+  const result=await agentApi("agentSubmitPayoutQR",{token:user.token,dataUrl});
+  notice.textContent=result.message||"ສົ່ງ QR ສຳເລັດ.";
+  await openAgentDashboard();
+ }catch(e){notice.textContent=e.message||"ສົ່ງ QR ບໍ່ສຳເລັດ.";}
+ finally{btn.disabled=false;btn.textContent="ສົ່ງ QR ໃຫ້ Admin ໂອນເງິນ";}
 }
 async function openAgentAdmin(){
  const user=userNow();
@@ -22445,12 +22479,34 @@ async function createAgentKey(){
  finally{btn.disabled=false;btn.textContent="＋ ສ້າງຄີໃໝ່";}
 }
 async function loadAgentAdminList(){
- const user=userNow();const wrap=$("agentAdminList");wrap.textContent="ກຳລັງໂຫຼດ...";
- try{const r=await agentApi("adminGetAgents",{token:user.token});adminAgentsCache=r.agents||[];
- if(!adminAgentsCache.length){wrap.innerHTML='<p class="x3d-agent-muted">ຍັງບໍ່ມີຜູ້ສະໝັກຕົວແທນ.</p>';return;}
- const sel=$("agentSaleAgent");if(sel)sel.innerHTML=adminAgentsCache.map(a=>`<option value="${escapeHtml(a.agentId)}">${escapeHtml(a.name)} · ${escapeHtml(a.agentId)}</option>`).join("");
- wrap.innerHTML=`<table class="x3d-agent-table"><thead><tr><th>ໂປຣໄຟລ໌</th><th>ສະຖານະ</th><th>ຍອດຂາຍເດືອນນີ້</th><th>ຄ່າຄອມລວມ</th><th>ຄ່າຄອມລໍຖ້າຈ່າຍ</th></tr></thead><tbody>${adminAgentsCache.map((a)=>`<tr><td><b>${escapeHtml(a.name)}</b><br><small>${escapeHtml(a.email)}<br>${escapeHtml(a.agentId)}</small></td><td>${a.status==="active"?"🟢 ກຳລັງໃຊ້ງານ":"🔴 ລະງັບສິດ"}</td><td><b>${money(a.sales)}</b><br><small>${a.progress}% / ${money(a.goal)}</small></td><td><b>${money(a.commissionTotal||0)}</b></td><td><b>${money(a.pendingCommission||0)}</b></td></tr>`).join("")}</tbody></table><div style="margin-top:18px"><h3>ລາຍການຂາຍ ແລະການໂອນເງິນ</h3>${adminAgentsCache.map(a=>{const rows=a.salesRecords||[];return rows.length?`<div style="margin:12px 0;padding:12px;border:1px solid #dce8f5;border-radius:12px"><b>${escapeHtml(a.name)} · ${escapeHtml(a.agentId)}</b><div class="x3d-agent-table-wrap"><table class="x3d-agent-table"><thead><tr><th>ID ສິນຄ້າ</th><th>ລາຄາຂາຍ</th><th>ຄ່າຄອມ</th><th>ການຈ່າຍ</th><th>ຈັດການ</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${escapeHtml(x.shopItemId)}</td><td>${money(x.saleAmount)}</td><td>${money(x.commissionAmount)}</td><td>${x.payoutStatus==="paid"?"🟢 ຈ່າຍແລ້ວ":"🟡 ລໍຖ້າຈ່າຍ"}</td><td>${x.payoutStatus==="paid"?"—":`<button class="x3d-agent-btn" type="button" onclick="updateAgentPayout('${escapeHtml(x.recordId)}','paid')">ຢືນຢັນໂອນແລ້ວ</button>`}</td></tr>`).join("")}</tbody></table></div></div>`:""}).join("")||'<p class="x3d-agent-muted">ຍັງບໍ່ມີລາຍການຂາຍທີ່ບັນທຶກ.</p>'}</div><p class="x3d-agent-muted" style="margin-top:12px">ເປົ້າໝາຍ 300,000 ກີບ/ເດືອນ. ບັນທຶກລາຍການແຍກຕໍ່ ID ແລະກຳນົດຄ່າຄອມເອງໄດ້.</p>`;
- }catch(e){wrap.innerHTML=`<div class="x3d-agent-notice error">${escapeHtml(e.message||"ໂຫຼດລາຍຊື່ບໍ່ສຳເລັດ")}</div>`;}
+ const user=userNow();const wrap=$("agentAdminList");if(!wrap)return;wrap.innerHTML='<div class="x3d-agent-notice">ກຳລັງໂຫຼດລະບົບຕົວແທນ...</div>';
+ try{
+  const r=await agentApi("adminGetAgents",{token:user.token});
+  adminAgentsCache=Array.isArray(r.agents)?r.agents:[];
+  const requests=Array.isArray(r.payoutRequests)?r.payoutRequests:[];
+  const cashbook=Array.isArray(r.cashbook)?r.cashbook:[];
+  const pendingRequests=requests.filter(q=>q.status==="pending");
+  const agentTab=document.querySelector('.x3d-admin-tabs button[data-admin-tab="agents"]');
+  if(agentTab){let badge=document.getElementById("x3dAgentPendingBadge");if(!badge){badge=document.createElement("span");badge.id="x3dAgentPendingBadge";badge.style.cssText="display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;margin-left:6px;border-radius:99px;background:#dc2626;color:#fff;font-size:10px;font-weight:900";agentTab.appendChild(badge);}badge.textContent=String(pendingRequests.length);badge.style.display=pendingRequests.length?"inline-flex":"none";}
+  const totalSales=adminAgentsCache.reduce((n,a)=>n+(Number(a.sales)||0),0);
+  const totalCommission=adminAgentsCache.reduce((n,a)=>n+(Number(a.commissionTotal)||0),0);
+  const pendingCommission=adminAgentsCache.reduce((n,a)=>n+(Number(a.pendingCommission)||0),0);
+  const sel=$("agentSaleAgent");
+  if(sel)sel.innerHTML=adminAgentsCache.length?adminAgentsCache.map(a=>`<option value="${escapeHtml(a.agentId)}">${escapeHtml(a.name)} · ${escapeHtml(a.agentId)}</option>`).join(""):'<option value="">ຍັງບໍ່ມີຕົວແທນ</option>';
+  const cashIncome=cashbook.filter(x=>x.type==="income").reduce((n,x)=>n+(Number(x.amount)||0),0);
+  const cashExpense=cashbook.filter(x=>x.type==="expense").reduce((n,x)=>n+(Number(x.amount)||0),0);
+  const stat=(label,value,sub)=>`<article style="padding:14px;border:1px solid #d9e9fa;border-radius:14px;background:#f7fbff"><small style="color:#66809d;font-weight:800">${label}</small><b style="display:block;margin-top:7px;font-size:20px;color:#075eb7">${value}</b><small style="color:#8093a8">${sub||""}</small></article>`;
+  const agentsHtml=adminAgentsCache.length?`<div class="x3d-agent-table-wrap"><table class="x3d-agent-table"><thead><tr><th>ຕົວແທນ</th><th>ສະຖານະ</th><th>ຍອດຂາຍເດືອນນີ້</th><th>ຄ່າຄອມລວມ</th><th>ລໍຖ້າຈ່າຍ</th><th>QR</th></tr></thead><tbody>${adminAgentsCache.map(a=>`<tr><td><b>${escapeHtml(a.name)}</b><br><small>${escapeHtml(a.email)}<br>${escapeHtml(a.agentId)}</small></td><td>${a.status==="active"?"🟢 ໃຊ້ງານ":"🔴 ລະງັບ"}</td><td><b>${money(a.sales)}</b><br><small>${Number(a.progress)||0}% / ${money(a.goal)}</small></td><td>${money(a.commissionTotal||0)}</td><td>${money(a.pendingCommission||0)}</td><td>${a.payoutQrUrl?`<a href="${escapeHtml(a.payoutQrUrl)}" target="_blank" rel="noopener"><img src="${escapeHtml(a.payoutQrUrl)}" alt="QR" style="width:68px;height:68px;object-fit:contain;border:1px solid #d8eaff;border-radius:8px;background:#fff"></a>`:"—"}</td></tr>`).join("")}</tbody></table></div>`:'<p class="x3d-agent-muted">ຍັງບໍ່ມີຕົວແທນ. ສ້າງຄີແລ້ວສົ່ງໃຫ້ຜູ້ສະໝັກ ແລ້ວລາຍຊື່ຈະສະແດງຢູ່ນີ້.</p>';
+  const queueHtml=requests.length?`<div class="x3d-agent-table-wrap"><table class="x3d-agent-table"><thead><tr><th>ຄິວ</th><th>ຕົວແທນ / ວັນທີ</th><th>ຍອດຂາຍ</th><th>ຄ່າຄອມ</th><th>QR ຮັບເງິນ</th><th>ລາຍຮັບ</th><th>ລາຍຈ່າຍ</th><th>ການຢືນຢັນ</th></tr></thead><tbody>${requests.map(q=>`<tr><td><b>#${Number(q.queueNo)||0}</b><br><small>${q.status==="paid"?`${agentIcon("check")} ຈ່າຍແລ້ວ`:`${agentIcon("clock")} ລໍຖ້າກວດ`}</small></td><td><b>${escapeHtml(q.agentName)}</b><br><small>${escapeHtml(q.agentEmail)}<br>${escapeHtml(q.requestedAt)}</small></td><td>${money(q.saleAmount)}</td><td><b>${money(q.commissionAmount)}</b></td><td>${q.qrUrl?`<a href="${escapeHtml(q.qrUrl)}" target="_blank" rel="noopener"><img src="${escapeHtml(q.qrUrl)}" alt="QR ຮັບເງິນ" style="width:76px;height:76px;object-fit:contain;background:#fff;border:1px solid #d8eaff;border-radius:8px"></a>`:"—"}</td><td><input id="payoutIncome_${escapeHtml(q.requestId)}" type="number" min="0" value="${Number(q.cashIncome)||Number(q.saleAmount)||0}" style="width:110px" ${q.status==="paid"?"disabled":""}></td><td><input id="payoutExpense_${escapeHtml(q.requestId)}" type="number" min="0" value="${Number(q.cashExpense)||Number(q.commissionAmount)||0}" style="width:110px" ${q.status==="paid"?"disabled":""}></td><td>${q.status==="paid"?"🟢 ຢືນຢັນແລ້ວ":`<button class="x3d-agent-btn" type="button" onclick="confirmAgentPayout('${escapeHtml(q.requestId)}')">ບັນທຶກ ແລະ ຢືນຢັນໂອນ</button>`}</td></tr>`).join("")}</tbody></table></div>`:'<p class="x3d-agent-muted">ຍັງບໍ່ມີຄິວ QR ຂໍຮັບເງິນ. ເມື່ອຕົວແທນສົ່ງ QR ຄິວຈະສະແດງຢູ່ນີ້.</p>';
+  const cashHtml=cashbook.length?`<div class="x3d-agent-table-wrap"><table class="x3d-agent-table"><thead><tr><th>ວັນທີ</th><th>ຄິວ</th><th>ປະເພດ</th><th>ຈຳນວນເງິນ</th><th>ລາຍລະອຽດ</th><th>ບັນທຶກໂດຍ</th></tr></thead><tbody>${cashbook.map(x=>`<tr><td>${escapeHtml(x.createdAt)}</td><td>#${Number(x.queueNo)||0}</td><td>${x.type==="income"?`${agentIcon("check")} ລາຍຮັບ`:`${agentIcon("receipt")} ລາຍຈ່າຍ`}</td><td><b>${money(x.amount)}</b></td><td>${escapeHtml(x.description)}</td><td>${escapeHtml(x.createdBy)}</td></tr>`).join("")}</tbody></table></div>`:'<p class="x3d-agent-muted">ຍັງບໍ່ມີລາຍການບັນຊີ. ຂໍ້ມູນຈະເພີ່ມເມື່ອ Admin ຢືນຢັນການຈ່າຍຕາມຄິວ.</p>';
+  const saleRows=adminAgentsCache.flatMap(a=>(a.salesRecords||[]).map(x=>({agent:a,record:x})));
+  const salesHtml=saleRows.length?`<div class="x3d-agent-table-wrap"><table class="x3d-agent-table"><thead><tr><th>ຕົວແທນ</th><th>ID ສິນຄ້າ</th><th>ລາຄາຂາຍ</th><th>ຄ່າຄອມ</th><th>ສະຖານະຈ່າຍ</th><th>ວັນທີ</th></tr></thead><tbody>${saleRows.map(({agent:a,record:x})=>`<tr><td>${escapeHtml(a.name)}<br><small>${escapeHtml(a.agentId)}</small></td><td>${escapeHtml(x.shopItemId)}</td><td>${money(x.saleAmount)}</td><td>${money(x.commissionAmount)}</td><td>${x.payoutStatus==="paid"?`${agentIcon("check")} ຈ່າຍແລ້ວ`:"🟡 ລໍຖ້າຈ່າຍ"}</td><td>${escapeHtml(x.recordedAt||"")}</td></tr>`).join("")}</tbody></table></div>`:'<p class="x3d-agent-muted">ຍັງບໍ່ມີລາຍການຂາຍຕົວແທນ.</p>';
+  wrap.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:0 0 18px">${stat("ຕົວແທນທັງໝົດ",adminAgentsCache.length,"ບັນຊີທີ່ລົງທະບຽນ")}${stat("ຄິວລໍຖ້າ",pendingRequests.length,"ຄິວທີ່ຕ້ອງກວດ QR")}${stat("ຍອດຂາຍເດືອນນີ້",money(totalSales),r.monthStart||"")}${stat("ຄ່າຄອມລວມ",money(totalCommission),"ລວມທຸກລາຍການ")}${stat("ຄ່າຄອມລໍຖ້າ",money(pendingCommission),"ຍັງບໍ່ຈ່າຍ")}${stat("ບັນຊີສະສົມ",money(cashIncome-cashExpense),"ລາຍຮັບລົບລາຍຈ່າຍ")}</div>
+  <section style="padding:15px;border:1px solid #dcecff;border-radius:15px;margin-bottom:16px"><h3>${agentIcon("users")} ລາຍຊື່ຕົວແທນ ແລະຍອດຂາຍ</h3>${agentsHtml}</section>
+  <section style="padding:15px;border:2px solid #bfdbfe;border-radius:15px;margin-bottom:16px"><h3>${agentIcon("inbox")} ຄິວ QR ຂໍຮັບເງິນ · <span style="color:#dc2626">${pendingRequests.length} ຄິວລໍຖ້າ</span></h3><p class="x3d-agent-muted">ເປີດ QR ກວດບັນຊີຕົວແທນ ແລ້ວໂອນເງິນຈິງ. ປ້ອນລາຍຮັບ/ລາຍຈ່າຍຂອງຄິວນັ້ນ ແລ້ວກົດຢືນຢັນ.</p>${queueHtml}</section>
+  <section style="padding:15px;border:1px solid #dcecff;border-radius:15px;margin-bottom:16px"><h3>${agentIcon("receipt")} ປະຫວັດລາຍການຂາຍຕົວແທນ</h3>${salesHtml}</section>
+  <section style="padding:15px;border:1px solid #dcecff;border-radius:15px"><h3>${agentIcon("wallet")} ບັນຊີລາຍຮັບ–ລາຍຈ່າຍຕາມຄິວ</h3><p class="x3d-agent-muted">ລາຍຮັບສະສົມ: <b>${money(cashIncome)}</b> · ລາຍຈ່າຍສະສົມ: <b>${money(cashExpense)}</b></p>${cashHtml}</section>`;
+ }catch(e){wrap.innerHTML=`<div class="x3d-agent-notice error">${escapeHtml(e.message||"ໂຫຼດລະບົບ Admin ບໍ່ສຳເລັດ")}</div>`;}
 }
 async function saveAgentSales(index){
  const a=adminAgentsCache[index],input=$("agentSalesInput"+index),user=userNow();if(!a||!input)return;
@@ -22465,6 +22521,13 @@ async function recordAgentSale(){
  btn.disabled=true;btn.textContent="ກຳລັງບັນທຶກ...";
  try{const r=await agentApi("adminRecordAgentSale",{token:user.token,adminEmail:user.email,agentId,shopItemId,saleAmount,commissionAmount,note});agentNotice("agentAdminNotice","ເພີ່ມຍອດຂາຍສຳເລັດ. ຍອດລວມເດືອນນີ້: "+money(r.salesAmount));$("agentSaleShopItemId").value="";$("agentSaleAmount").value="";$("agentSaleCommission").value="";$("agentSaleNote").value="";await loadAgentAdminList();}
  catch(e){agentNotice("agentAdminNotice",e.message||"ບັນທຶກລາຍການບໍ່ສຳເລັດ",true);}finally{btn.disabled=false;btn.textContent="＋ ເພີ່ມຍອດຂາຍ";}
+}
+async function confirmAgentPayout(requestId){
+ const user=userNow(),income=Number($("payoutIncome_"+requestId).value),expense=Number($("payoutExpense_"+requestId).value);
+ if(!Number.isFinite(income)||income<0||!Number.isFinite(expense)||expense<0){agentNotice("agentAdminNotice","ກະລຸນາກວດສອບຍອດລາຍຮັບ ແລະລາຍຈ່າຍ.",true);return;}
+ if(!confirm("ທ່ານໄດ້ກວດ QR ແລະໂອນເງິນໃຫ້ຕົວແທນແລ້ວບໍ? ລະບົບຈະບັນທຶກລາຍຮັບ/ລາຍຈ່າຍຕາມຄິວນີ້."))return;
+ try{await agentApi("adminConfirmAgentPayout",{token:user.token,adminEmail:user.email,requestId,cashIncome:income,cashExpense:expense});agentNotice("agentAdminNotice","ບັນທຶກລາຍຮັບ-ລາຍຈ່າຍ ແລະຢືນຢັນຄິວ # ສຳເລັດ.");await loadAgentAdminList();}
+ catch(e){agentNotice("agentAdminNotice",e.message||"ຢືນຢັນຄິວບໍ່ສຳເລັດ",true);}
 }
 async function updateAgentPayout(recordId,status){
  const user=userNow();try{await agentApi("adminUpdateAgentPayout",{token:user.token,adminEmail:user.email,recordId,payoutStatus:status});agentNotice("agentAdminNotice",status==="paid"?"ບັນທຶກວ່າໂອນເງິນແລ້ວ.":"ປ່ຽນກັບເປັນລໍຖ້າຈ່າຍ.");await loadAgentAdminList();}catch(e){agentNotice("agentAdminNotice",e.message||"ປ່ຽນສະຖານະຈ່າຍເງິນບໍ່ສຳເລັດ",true);}
@@ -22496,9 +22559,20 @@ window.addEventListener("pageshow",syncAgentMenu);
 window.openAgentRegister=openAgentRegister;
 window.openAgentDashboard=openAgentDashboard;
 window.openAgentAdmin=openAgentAdmin;
+/* Expose Admin handlers used by inline buttons and the main Admin tab switch.
+   These functions live inside this IIFE; without exports the QR queue renderer
+   and payout confirmation buttons are invisible/unusable from the Admin UI. */
+window.loadAgentAdminList=loadAgentAdminList;
+window.createAgentKey=createAgentKey;
+window.recordAgentSale=recordAgentSale;
+window.saveAgentSales=saveAgentSales;
+window.confirmAgentPayout=confirmAgentPayout;
+window.updateAgentPayout=updateAgentPayout;
+window.submitAgentPayoutQR=submitAgentPayoutQR;
 })();
 </script>
 
 <style id="x3d-agent-ledger-admin-style">
+.x3d-agent-svg-icon{width:17px;height:17px;display:inline-block;vertical-align:-3px;flex:0 0 17px}
 .x3d-agent-admin-sale-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.x3d-agent-admin-sale-form label{display:grid;gap:6px;color:#345577;font-size:12px;font-weight:800}.x3d-agent-admin-sale-form input,.x3d-agent-admin-sale-form select{width:100%;min-height:43px;border:1px solid #cbdced;border-radius:10px;padding:9px 11px;background:#f8fbff;color:#173c68}.x3d-agent-admin-sale-form button{align-self:end}.x3d-agent-table td{vertical-align:top}@media(max-width:650px){.x3d-agent-admin-sale-form{grid-template-columns:1fr}}
 </style>
