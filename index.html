@@ -3869,16 +3869,6 @@ body.dark-mode .history-card{background:#101c29;border-color:#29445d;}
   0%,100%{box-shadow:0 8px 20px rgba(8,124,255,.22)}
   50%{box-shadow:0 8px 28px rgba(8,124,255,.42),0 0 0 5px rgba(8,124,255,.06)}
 }
-#youtubeMusicFrame{
-  position:fixed;
-  width:1px;
-  height:1px;
-  left:-10px;
-  bottom:-10px;
-  opacity:0;
-  pointer-events:none;
-  border:0;
-}
 body.dark-mode .music-player{
   background:rgba(14,27,42,.90);
   border-color:rgba(255,255,255,.10);
@@ -7026,6 +7016,32 @@ body{top:0!important}
 .goog-tooltip,.goog-tooltip:hover{display:none!important}
 </style>
 
+
+<style id="x3d-shop-search-sort-refresh">
+#shop .shop-filter-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin:18px 0 14px;padding:13px 15px;border:1px solid #d8eafa;border-radius:17px;background:linear-gradient(135deg,#f4fbff,#fff);box-shadow:0 7px 22px rgba(8,124,255,.06)}
+#shop .shop-filter-toolbar label{display:flex;align-items:center;gap:9px;color:#45617b;font-size:12px;font-weight:850}
+#shop .shop-filter-toolbar select{min-width:155px;max-width: min(48vw,230px);height:42px;padding:0 34px 0 12px;border:1px solid #cfe3f3;border-radius:12px;background:#fff;color:#17324b;font:inherit;font-size:13px;font-weight:750;outline:none;box-shadow:0 3px 10px rgba(8,124,255,.04)}
+#shop .shop-filter-toolbar select:focus{border-color:#1595ff;box-shadow:0 0 0 3px rgba(21,149,255,.12)}
+#shop .search-box{position:relative;display:flex;align-items:center;gap:8px;min-height:58px;padding:7px 9px 7px 15px;border:1px solid #cfe7f8;border-radius:18px;background:#fff;box-shadow:0 9px 26px rgba(8,124,255,.09);transition:border-color .18s,box-shadow .18s}
+#shop .search-box:focus-within{border-color:#1595ff;box-shadow:0 0 0 4px rgba(21,149,255,.10),0 12px 28px rgba(8,124,255,.10)}
+#shop .search-box input{flex:1;min-width:0;height:42px;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#17324b;font-size:14px;font-weight:650}
+#shop .search-box input::placeholder{color:#91a6b9;font-weight:550}
+#shop .search-button{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:13px;background:linear-gradient(135deg,#19a8ff,#087cff);color:#fff;box-shadow:0 6px 15px rgba(8,124,255,.22);display:grid;place-items:center;cursor:pointer;transition:transform .16s,box-shadow .16s}
+#shop .search-button:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(8,124,255,.28)}
+#shop .search-button svg{width:20px;height:20px}
+#shop .clear-search{width:34px;height:34px;flex:0 0 34px;border:0;border-radius:10px;background:#f1f7fc;color:#7890a5;font-size:20px;cursor:pointer}
+.shop-drawer-avatar{overflow:hidden;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#087cff,#26b8ff);color:#fff;font-size:18px;font-weight:950;box-shadow:0 5px 14px rgba(8,124,255,.20)}
+.shop-drawer-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+@media(max-width:680px){#shop .shop-filter-toolbar{justify-content:stretch;gap:9px;padding:11px}#shop .shop-filter-toolbar label{flex:1;min-width:0;display:grid;gap:6px;font-size:11px}#shop .shop-filter-toolbar select{width:100%;min-width:0;max-width:none;height:40px;font-size:12px}#shop .search-box{min-height:54px;padding:6px 7px 6px 12px;border-radius:15px}#shop .search-box input{font-size:13px}#shop .search-button{width:40px;height:40px;flex-basis:40px;border-radius:12px}}
+</style>
+
+
+<style id="x3d-auth-loading-style">
+.login-button .x3d-btn-spinner{display:inline-block;width:15px;height:15px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:x3dBtnSpin .7s linear infinite}
+.login-button:disabled{opacity:.78;cursor:wait}
+@keyframes x3dBtnSpin{to{transform:rotate(360deg)}}
+</style>
+
 </head>
 
 <body>
@@ -7102,8 +7118,7 @@ alt="LAO GAMING PRO X3D">
       <button class="shop-menu-item" type="button" onclick="shopMenuGo('home')"><span class="shop-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span>ໜ້າຫຼັກ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="shop-menu-item" type="button" onclick="shopMenuGo('shop')"><span class="shop-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5m8-5v5"/></svg></span><span>ລາຍການສິນຄ້າ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
       <button id="menuHistoryItem" class="shop-menu-item history-menu" type="button" onclick="shopMenuHistory()"><span class="shop-menu-icon history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span>ປະຫວັດສັ່ງຊື້</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
-      <button id="musicMenuItem" class="shop-menu-item music-menu" type="button" onclick="toggleBackgroundMusic()"><span class="shop-menu-icon music"><svg id="musicMenuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span><span id="musicMenuText">ເປີດເພງ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
-      <button id="menuRegisterItem" class="shop-menu-item register-menu" type="button" onclick="shopMenuRegister()"><span class="shop-menu-icon register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c.8-4 3.5-6 7-6s6.2 2 7 6M19 8v6m-3-3h6"/></svg></span><span>ສະໝັກສະມາຊິກ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+<button id="menuRegisterItem" class="shop-menu-item register-menu" type="button" onclick="shopMenuRegister()"><span class="shop-menu-icon register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c.8-4 3.5-6 7-6s6.2 2 7 6M19 8v6m-3-3h6"/></svg></span><span>ສະໝັກສະມາຊິກ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
       <button id="menuLoginItem" class="shop-menu-item login-menu" type="button" onclick="shopMenuLogin()"><span class="shop-menu-icon login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M21 19V5a2 2 0 0 0-2-2h-5"/></svg></span><span id="menuLoginText" class="auth-title">ເຂົ້າສູ່ລະບົບ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
       <button id="menuProfileItem" class="shop-menu-item profile-menu" type="button" onclick="shopMenuProfile()" style="display:none"><span class="shop-menu-icon profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 3.5-6 8-6s7.2 2 8 6"/></svg></span><span id="menuProfileText">ໂປຣໄຟລ໌</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
     </nav>
@@ -7595,17 +7610,17 @@ stroke-width="2">
 
 </span>
 
-Free Fire
+ສູນລວມສິນຄ້າ
 
 </h2>
 
 <p>
-ສິນຄ້າທຸກໂຕເຊື່ອມ GMAIL ຍົກກູ້ທຸກໂຕ — ເລືອກສິນຄ້າທີ່ຕ້ອງການ
+ເລືອກໝວດໝູ່ ຄົ້ນຫາ ແລະຈັດລຽງສິນຄ້າຕາມລາຄາທີ່ຕ້ອງການ
 </p>
 
 </div>
 
-<div class="shop-filter-toolbar" id="shopFilterToolbar"><label>ໝວດສິນຄ້າ<select id="shopCategoryFilter" onchange="applyShopFilters()"><option value="all">ທຸກໝວດໝູ່</option></select></label><label>ຈັດລຽງ<select id="shopSort" onchange="applyShopFilters()"><option value="newest">ສິນຄ້າລ່າສຸດ</option><option value="oldest">ສິນຄ້າເກົ່າສຸດ</option><option value="expensive">ລາຄາແພງສຸດ</option></select></label></div>
+<div class="shop-filter-toolbar" id="shopFilterToolbar"><label>ໝວດສິນຄ້າ<select id="shopCategoryFilter" onchange="applyShopFilters()"><option value="all">ທຸກໝວດໝູ່</option></select></label><label>ຈັດລຽງ<select id="shopSort" onchange="applyShopFilters()"><option value="newest">ສິນຄ້າລ່າສຸດ</option><option value="oldest">ສິນຄ້າເກົ່າສຸດ</option><option value="cheap">ລາຄາຕໍ່າ → ສູງ</option><option value="expensive">ລາຄາແພງສຸດ</option></select></label></div>
 <div class="search-box">
 
 <div class="search-icon">
@@ -7883,13 +7898,13 @@ alt="WhatsApp">
 
 </div>
 <div id="contactChannelDetail" class="contact-channel-detail" hidden>
- <button type="button" class="contact-detail-back" onclick="backContactChannels()">← Back to channels</button>
+ <button type="button" class="contact-detail-back" onclick="backContactChannels()">← ກັບໄປເລືອກຊ່ອງທາງ</button>
  <div id="contactChannelHero" class="contact-channel-hero"></div>
  <div class="contact-channel-heading">
   <h3 id="contactChannelTitle"></h3>
   <p id="contactChannelDescription"></p>
  </div>
- <div class="contact-channel-info"><strong>Contact information</strong><p>Use the button below to open the official contact channel and message the store admin.</p></div>
+ <div class="contact-channel-info"><strong>ຂໍ້ມູນການຕິດຕໍ່</strong><p>ກວດສອບຊ່ອງທາງນີ້ ແລ້ວກົດປຸ່ມດ້ານລຸ່ມເພື່ອຕິດຕໍ່ແອັດມິນ.</p></div>
  <a id="contactChannelOpen" href="#" target="_blank" rel="noopener noreferrer" class="contact-channel-cta">Contact Admin <span aria-hidden="true">→</span></a>
 </div>
 </div>
@@ -8053,7 +8068,7 @@ class="modal-body">
         <div><span>Email</span><b id="profileEmailInfo">-</b></div>
       </div>
 
-      <form id="profileEditForm" class="profile-edit-form" onsubmit="saveProfileChanges(event)"><h3>ແກ້ໄຂຂໍ້ມູນບັນຊີ</h3><label>ຊື່ຜູ້ໃຊ້<input id="profileEditName" maxlength="80" required></label><label>Email<input id="profileEditEmail" type="email" maxlength="180" required></label><div id="profilePasswordFields"><label>ລະຫັດຜ່ານໃໝ່ <small>(ປ່ອຍຫວ່າງຖ້າບໍ່ປ່ຽນ)</small><input id="profileEditPassword" type="password" minlength="8" autocomplete="new-password"></label></div><button type="submit" class="profile-save-button">ບັນທຶກການແກ້ໄຂ</button></form><button id="profileAdminButton" class="profile-admin-button" type="button" onclick="closeProfile();openProductImageAdmin()" hidden>ເຂົ້າຫຼັງບ້ານ Admin</button><button class="profile-logout-button" type="button" onclick="logoutAccount()">ອອກຈາກລະບົບ</button>
+      <form id="profileEditForm" class="profile-edit-form" onsubmit="saveProfileChanges(event)"><h3>ແກ້ໄຂຂໍ້ມູນບັນຊີ</h3><label>ຊື່ຜູ້ໃຊ້<input id="profileEditName" maxlength="80" required></label><label>Email<input id="profileEditEmail" type="email" maxlength="180" required></label><button type="submit" class="profile-save-button">ບັນທຶກການແກ້ໄຂ</button></form><button id="profileAdminButton" class="profile-admin-button" type="button" onclick="closeProfile();openProductImageAdmin()" hidden>ເຂົ້າຫຼັງບ້ານ Admin</button><button class="profile-logout-button" type="button" onclick="logoutAccount()">ອອກຈາກລະບົບ</button>
     </div>
   </div>
 </div>
@@ -8172,12 +8187,29 @@ class="modal-body">
           onclick="loginAccount()">
           ເຂົ້າສູ່ລະບົບ
         </button>
+        <div class="login-switch" style="margin-top:10px">
+          <button type="button" onclick="showForgotPassword()">ລືມລະຫັດຜ່ານ?</button>
+        </div>
 
         <div class="login-switch">
           ຍັງບໍ່ໄດ້ສ້າງບັນຊີໃຊ່ບໍ?
           <button onclick="showRegister()">ຄລິກທີ່ນີ້ເພື່ອສະໝັກບັນຊີ</button>
         </div>
 
+      </div>
+
+      <div id="forgotPasswordForm" style="display:none">
+        <div class="auth-topline"><h2>ກູ້ຄືນລະຫັດຜ່ານ</h2></div>
+        <p class="auth-help-text" style="margin:8px 0 16px">ໃສ່ Email ທີ່ໃຊ້ສະໝັກ ເພື່ອຮັບລະຫັດຢືນຢັນທາງອີເມວ.</p>
+        <div class="auth-field-group"><label class="auth-field-label" for="resetEmail">Email</label><input id="resetEmail" class="login-input" type="email" placeholder="example@gmail.com" autocomplete="email"></div>
+        <button class="login-button" type="button" onclick="requestPasswordReset()">ສົ່ງລະຫັດຢືນຢັນ</button>
+        <div id="resetCodeFields" style="display:none">
+          <div class="auth-field-group"><label class="auth-field-label" for="resetCode">ລະຫັດຢືນຢັນຈາກ Email</label><input id="resetCode" class="login-input" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="ໃສ່ລະຫັດຢືນຢັນ"></div>
+          <div class="auth-field-group"><label class="auth-field-label" for="resetNewPassword">ລະຫັດຜ່ານໃໝ່</label><input id="resetNewPassword" class="login-input" type="password" autocomplete="new-password" placeholder="ຢ່າງໜ້ອຍ 8 ຕົວອັກສອນ"></div>
+          <div class="auth-field-group"><label class="auth-field-label" for="resetNewPassword2">ຢືນຢັນລະຫັດຜ່ານໃໝ່</label><input id="resetNewPassword2" class="login-input" type="password" autocomplete="new-password" placeholder="ພິມລະຫັດອີກຄັ້ງ"></div>
+          <button class="login-button" type="button" onclick="submitPasswordReset()">ປ່ຽນລະຫັດຜ່ານ</button>
+        </div>
+        <div class="login-switch"><button type="button" onclick="showLogin()">ກັບໄປໜ້າ Login</button></div>
       </div>
 
       <div id="registerForm" style="display:none">
@@ -8776,9 +8808,11 @@ function getVisibleProducts(){
  const sort=document.getElementById("shopSort")?.value||"newest";
  let list=products.slice();
  if(window.__x3dSelectedCategoryId) list=list.filter(p=>String(p.categoryId||"")===String(window.__x3dSelectedCategoryId));
- else if(category!=="all") list=list.filter(p=>String(p.gameName||"ອື່ນໆ")===category);
+ else if(category!=="all") list=list.filter(p=>String(p.gameName||"ອື່ນໆ").trim()===String(category).trim());
+ const numericPrice=p=>Number(String(p&&p.price!=null?p.price:0).replace(/[^0-9.-]/g,""))||0;
  if(sort==="oldest") list.reverse();
- else if(sort==="expensive") list.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
+ else if(sort==="cheap") list.sort((a,b)=>numericPrice(a)-numericPrice(b));
+ else if(sort==="expensive") list.sort((a,b)=>numericPrice(b)-numericPrice(a));
  else if(sort==="newest") list.reverse();
  return list;
 }
@@ -8789,7 +8823,17 @@ function refreshShopCategories(){
  select.innerHTML='<option value="all">ທຸກໝວດໝູ່</option>'+cats.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
  select.value=cats.includes(current)?current:"all";
 }
-function applyShopFilters(){window.__x3dSelectedCategoryId="";refreshShopCategories();renderProducts();searchProducts();}
+function applyShopFilters(){
+ window.__x3dSelectedCategoryId="";
+ refreshShopCategories();
+ const selected=document.getElementById("shopCategoryFilter")?.value||"all";
+ const title=document.querySelector("#shop .section-title h2");
+ const desc=document.querySelector("#shop .section-title p");
+ if(title)title.textContent=selected==="all"?"ສູນລວມສິນຄ້າ":selected;
+ if(desc)desc.textContent=selected==="all"?"ເລືອກໝວດໝູ່ ຄົ້ນຫາ ແລະຈັດລຽງສິນຄ້າຕາມລາຄາທີ່ຕ້ອງການ":"ສິນຄ້າໃນໝວດ "+selected;
+ renderProducts();
+ searchProducts();
+}
 
 function renderProducts(){
  refreshShopCategories();
@@ -8902,7 +8946,7 @@ function showContactChannel(channel){
  const open=document.getElementById("contactChannelOpen");
  open.href=data.url;
  open.setAttribute("aria-label","Contact Admin on "+channel);
- open.innerHTML='Contact Admin <span aria-hidden="true">→</span>';
+ open.innerHTML='ກົດເພື່ອຕິດຕໍ່ແອັດມິນ <span aria-hidden="true">→</span>';
 }
 function backContactChannels(){document.getElementById("contactChannelDetail").hidden=true;document.getElementById("contactChannelList").hidden=false;}
 
@@ -9172,7 +9216,7 @@ function openDetail(id){
             <span class="detail-code-mark" aria-hidden="true">▥</span>
             <span>ລະຫັດສິນຄ້າ:</span>
             <strong>${escapeHtml(String(product.id ?? ""))}</strong>
-            <button type="button" class="detail-copy-code" onclick='navigator.clipboard && navigator.clipboard.writeText(${JSON.stringify(String(product.id ?? ""))}).then(()=>{this.textContent="ຄັດລອກແລ້ວ";setTimeout(()=>this.textContent="ຄັດລອກ",1400)}).catch(()=>{})'>ຄັດລອກ</button>
+            <button type="button" class="detail-copy-code" onclick='copyProductCode(this, ${JSON.stringify(String(product.id ?? ""))})'ຄັດລອກ</button>
           </div>`}
 
           ${helperProduct ? "" : `<div class="detail-stock ${available?"":"sold"}">
@@ -11210,9 +11254,7 @@ async function openProfile(){
   document.getElementById("profileEmailInfo").textContent=email;
   document.getElementById("profileEditName").value=name;
   document.getElementById("profileEditEmail").value=email;
-  document.getElementById("profileEditPassword").value="";
   const isAdmin=String(user.role||"").toLowerCase()!=="user";
-  document.getElementById("profilePasswordFields").hidden=isAdmin;
   document.getElementById("profileEditForm").hidden=isAdmin;
   document.getElementById("profileAdminButton").hidden=!isAdmin;
   document.getElementById("profileModal").classList.add("show");
@@ -11222,8 +11264,6 @@ async function saveProfileChanges(event){
  if(event)event.preventDefault();
  const user=getLoggedInUser(); if(!user||!user.token)return;
  const payload={token:user.token,name:document.getElementById("profileEditName").value.trim(),email:document.getElementById("profileEditEmail").value.trim()};
- const password=document.getElementById("profileEditPassword").value;
- if(String(user.role||"user").toLowerCase()==="user" && password)payload.newPassword=password;
  try{const result=await apiRequest("updateProfile",payload,"POST");if(!result||!result.success)throw new Error(result?.message||"ບັນທຶກບໍ່ສຳເລັດ");
   const updated={...user,name:result.user.name,email:result.user.email};localStorage.setItem("laogaming_user",JSON.stringify(updated));updateLoginStatus();openProfile();showAuthNotice("ອັບເດດໂປຣໄຟລ໌ສຳເລັດ","success");
  }catch(error){showAuthNotice(error.message||"ອັບເດດບໍ່ສຳເລັດ","error");}
@@ -13272,191 +13312,6 @@ body.dark-mode .stock-number{
 
 <!-- ===== BACKGROUND MUSIC ===== -->
 <!-- Music control is placed inside the 3-line menu; nothing floats over the webpage. -->
-<div id="youtubeMusicFrame" aria-hidden="true"></div>
-
-
-<script id="lao-music-player-script">
-/* ===== BACKGROUND MUSIC: YouTube =====
-   Video: https://youtu.be/gqaVSkZJTQk
-   Browser policy note: autoplay with sound may be blocked until
-   the visitor interacts with the page. The button always enables
-   audible playback after a user click.
-*/
-const BACKGROUND_MUSIC_ID = "gqaVSkZJTQk";
-let backgroundMusicPlayer = null;
-let backgroundMusicReady = false;
-// Start music automatically when the website opens.
-// If the browser blocks audible autoplay, the first user interaction
-// on the page will start/unmute it automatically.
-let backgroundMusicWanted = localStorage.getItem("laogaming_music") !== "off";
-
-function updateMusicUI(playing){
-  const menuIcon = document.getElementById("musicMenuIcon");
-  const menuText = document.getElementById("musicMenuText");
-
-  if(menuIcon && menuText){
-    if(playing){
-      menuIcon.innerHTML = `
-        <path d="M6 5v14"/>
-        <path d="M18 5v14"/>`;
-      menuText.textContent = "ປິດເພງ";
-    }else{
-      menuIcon.innerHTML = `
-        <path d="M9 18V5l10-2v13"/>
-        <circle cx="6" cy="18" r="3"/>
-        <circle cx="16" cy="16" r="3"/>`;
-      menuText.textContent = "ເປີດເພງ";
-    }
-  }
-}
-
-function onYouTubeMusicAPIReady(){
-  backgroundMusicPlayer = new YT.Player("youtubeMusicFrame", {
-    videoId: BACKGROUND_MUSIC_ID,
-    playerVars:{
-      autoplay:1,
-      controls:0,
-      loop:1,
-      playlist:BACKGROUND_MUSIC_ID,
-      playsinline:1,
-      rel:0,
-      modestbranding:1
-    },
-    events:{
-      onReady:function(){
-        backgroundMusicReady = true;
-        backgroundMusicPlayer.setVolume(55);
-
-        /* Try to start automatically as soon as the page opens.
-           Browsers may block audible autoplay; if so, start muted first
-           and automatically unmute on the first user interaction. */
-        if(backgroundMusicWanted){
-          try{
-            backgroundMusicPlayer.mute();
-            backgroundMusicPlayer.playVideo();
-            setTimeout(function(){
-              try{
-                backgroundMusicPlayer.unMute();
-                backgroundMusicPlayer.setVolume(55);
-                backgroundMusicPlayer.playVideo();
-              }catch(e){}
-            },120);
-          }catch(e){}
-        }
-      },
-      onStateChange:function(event){
-        if(event.data === YT.PlayerState.PLAYING){
-          updateMusicUI(true);
-        }else if(event.data === YT.PlayerState.PAUSED ||
-                 event.data === YT.PlayerState.ENDED){
-          updateMusicUI(false);
-        }
-      }
-    }
-  });
-}
-
-function toggleBackgroundMusic(){
-  if(!backgroundMusicReady || !backgroundMusicPlayer){
-    backgroundMusicWanted = true;
-    localStorage.setItem("laogaming_music","on");
-    updateMusicUI(false);
-    return;
-  }
-
-  const state = backgroundMusicPlayer.getPlayerState();
-
-  if(state === YT.PlayerState.PLAYING){
-    backgroundMusicPlayer.pauseVideo();
-    backgroundMusicWanted = false;
-    localStorage.setItem("laogaming_music","off");
-    updateMusicUI(false);
-  }else{
-    /* This click is a user gesture, so audible playback is allowed
-       on browsers that permit YouTube playback in the current page. */
-    backgroundMusicWanted = true;
-    localStorage.setItem("laogaming_music","on");
-    backgroundMusicPlayer.unMute();
-    backgroundMusicPlayer.setVolume(55);
-    backgroundMusicPlayer.playVideo();
-    updateMusicUI(true);
-  }
-}
-
-// If autoplay with sound is blocked by the browser, the first tap/click
-// anywhere on the page will immediately unmute and continue the music.
-function unlockBackgroundMusic(){
-  if(!backgroundMusicReady || !backgroundMusicPlayer || !backgroundMusicWanted) return;
-  try{
-    backgroundMusicPlayer.unMute();
-    backgroundMusicPlayer.setVolume(55);
-    backgroundMusicPlayer.playVideo();
-    updateMusicUI(true);
-  }catch(e){}
-  document.removeEventListener("pointerdown",unlockBackgroundMusic);
-  document.removeEventListener("keydown",unlockBackgroundMusic);
-}
-document.addEventListener("pointerdown",unlockBackgroundMusic,{passive:true});
-document.addEventListener("keydown",unlockBackgroundMusic,{passive:true});
-
-(function loadYouTubeMusicAPI(){
-  if(document.getElementById("youtube-iframe-api")) return;
-  const tag = document.createElement("script");
-  tag.id = "youtube-iframe-api";
-  tag.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(tag);
-})();
-
-updateMusicUI(false);
-</script>
-
-
-<script id="lao-youtube-api-callback">
-window.onYouTubeIframeAPIReady = function(){
-  if(typeof onYouTubeMusicAPIReady === "function"){
-    onYouTubeMusicAPIReady();
-  }
-};
-
-/* MAIN BANNER SLIDER */
-let mainBannerIndex = 0;
-let mainBannerTimer = null;
-
-function showMainBanner(index){
-  const slides = document.querySelectorAll(".banner-slide");
-  const dots = document.querySelectorAll(".banner-dot");
-  if(!slides.length) return;
-
-  mainBannerIndex = (index + slides.length) % slides.length;
-
-  slides.forEach((slide, i) => {
-    slide.classList.toggle("active", i === mainBannerIndex);
-  });
-  dots.forEach((dot, i) => {
-    dot.classList.toggle("active", i === mainBannerIndex);
-  });
-
-  restartMainBannerTimer();
-}
-
-function changeMainBanner(step){
-  showMainBanner(mainBannerIndex + step);
-}
-
-function restartMainBannerTimer(){
-  clearInterval(mainBannerTimer);
-  mainBannerTimer = setInterval(() => {
-    showMainBanner(mainBannerIndex + 1);
-  }, 8000);
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  showMainBanner(0);
-});
-
-</script>
-
-
 <script id="reference-popup-and-mobile-header-script">
 /* ===== WELCOME NOTICE ===== */
 const WELCOME_NOTICE_KEY = "laogaming_welcome_notice_until_v3";
@@ -17044,6 +16899,44 @@ function stopX3DOrderPolling(){
 })();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+
+
+<script id="x3d-drawer-profile-sync">
+(function(){
+ function syncDrawerProfile(){
+  var user=null;try{user=JSON.parse(localStorage.getItem('laogaming_user')||'null');}catch(e){}
+  var logged=!!(user&&(user.id||user.email||user.token));
+  var nameEl=document.getElementById('shopDrawerName');
+  var statusEl=document.getElementById('shopDrawerStatus');
+  var avatar=document.getElementById('shopDrawerAvatar');
+  var profileText=document.getElementById('menuProfileText');
+  var displayName=String(user&&user.name||'').trim();
+  var email=String(user&&user.email||'').trim();
+  var shortName=displayName||email.split('@')[0]||'ຜູ້ໃຊ້';
+  var initial=(shortName.trim().charAt(0)||'U').toLocaleUpperCase();
+  if(nameEl)nameEl.textContent=logged?shortName:'ຍິນດີຕ້ອນຮັບ';
+  if(statusEl)statusEl.textContent=logged?'ສະມາຊິກ LAO GAMING PRO X3D':'ONLINE GAME SHOP';
+  if(profileText&&logged)profileText.textContent=shortName;
+  if(!avatar)return;
+  avatar.textContent=initial;
+  var photo=String(user&&(user.profileImage||user.photoURL||user.photoUrl||user.avatarUrl||user.picture)||'').trim();
+  if(!logged||!photo)return;
+  var match=photo.match(/[?&]id=([a-zA-Z0-9_-]+)/)||photo.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  var urls=[];if(match&&match[1])urls.push('https://drive.google.com/thumbnail?id='+encodeURIComponent(match[1])+'&sz=w160');
+  urls.push(photo);urls=[...new Set(urls)];
+  var img=document.createElement('img');img.alt='ຮູບໂປຣໄຟລ໌';img.referrerPolicy='no-referrer';var at=0;
+  img.onload=function(){avatar.replaceChildren(img);};
+  img.onerror=function(){at++;if(at<urls.length)img.src=urls[at];else{avatar.textContent=initial;}};
+  img.src=urls[0];
+ }
+ function wrap(name){var old=window[name];if(typeof old!=='function'||old.__x3dDrawerWrapped)return;var wrapped=function(){var result=old.apply(this,arguments);syncDrawerProfile();return result;};wrapped.__x3dDrawerWrapped=true;window[name]=wrapped;}
+ wrap('updateLoginStatus');wrap('updateShopMenuAuth');
+ document.addEventListener('DOMContentLoaded',syncDrawerProfile);
+ window.addEventListener('pageshow',syncDrawerProfile);
+ window.addEventListener('storage',function(e){if(e.key==='laogaming_user')syncDrawerProfile();});
+ setTimeout(syncDrawerProfile,0);
+})();
+</script>
 
 </body>
 
@@ -22248,3 +22141,94 @@ html, body {
 #x3dCategorySections .x3d-category-banner{display:flex!important;visibility:visible!important;min-height:128px!important;background-color:#eaf5ff!important;background-repeat:no-repeat!important;background-position:center!important;background-size:cover!important;position:relative!important;overflow:hidden!important}
 @media(max-width:600px){#contactChannelDetail .contact-channel-hero{min-height:135px}#contactChannelDetail .contact-channel-hero img{width:48px;height:48px}}
 </style>
+
+<!-- FINAL AUTH, ALERT, COPY AND RESET-PASSWORD IMPROVEMENTS -->
+<style id="laogaming-final-auth-alert-style">
+.x3d-alert-overlay{z-index:1000000!important;background:rgba(15,23,42,.48)!important;backdrop-filter:blur(4px)!important}
+.x3d-alert-card{width:min(485px,calc(100% - 24px))!important;background:#fff!important;color:#172033!important;border:1px solid #e5eaf0!important;border-radius:9px!important;padding:34px 28px 24px!important;box-shadow:0 18px 60px rgba(15,23,42,.22)!important}
+.x3d-alert-icon{width:82px!important;height:82px!important;margin:0 auto 22px!important;border:3px solid #f2b875!important;background:#fffaf2!important;color:#e9a04d!important;font:400 54px Arial!important}
+.x3d-alert-card.error .x3d-alert-icon{border-color:#ef4444!important;background:#fff1f2!important;color:#dc2626!important}
+.x3d-alert-card.success .x3d-alert-icon{border-color:#22c55e!important;background:#f0fdf4!important;color:#16a34a!important;font-size:48px!important}
+.x3d-alert-card h2{color:#172033!important;font-size:25px!important;margin-bottom:12px!important}
+.x3d-alert-card p{color:#667085!important;font-size:15px!important;line-height:1.75!important;margin-bottom:22px!important}
+.x3d-alert-card button{min-width:92px!important;background:#667085!important;color:#fff!important;border-radius:6px!important;padding:12px 24px!important}
+.x3d-alert-card.success button{background:#16a34a!important}
+.detail-copy-code.copied{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
+.detail-copy-code .copy-success-icon{display:inline-flex;vertical-align:middle;margin-right:5px}
+#forgotPasswordForm .login-input{width:100%;margin-top:6px}#forgotPasswordForm .auth-field-group{margin:12px 0}
+</style>
+<script id="laogaming-final-auth-alert-behavior">
+(function(){
+window.showAuthNotice=function(message,type){
+ const old=document.getElementById('x3dAlert');if(old)old.remove();
+ const success=type==='success',loginWarning=!success&&(String(message||'').toLowerCase().includes('login')||String(message||'').includes('ເຂົ້າສູ່ລະບົບ'));
+ const overlay=document.createElement('div');overlay.id='x3dAlert';overlay.className='x3d-alert-overlay';overlay.setAttribute('role','alertdialog');overlay.setAttribute('aria-modal','true');
+ const card=document.createElement('div');card.className='x3d-alert-card '+(success?'success':'error');
+ const ico=document.createElement('div');ico.className='x3d-alert-icon';
+ ico.innerHTML=success?'<svg viewBox="0 0 64 64" width="54" height="54" fill="none"><path d="m13 33 12 12 26-27" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="m7 33 5 5m40-20 5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>':(loginWarning?'<svg viewBox="0 0 64 64" width="54" height="54" fill="none"><path d="M32 8v30" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="49" r="3.5" fill="currentColor"/></svg>':'<svg viewBox="0 0 64 64" width="54" height="54" fill="none"><path d="M20 20 44 44M44 20 20 44" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>');
+ const title=document.createElement('h2');title.textContent=success?'ສຳເລັດ':(loginWarning?'ກະລຸນາເຂົ້າສູ່ລະບົບ':'ເກີດຂໍ້ຜິດພາດ');
+ const desc=document.createElement('p');desc.textContent=message||'';
+ const btn=document.createElement('button');btn.type='button';btn.textContent='ໂອເຄ';btn.addEventListener('click',()=>overlay.remove());
+ card.append(ico,title,desc,btn);overlay.append(card);document.body.append(overlay);btn.focus();
+};
+window.showForgotPassword=function(){
+ ['loginForm','registerForm'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+ const panel=document.getElementById('forgotPasswordForm');if(panel)panel.style.display='block';
+ const src=document.getElementById('loginEmail'),dst=document.getElementById('resetEmail');if(src&&dst&&src.value.trim())dst.value=src.value.trim();
+};
+window.showLogin=function(){
+ const a=document.getElementById('loginForm'),b=document.getElementById('registerForm'),c=document.getElementById('forgotPasswordForm');
+ if(a)a.style.display='block';if(b)b.style.display='none';if(c)c.style.display='none';
+ if(typeof window.updateLaoAuthHeading==='function')window.updateLaoAuthHeading('login');
+};
+window.requestPasswordReset=async function(){
+ const email=(document.getElementById('resetEmail')?.value||'').trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAuthNotice('ກະລຸນາໃສ່ Email ໃຫ້ຖືກຕ້ອງ','error');return;}
+ const btn=document.querySelector('#forgotPasswordForm > .login-button');
+ if(btn&&btn.disabled)return;
+ const oldHtml=btn?btn.innerHTML:'';
+ if(btn){btn.disabled=true;btn.innerHTML='<span class="x3d-btn-spinner" aria-hidden="true"></span>ກຳລັງສົ່ງ...';}
+ try{
+  const r=await apiRequest('requestPasswordReset',{email},'POST');
+  if(!r||r.success!==true){
+   const fields=document.getElementById('resetCodeFields');if(fields)fields.style.display='none';
+   showAuthNotice((r&&r.message)||'ສົ່ງລະຫັດບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.','error');
+   return;
+  }
+  const fields=document.getElementById('resetCodeFields');if(fields)fields.style.display='block';
+  showAuthNotice(r.message||'ສົ່ງລະຫັດຢືນຢັນສຳເລັດ. ກະລຸນາກວດ Inbox ແລະ Spam.','success');
+ }catch(e){showAuthNotice((e&&e.message)||'ເຊື່ອມຕໍ່ລະບົບບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.','error');}
+ finally{if(btn){btn.disabled=false;btn.innerHTML=oldHtml||'ສົ່ງລະຫັດຢືນຢັນ';}}
+};
+window.submitPasswordReset=async function(){
+ const email=(document.getElementById('resetEmail')?.value||'').trim().toLowerCase(),code=(document.getElementById('resetCode')?.value||'').trim();
+ const password=document.getElementById('resetNewPassword')?.value||'',confirm=document.getElementById('resetNewPassword2')?.value||'';
+ if(!email||!code||!password||!confirm){showAuthNotice('ກະລຸນາປ້ອນຂໍ້ມູນໃຫ້ຄົບທຸກຊ່ອງ','error');return;}
+ if(password.length<8){showAuthNotice('ລະຫັດຜ່ານໃໝ່ຕ້ອງມີຢ່າງໜ້ອຍ 8 ຕົວອັກສອນ','error');return;}
+ if(password!==confirm){showAuthNotice('ລະຫັດຜ່ານທັງສອງຊ່ອງບໍ່ຄືກັນ','error');return;}
+ const btn=document.querySelector('#resetCodeFields .login-button');
+ if(btn&&btn.disabled)return;
+ const oldHtml=btn?btn.innerHTML:'';
+ if(btn){btn.disabled=true;btn.innerHTML='<span class="x3d-btn-spinner" aria-hidden="true"></span>ກຳລັງປ່ຽນລະຫັດ...';}
+ try{
+  const r=await apiRequest('resetPassword',{email,code,newPassword:password},'POST');
+  if(!r||r.success!==true)throw new Error((r&&r.message)||'ປ່ຽນລະຫັດບໍ່ສຳເລັດ');
+  ['resetCode','resetNewPassword','resetNewPassword2'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const fields=document.getElementById('resetCodeFields');if(fields)fields.style.display='none';
+  const loginEmail=document.getElementById('loginEmail');if(loginEmail)loginEmail.value=email;
+  showLogin();
+  showAuthNotice(r.message||'ປ່ຽນລະຫັດຜ່ານສຳເລັດ. ໄດ້ສົ່ງ Email ແຈ້ງຢືນຢັນແລ້ວ. ກະລຸນາ Login ດ້ວຍລະຫັດໃໝ່.','success');
+ }catch(e){showAuthNotice((e&&e.message)||'ລະຫັດຢືນຢັນບໍ່ຖືກຕ້ອງ ຫຼື ໝົດອາຍຸ. ກະລຸນາຂໍລະຫັດໃໝ່.','error');}
+ finally{if(btn){btn.disabled=false;btn.innerHTML=oldHtml||'ປ່ຽນລະຫັດຜ່ານ';}}
+};
+window.copyProductCode=async function(button,value){
+ if(!button||!value)return;const original=button.innerHTML;
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(String(value));
+  else{const field=document.createElement('textarea');field.value=String(value);field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('copy failed');}
+  button.classList.add('copied');button.innerHTML='<span class="copy-success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="m1.5 12 4.2 4.2L15 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 4.2 4.2L22.5 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> ຄັດລອກແລ້ວ';
+  clearTimeout(button.__copyTimer);button.__copyTimer=setTimeout(()=>{if(button.isConnected){button.innerHTML=original;button.classList.remove('copied');}},1800);
+ }catch(e){showAuthNotice('ຄັດລອກບໍ່ສຳເລັດ','error');}
+};
+})();
+</script>
