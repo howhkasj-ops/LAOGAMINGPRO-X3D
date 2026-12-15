@@ -3810,98 +3810,7 @@ body.dark-mode .history-card{background:#101c29;border-color:#29445d;}
 }
 </style>
 
-<style id="lao-music-player-style">
-/* ===== BACKGROUND MUSIC PLAYER ===== */
-.music-player{
-  position:fixed;
-  right:18px;
-  bottom:18px;
-  z-index:4500;
-  display:flex;
-  align-items:center;
-  gap:9px;
-  padding:9px;
-  border:1px solid rgba(255,255,255,.75);
-  border-radius:18px;
-  background:rgba(255,255,255,.88);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  box-shadow:0 14px 35px rgba(0,126,255,.18);
-}
-.music-player button{
-  width:45px;
-  height:45px;
-  border:0;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(135deg,#087cff,#20a9ff);
-  color:#fff;
-  cursor:pointer;
-  box-shadow:0 8px 20px rgba(8,124,255,.22);
-  transition:.2s ease;
-}
-.music-player button:hover{transform:translateY(-2px) scale(1.03);}
-.music-player button:active{transform:scale(.96);}
-.music-player .music-info{
-  min-width:125px;
-  padding-right:5px;
-}
-.music-player .music-title{
-  color:#15263b;
-  font-size:12px;
-  font-weight:950;
-  white-space:nowrap;
-}
-.music-player .music-status{
-  margin-top:3px;
-  color:#718399;
-  font-size:10px;
-  font-weight:800;
-}
-.music-player.playing{
-  box-shadow:0 14px 40px rgba(8,124,255,.25),0 0 0 2px rgba(8,124,255,.07);
-}
-.music-player.playing button{
-  animation:musicPulse 1.7s ease-in-out infinite;
-}
-@keyframes musicPulse{
-  0%,100%{box-shadow:0 8px 20px rgba(8,124,255,.22)}
-  50%{box-shadow:0 8px 28px rgba(8,124,255,.42),0 0 0 5px rgba(8,124,255,.06)}
-}
-#youtubeMusicFrame{
-  position:fixed;
-  width:1px;
-  height:1px;
-  left:-10px;
-  bottom:-10px;
-  opacity:0;
-  pointer-events:none;
-  border:0;
-}
-body.dark-mode .music-player{
-  background:rgba(14,27,42,.90);
-  border-color:rgba(255,255,255,.10);
-}
-body.dark-mode .music-player .music-title{color:#fff;}
-body.dark-mode .music-player .music-status{color:#9eb1c5;}
-@media(max-width:600px){
-  .music-player{
-    right:10px;
-    bottom:10px;
-    padding:7px;
-    border-radius:15px;
-  }
-  .music-player button{
-    width:43px;
-    height:43px;
-    border-radius:13px;
-  }
-  .music-player .music-info{min-width:105px;}
-  .music-player .music-title{font-size:11px;}
-  .music-player .music-status{font-size:9px;}
-}
-</style>
+
 
 
 <style id="premium-login-register-ui">
@@ -7102,7 +7011,7 @@ alt="LAO GAMING PRO X3D">
       <button class="shop-menu-item" type="button" onclick="shopMenuGo('home')"><span class="shop-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span>ໜ້າຫຼັກ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="shop-menu-item" type="button" onclick="shopMenuGo('shop')"><span class="shop-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5m8-5v5"/></svg></span><span>ລາຍການສິນຄ້າ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
       <button id="menuHistoryItem" class="shop-menu-item history-menu" type="button" onclick="shopMenuHistory()"><span class="shop-menu-icon history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span>ປະຫວັດສັ່ງຊື້</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
-      <button id="musicMenuItem" class="shop-menu-item music-menu" type="button" onclick="toggleBackgroundMusic()"><span class="shop-menu-icon music"><svg id="musicMenuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span><span id="musicMenuText">ເປີດເພງ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+
       <button id="menuRegisterItem" class="shop-menu-item register-menu" type="button" onclick="shopMenuRegister()"><span class="shop-menu-icon register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c.8-4 3.5-6 7-6s6.2 2 7 6M19 8v6m-3-3h6"/></svg></span><span>ສະໝັກສະມາຊິກ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
       <button id="menuLoginItem" class="shop-menu-item login-menu" type="button" onclick="shopMenuLogin()"><span class="shop-menu-icon login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M21 19V5a2 2 0 0 0-2-2h-5"/></svg></span><span id="menuLoginText" class="auth-title">ເຂົ້າສູ່ລະບົບ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
       <button id="menuProfileItem" class="shop-menu-item profile-menu" type="button" onclick="shopMenuProfile()" style="display:none"><span class="shop-menu-icon profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 3.5-6 8-6s7.2 2 8 6"/></svg></span><span id="menuProfileText">ໂປຣໄຟລ໌</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -8022,38 +7931,52 @@ class="modal-body">
      PROFILE MODAL
 ========================= -->
 <div id="profileModal" class="modal profile-modal-modern">
-  <div class="modal-box profile-box">
+  <div class="modal-box profile-box x3d-profile-layout" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
     <div class="modal-header profile-modern-header">
-      <h3 class="modal-title-icon">
-        <span class="title-icon-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 3.5-6 8-6s7.2 2 8 6"/>
-          </svg>
-        </span>
+      <h3 id="profileModalTitle" class="modal-title-icon">
+        <span class="title-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 3.5-6 8-6s7.2 2 8 6"/></svg></span>
         <span>ໂປຣໄຟລ໌ຂອງຂ້ອຍ</span>
       </h3>
       <button class="close-modal profile-close" type="button" onclick="closeProfile()" aria-label="ປິດ">×</button>
     </div>
-
-    <div class="modal-body profile-modern-body">
-      <div class="profile-hero">
-        <div class="profile-photo-shell">
+    <div class="modal-body profile-modern-body x3d-profile-body">
+      <section class="x3d-profile-hero">
+        <div class="x3d-profile-avatar-wrap">
           <div class="profile-avatar" id="profileAvatar">U</div>
+          <label class="x3d-profile-photo-edit" for="profilePhotoFile" title="Change profile photo" aria-label="Change profile photo">✎</label>
         </div>
-        <label class="profile-photo-upload" for="profilePhotoFile">📷 ປ່ຽນຮູບໂປຣໄຟລ໌</label>
         <input id="profilePhotoFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadProfilePhoto(this.files&&this.files[0])">
-        <h2 id="profileName">-</h2>
-        <p class="profile-email" id="profileEmail">-</p>
-        <div class="profile-member-badge"><span class="profile-status-dot"></span><span>ສະມາຊິກ Laogamingprox3d</span></div>
-      </div>
+        <div class="x3d-profile-identity">
+          <h2 id="profileName">-</h2>
+          <p id="profileEmail" class="profile-email">-</p>
+          <div class="profile-member-badge"><span class="profile-status-dot"></span><span>ສະມາຊິກ Laogamingprox3d</span></div>
+        </div>
+      </section>
 
-      <div class="profile-info-card">
-        <div><span>ID ຜູ້ໃຊ້</span><b id="profileId">-</b></div>
-        <div><span>ຊື່ຜູ້ໃຊ້</span><b id="profileNameInfo">-</b></div>
-        <div><span>Email</span><b id="profileEmailInfo">-</b></div>
+      <div class="x3d-profile-columns">
+        <section class="profile-info-card x3d-profile-info">
+          <div><span>ID ຜູ້ໃຊ້</span><b id="profileId">-</b></div>
+          <div><span>ຊື່ຜູ້ໃຊ້</span><b id="profileNameInfo">-</b></div>
+          <div><span>Email</span><b id="profileEmailInfo">-</b></div>
+        </section>
+        <form id="profileEditForm" class="profile-edit-form x3d-profile-edit" onsubmit="saveProfileChanges(event)">
+          <h3>ແກ້ໄຂຂໍ້ມູນບັນຊີ</h3>
+          <label>ຊື່ຜູ້ໃຊ້<input id="profileEditName" maxlength="80" required></label>
+          <label>Email<input id="profileEditEmail" type="email" maxlength="180" required></label>
+          <button id="profilePasswordToggle" class="x3d-profile-password-toggle" type="button" onclick="toggleProfilePasswordFields()" aria-expanded="false" aria-controls="profilePasswordFields">
+            <span aria-hidden="true">🔒</span> ປ່ຽນແປງລະຫັດຜ່ານ <span class="x3d-profile-password-toggle-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div id="profilePasswordFields" class="x3d-profile-password-fields" hidden>
+            <div class="x3d-profile-password-heading">ປ່ຽນລະຫັດຜ່ານ</div>
+            <p class="x3d-profile-password-help">ຖ້າຕ້ອງການປ່ຽນລະຫັດ ຕ້ອງໃສ່ລະຫັດປັດຈຸບັນເພື່ອຢືນຢັນກ່ອນ. ຖ້າບໍ່ປ່ຽນ ໃຫ້ປ່ອຍວ່າງທັງສອງຊ່ອງ. ຖ້າລືມລະຫັດ ໃຫ້ໃຊ້ຟັງຊັນລືມລະຫັດຜ່ານໜ້າເຂົ້າລະບົບ.</p>
+            <label>ລະຫັດຜ່ານປັດຈຸບັນ<input id="profileCurrentPassword" type="password" autocomplete="current-password" placeholder="ໃສ່ລະຫັດຜ່ານປັດຈຸບັນ"></label>
+            <label>ລະຫັດຜ່ານໃໝ່<input id="profileEditPassword" type="password" minlength="8" autocomplete="new-password" placeholder="ຕັ້ງລະຫັດຜ່ານໃໝ່ (ຢ່າງໜ້ອຍ 8 ຕົວອັກສອນ)"></label>
+          </div>
+          <button type="submit" class="profile-save-button">ບັນທຶກການແກ້ໄຂ</button>
+        </form>
       </div>
-
-      <form id="profileEditForm" class="profile-edit-form" onsubmit="saveProfileChanges(event)"><h3>ແກ້ໄຂຂໍ້ມູນບັນຊີ</h3><label>ຊື່ຜູ້ໃຊ້<input id="profileEditName" maxlength="80" required></label><label>Email<input id="profileEditEmail" type="email" maxlength="180" required></label><div id="profilePasswordFields"><label>ລະຫັດຜ່ານໃໝ່ <small>(ປ່ອຍຫວ່າງຖ້າບໍ່ປ່ຽນ)</small><input id="profileEditPassword" type="password" minlength="8" autocomplete="new-password"></label></div><button type="submit" class="profile-save-button">ບັນທຶກການແກ້ໄຂ</button></form><button id="profileAdminButton" class="profile-admin-button" type="button" onclick="closeProfile();openProductImageAdmin()" hidden>ເຂົ້າຫຼັງບ້ານ Admin</button><button class="profile-logout-button" type="button" onclick="logoutAccount()">ອອກຈາກລະບົບ</button>
+      <button id="profileAdminButton" class="profile-admin-button" type="button" onclick="closeProfile();openProductImageAdmin()" hidden>ເຂົ້າຫຼັງບ້ານ Admin</button>
+      <button class="profile-logout-button" type="button" onclick="logoutAccount()">ອອກຈາກລະບົບ</button>
     </div>
   </div>
 </div>
@@ -8113,7 +8036,7 @@ class="modal-body">
   <div class="modal-box login-box">
 
     <div class="modal-header login-modal-header">
-      <h3 class="modal-title-icon"><span class="title-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1"/><path d="M12 16v2"/></svg></span><span>ຍິນດີຕ້ອນຮັບ</span></h3>
+      <h3 class="modal-title-icon"><span class="title-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1"/><path d="M12 16v2"/></svg></span><span>ຍິນດີຕ້ອນຮັບ ONLINE GAME SHOP</span></h3>
       <button class="login-close-btn" type="button" onclick="closeLogin()" aria-label="ປິດ" title="ປິດ">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18"/>
@@ -8173,11 +8096,27 @@ class="modal-body">
           ເຂົ້າສູ່ລະບົບ
         </button>
 
+        <div class="x3d-forgot-link"><button type="button" onclick="showForgotPassword()">ລືມລະຫັດຜ່ານ?</button></div>
+
         <div class="login-switch">
           ຍັງບໍ່ໄດ້ສ້າງບັນຊີໃຊ່ບໍ?
           <button onclick="showRegister()">ຄລິກທີ່ນີ້ເພື່ອສະໝັກບັນຊີ</button>
         </div>
 
+      </div>
+
+      <div id="forgotPasswordForm" style="display:none" class="x3d-forgot-form">
+        <div class="auth-topline"><h2>ລືມລະຫັດຜ່ານ</h2></div>
+        <p class="x3d-forgot-help">ໃສ່ Email ທີ່ເຄີຍລົງທະບຽນ ເພື່ອຮັບລະຫັດຢືນຢັນ 6 ຕົວ.</p>
+        <div class="auth-field-group"><label class="auth-field-label" for="resetEmail">Email</label><input id="resetEmail" class="login-input" type="email" autocomplete="email" placeholder="example@gmail.com"></div>
+        <button id="requestResetCodeButton" class="login-button" type="button" onclick="requestPasswordResetCode()">ສົ່ງລະຫັດໄປ Email</button>
+        <div id="resetCodeFields" hidden>
+          <div class="auth-field-group"><label class="auth-field-label" for="resetOtp">ລະຫັດຢືນຢັນ</label><input id="resetOtp" class="login-input" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code"></div>
+          <div class="auth-field-group"><label class="auth-field-label" for="resetNewPassword">ລະຫັດຜ່ານໃໝ່</label><input id="resetNewPassword" class="login-input" type="password" minlength="8" autocomplete="new-password" placeholder="New password"></div>
+          <div class="auth-field-group"><label class="auth-field-label" for="resetConfirmPassword">ຢືນຢັນລະຫັດຜ່ານໃໝ່</label><input id="resetConfirmPassword" class="login-input" type="password" minlength="8" autocomplete="new-password" placeholder="Confirm new password"></div>
+          <button id="confirmResetPasswordButton" class="login-button" type="button" onclick="confirmPasswordReset()">ປ່ຽນລະຫັດຜ່ານ</button>
+        </div>
+        <div class="login-switch"><button type="button" onclick="showLogin()">ກັບໄປ Login</button></div>
       </div>
 
       <div id="registerForm" style="display:none">
@@ -8377,7 +8316,7 @@ const PAYMENT_ICON = {
 
 };
 
-let selectedPayment="IBCOOL";
+let selectedPayment="BCELONE";
 
 /* =========================
    20-MINUTE QR PAYMENT SESSION
@@ -8473,7 +8412,7 @@ function expireQrSession(productId){
 }
 function createNewQrSession(productId){
   createQrSession(productId,true);
-  selectedPayment="IBCOOL";
+  selectedPayment="BCELONE";
   renderPayment(productId);
   startQrTimer(productId);
 }
@@ -9388,7 +9327,7 @@ function closeOutside(event){
 }
 
 function selectPayment(type,id){
- selectedPayment="IBCOOL";
+ selectedPayment=type==="IBCOOL"?"IBCOOL":(type==="UMONEY"?"UMONEY":"BCELONE");
  renderPayment(id);
 }
 
@@ -9454,92 +9393,108 @@ async function savePurchaseQr(url, bankName){
 }
 
 function renderPayment(id){
-
  const product=products.find(p=>String(p.id)===String(id));
  if(!product)return;
-
  currentPaymentProductId=id;
  resetPaymentGate();
  selectedPayment="IBCOOL";
-
- const bankName="IB COOL";
- const qr="https://i.ibb.co/sdJH9Gzn/Whats-App-Image-2026-12-02-at-20-32-22.jpg";
  const purchaseQty=Math.max(1,Math.floor(Number(window.currentPurchaseQty||1)));
  const unitPrice=Number(window.currentPurchaseUnitPrice ?? product.price)||0;
  const totalPrice=unitPrice*purchaseQty;
  const productId=JSON.stringify(String(product.id)).replace(/'/g,"\\u0027");
-
- document.getElementById("paymentContent").innerHTML=`
-  <div class="payment-box x3d-qr-payment">
-
-   <div class="x3d-qr-heading">
-    <span class="x3d-qr-heading-icon" aria-hidden="true">⌁</span>
-    <h3>ສະແກນເພື່ອໂອນເງິນ</h3>
-    <p>ກະລຸນາສະແກນ QR ແລະໂອນເງິນຕາມຍອດທີ່ສະແດງ</p>
+ const banks={
+   IBCOOL:{name:"IB COOL",full:"Indochina Bank",logo:"https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/33/68/c6/3368c63c-8195-d265-29bd-05966353a899/AppIcon-0-0-1x_U007emarketing-0-10-0-0-85-220.png/512x512bb.webp"},
+   BCELONE:{name:"BCEL ONE",full:"Banque Pour Le Commerce Exterieur Lao Public",logo:"https://www.bcel.com.la/bcel/resources/imgs/bcelone.png"}
+ };
+ const content=document.getElementById("paymentContent");
+ if(!content)return;
+ content.innerHTML=`
+  <div class="payment-box x3d-qr-payment x3d-bank-picker">
+   <div class="x3d-qr-heading"><h3>ເລືອກທະນາຄານຊຳລະເງິນ</h3><p>ກະລຸນາເລືອກບັນຊີທີ່ຕ້ອງການຊຳລະ</p></div>
+   <div class="x3d-bank-choice-grid">
+    <button type="button" class="x3d-bank-choice active" data-bank="IBCOOL" data-bank-select="1" aria-pressed="true">
+      <img src="${banks.IBCOOL.logo}" alt="IB Cool logo"><span><b>IB COOL</b><small>Indochina Bank</small></span><i>✓</i>
+    </button>
+    <button type="button" class="x3d-bank-choice" data-bank="BCELONE" data-bank-select="1" aria-pressed="false">
+      <img src="${banks.BCELONE.logo}" alt="BCEL ONE logo"><span><b>BCEL ONE</b><small>${banks.BCELONE.full}</small></span><i>✓</i>
+    </button>
    </div>
-
-   <div class="x3d-qr-payment-card">
-    <div class="x3d-qr-frame">
-     <div id="paymentQrArea" class="qr-box x3d-qr-box">
-      <img src="${qr}" alt="QR ຊຳລະເງິນ ${bankName}" onerror="this.closest('.x3d-qr-frame').classList.add('qr-load-error')">
-      <div class="x3d-qr-scan-line" aria-hidden="true"></div>
-     </div>
-    </div>
-    <div class="x3d-qr-bank-name">IB COOL</div>
-    <div class="x3d-qr-amount-label">ຍອດເງິນທີ່ຕ້ອງຊຳລະ</div>
-    <div class="x3d-qr-amount">${formatPrice(totalPrice)}</div>
-   </div>
-
-   <div class="x3d-qr-instruction">
-    ກະລຸນາໂອນເງິນໃຫ້ຄົບຕາມຍອດຂ້າງເທິງ
-    <span>ຫຼັງຈາກໂອນສຳເລັດ ໃຫ້ອັບໂຫຼດຮູບສະລິບດ້ານລຸ່ມ</span>
-   </div>
-
-   <button type="button" class="payment-qr-save-button x3d-qr-save" onclick="savePurchaseQr('${qr}','${bankName}')">
-    ⬇ ບັນທຶກ QR Code
-   </button>
-
-   <div class="slip-upload-box x3d-slip-upload-box">
-    <div class="slip-upload-title">
-     <span class="x3d-slip-upload-symbol" aria-hidden="true">↥</span>
-     ອັບໂຫຼດສະລິບການໂອນ
-    </div>
-    <label class="slip-upload-label x3d-slip-upload-label" for="paymentSlipFile">
-     <span class="slip-upload-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-       <path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/>
-      </svg>
-     </span>
-     <span>ແຕະເພື່ອແນບສະລິບການໂອນ</span>
-     <small>ຮອງຮັບ JPG, PNG ແລະ WEBP</small>
-    </label>
-    <input id="paymentSlipFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewPaymentSlip(event)">
-    <div id="paymentSlipPreview" class="slip-preview"></div>
-   </div>
-
-   <label class="payment-confirm-row x3d-payment-confirm">
-    <input id="paymentConfirmCheck" type="checkbox" onchange="updatePaymentSendButton()">
-    <div class="payment-confirm-label">
-     <b>ຂ້ອຍໄດ້ໂອນເງິນແລ້ວ ແລະຢືນຢັນສະລິບ</b>
-     <span>ກະລຸນາສົ່ງສະລິບທີ່ຖືກຕ້ອງເທົ່ານັ້ນ</span>
-    </div>
-   </label>
-
-   <button id="paymentSendButton" class="payment-send-button x3d-payment-submit" type="button"
-    onclick='submitOrderWithSlip(${productId})' disabled>
-    ຢືນຢັນການຊຳລະເງິນ
-   </button>
-
-   <div id="paymentViolationAlert" class="violation-alert">
-    ${icon("warning","sm")}
-    <span>ກະລຸນາແນບສະລິບ ແລະຢືນຢັນການຊຳລະກ່ອນ</span>
-   </div>
-
-   <div class="payment-warning-small">⚠ ຫ້າມອັບໂຫຼດສະລິບປອມ</div>
-  </div>
- `;
+   <div class="x3d-payment-total"><span>ຍອດທີ່ຕ້ອງຊຳລະ</span><strong>${formatPrice(totalPrice)}</strong></div>
+   <button type="button" class="x3d-payment-submit x3d-bank-continue" data-bank-continue="1" data-product-id="${String(product.id).replace(/&/g,"&amp;").replace(/\"/g,"&quot;")}">ສືບຕໍ່ໄປໜ້າຊຳລະເງິນ</button>
+  </div>`;
+ // One delegated click handler keeps selection and Continue reliable for mouse,
+ // touch screens, and clicks on the logo/text inside each bank card.
+ content.onclick=function(event){
+   const bankButton=event.target.closest("button[data-bank-select]");
+   if(bankButton && content.contains(bankButton)){
+     event.preventDefault();
+     event.stopPropagation();
+     selectStorePayment(bankButton.dataset.bank, id);
+     content.querySelectorAll(".x3d-bank-choice").forEach(btn=>{
+       const active=btn.dataset.bank===selectedPayment;
+       btn.classList.toggle("active",active);
+       btn.setAttribute("aria-pressed",active?"true":"false");
+     });
+     return;
+   }
+   const continueButton=event.target.closest("button[data-bank-continue]");
+   if(continueButton && content.contains(continueButton)){
+     event.preventDefault();
+     event.stopPropagation();
+     const productId=continueButton.getAttribute("data-product-id") || id;
+     openSelectedBankPayment(productId);
+   }
+ };
 }
-
+function selectStorePayment(type,id){
+ selectedPayment=(type==="BCELONE")?"BCELONE":"IBCOOL";
+ const content=document.getElementById("paymentContent");
+ if(content){
+   content.querySelectorAll(".x3d-bank-choice").forEach(btn=>{
+     const active=btn.dataset.bank===selectedPayment;
+     btn.classList.toggle("active",active);
+     btn.setAttribute("aria-pressed",active?"true":"false");
+   });
+ }
+}
+function openSelectedBankPayment(id){
+ const product=products.find(p=>String(p.id)===String(id));
+ if(!product)return;
+ const purchaseQty=Math.max(1,Math.floor(Number(window.currentPurchaseQty||1)));
+ const unitPrice=Number(window.currentPurchaseUnitPrice ?? product.price)||0;
+ const totalPrice=unitPrice*purchaseQty;
+ const productId=JSON.stringify(String(product.id)).replace(/'/g,"\\u0027");
+ const isIB=selectedPayment==="IBCOOL";
+ const bankName=isIB?"IB COOL":"BCEL ONE";
+ const logo=isIB
+  ?"https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/33/68/c6/3368c63c-8195-d265-29bd-05966353a899/AppIcon-0-0-1x_U007emarketing-0-10-0-0-85-220.png/512x512bb.webp"
+  :"https://www.bcel.com.la/bcel/resources/imgs/bcelone.png";
+ const paymentDetails=isIB
+  ? `<div class="x3d-qr-payment-card"><div class="x3d-qr-frame"><div class="qr-box x3d-qr-box"><img src="${PAYMENT_QR.IBCOOL}" alt="IB COOL payment QR" onerror="this.closest('.x3d-qr-frame').classList.add('qr-load-error')"></div></div><div class="x3d-qr-bank-name">IB COOL — Indochina Bank</div></div><button type="button" class="payment-qr-save-button x3d-qr-save" onclick="savePurchaseQr('${PAYMENT_QR.IBCOOL}','IB COOL')">⬇ ບັນທຶກ QR Code</button>`
+  : `<div class="x3d-account-line"><span>ເລກບັນຊີຮັບເງິນ · BCEL ONE</span><strong>8888888015898983</strong><button type="button" onclick="copyPaymentAccount('8888888015898983',this)">ຄັດລອກ</button></div><div class="x3d-bcel-transfer-note"><strong>ວິທີຊຳລະເງິນ</strong><span>1. ເປີດແອັບ BCEL ONE ແລະໂອນເງິນໄປຫາເລກບັນຊີດ້ານເທິງ.</span><span>2. ກວດສອບຊື່ຜູ້ຮັບ ແລະຈຳນວນເງິນກ່ອນຢືນຢັນ.</span><span>3. ຫຼັງຈາກໂອນສຳເລັດ ໃຫ້ອັບໂຫຼດຮູບສະລິບຢູ່ດ້ານລຸ່ມ.</span></div>`;
+ const content=document.getElementById("paymentContent");
+ content.innerHTML=`
+  <div class="payment-box x3d-qr-payment x3d-bank-payment-page">
+   <button type="button" class="x3d-bank-back" onclick="renderPayment('${productId}')">← ກັບໄປເລືອກທະນາຄານ</button>
+   <div class="x3d-qr-heading"><h3>ຊຳລະຜ່ານ ${bankName}</h3><p>${isIB?"Indochina Bank":"Banque Pour Le Commerce Exterieur Lao Public"}</p></div>
+   <div class="x3d-bank-detail-logo"><img src="${logo}" alt="${bankName} logo"></div>
+   <div class="x3d-payment-total"><span>ຍອດທີ່ຕ້ອງຊຳລະ</span><strong>${formatPrice(totalPrice)}</strong></div>
+   <div class="x3d-selected-bank-panel">${paymentDetails}</div>
+   <div class="x3d-qr-instruction">ຫຼັງຈາກໂອນສຳເລັດ ໃຫ້ອັບໂຫຼດຮູບສະລິບດ້ານລຸ່ມ</div>
+   <div class="slip-upload-box x3d-slip-upload-box"><div class="slip-upload-title"><span class="x3d-slip-upload-symbol" aria-hidden="true">↥</span>ອັບໂຫຼດສະລິບການໂອນ</div>
+    <label class="slip-upload-label x3d-slip-upload-label" for="paymentSlipFile"><span class="slip-upload-icon">⇧</span><span>ແຕະເພື່ອແນບສະລິບການໂອນ</span><small>ຮອງຮັບ JPG, PNG ແລະ WEBP</small></label>
+    <input id="paymentSlipFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewPaymentSlip(event)"><div id="paymentSlipPreview" class="slip-preview"></div>
+   </div>
+   <label class="payment-confirm-row x3d-payment-confirm"><input id="paymentConfirmCheck" type="checkbox" onchange="updatePaymentSendButton()"><div class="payment-confirm-label"><b>ຂ້ອຍໄດ້ໂອນເງິນແລ້ວ ແລະຢືນຢັນສະລິບ</b><span>ກະລຸນາສົ່ງສະລິບທີ່ຖືກຕ້ອງເທົ່ານັ້ນ</span></div></label>
+   <button id="paymentSendButton" class="payment-send-button x3d-payment-submit" type="button" onclick='submitOrderWithSlip(${productId})' disabled>ຢືນຢັນການຊຳລະເງິນ</button>
+   <div id="paymentViolationAlert" class="violation-alert">⚠ <span>ກະລຸນາແນບສະລິບ ແລະຢືນຢັນການຊຳລະກ່ອນ</span></div>
+   <div class="payment-warning-small">⚠ ຫ້າມອັບໂຫຼດສະລິບປອມ</div>
+  </div>`;
+}
+async function copyPaymentAccount(account,button){
+ try{await navigator.clipboard.writeText(String(account));if(button){const old=button.textContent;button.textContent="ຄັດລອກແລ້ວ ✓";setTimeout(()=>button.textContent=old,1800);} }
+ catch(e){const area=document.createElement("textarea");area.value=String(account);document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();if(button)button.textContent="ຄັດລອກແລ້ວ ✓";}
+}
 function updatePaymentSendButton(){
 
  const checkbox=
@@ -9637,7 +9592,7 @@ function openPayment(id){
    openLogin();
    showAuthNotice(
      "ກະລຸນາເຂົ້າສູ່ລະບົບ ຫຼື ສະໝັກສະມາຊິກກ່ອນສັ່ງຊື້",
-     "error"
+     "warning"
    );
    return;
  }
@@ -9649,7 +9604,7 @@ function openPayment(id){
   return;
  }
   createQrSession(id,false); // keep backend order/session compatibility; no visible countdown
-  selectedPayment="IBCOOL";
+  selectedPayment="BCELONE";
   renderPayment(id);
 closeDetail();
 
@@ -9669,7 +9624,7 @@ function sendWhatsApp(id){
   sessionStorage.setItem("laogaming_pending_product",String(id));
   sessionStorage.setItem("laogaming_pending_quantity",String(window.currentPurchaseQty||window.detailSelectedQty||1));
   openLogin();
-  showAuthNotice("ກະລຸນາເຂົ້າສູ່ລະບົບ ຫຼື ສະໝັກສະມາຊິກກ່ອນສັ່ງຊື້","error");
+  showAuthNotice("ກະລຸນາເຂົ້າສູ່ລະບົບ ຫຼື ສະໝັກສະມາຊິກກ່ອນສັ່ງຊື້","warning");
   return;
  }
 const checkbox=
@@ -9725,8 +9680,8 @@ const checkbox=
 
  }
 
- const bankName="IB COOL";
- const bankFullName="Indochina Bank";
+ const bankName=selectedPayment==="IBCOOL"?"IB COOL":(selectedPayment==="UMONEY"?"U-MONEY":"BCEL ONE");
+ const bankFullName=selectedPayment==="UMONEY"?"U-MONEY":"BCEL Bank";
 
  const message=`ສະບາຍດີ LAO GAMING PRO X3D
 
@@ -9810,7 +9765,7 @@ if(!checkbox || !checkbox.checked){
 
  try{
   const slipBase64=await fileToDataURL(file);
-  const bankName=selectedPayment==="UMONEY"?"U-MONEY":"IB COOL";
+  const bankName=selectedPayment==="IBCOOL"?"IB COOL":(selectedPayment==="UMONEY"?"U-MONEY":"BCEL ONE");
 
   const result = await apiRequest("createOrder",{
    token:String(user.token || ""),
@@ -10711,11 +10666,13 @@ function openLogin(){
 function showLogin(){
   document.getElementById("loginForm").style.display="block";
   document.getElementById("registerForm").style.display="none";
+  const forgot=document.getElementById("forgotPasswordForm");if(forgot)forgot.style.display="none";
 }
 
 function showRegister(){
   document.getElementById("loginForm").style.display="none";
   document.getElementById("registerForm").style.display="block";
+  const forgot=document.getElementById("forgotPasswordForm");if(forgot)forgot.style.display="none";
 }
 
 function closeLogin(){
@@ -10763,12 +10720,73 @@ function showAuthNotice(message,type){
  const icon=document.getElementById("authNoticeIcon");
  if(!box || !text) return;
  clearTimeout(window.__authNoticeTimer);
- box.classList.remove("success","error");
- box.classList.add(type==="success" ? "success" : "error");
- if(icon) icon.textContent=type==="success" ? "✓" : "!";
+ box.classList.remove("success","error","warning");
+ box.classList.add(type==="success" ? "success" : (type==="warning" ? "warning" : "error"));
+ if(icon) icon.textContent=type==="success" ? "✓" : (type==="warning" ? "⚠" : "!");
  text.textContent=message;
  box.classList.add("show");
  window.__authNoticeTimer=setTimeout(function(){box.classList.remove("show");},3200);
+}
+
+
+function showForgotPassword(){
+ document.getElementById("loginForm").style.display="none";
+ document.getElementById("registerForm").style.display="none";
+ document.getElementById("forgotPasswordForm").style.display="block";
+ document.getElementById("resetCodeFields").hidden=true;
+ document.getElementById("resetEmail").value=document.getElementById("loginEmail").value.trim();
+}
+function setResetBusy(button,busy,label){
+ if(!button)return;
+ if(busy){button.dataset.oldText=button.textContent;button.disabled=true;button.textContent=label;button.classList.add("is-loading");}
+ else{button.disabled=false;button.textContent=button.dataset.oldText||"ຢືນຢັນ";button.classList.remove("is-loading");}
+}
+async function requestPasswordResetCode(){
+ const email=document.getElementById("resetEmail").value.trim().toLowerCase();
+ const button=document.getElementById("requestResetCodeButton");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAuthNotice("ກະລຸນາໃສ່ Email ໃຫ້ຖືກຕ້ອງ","warning");return;}
+ setResetBusy(button,true,"ກຳລັງສົ່ງ...");
+ try{
+  const result=await authRequest("requestPasswordReset",{email});
+  if(!result||!result.success)throw new Error(result&&result.message||"ບໍ່ສາມາດສົ່ງລະຫັດໄດ້");
+  document.getElementById("resetCodeFields").hidden=false;
+  showAuthNotice("ຖ້າ Email ນີ້ມີບັນຊີ ລະຫັດຢືນຢັນຈະຖືກສົ່ງໄປແລ້ວ. ກວດ Inbox ແລະ Spam.","success");
+ }catch(e){showAuthNotice(e.message||"ສົ່ງລະຫັດບໍ່ສຳເລັດ","warning");}
+ finally{setResetBusy(button,false);}
+}
+async function confirmPasswordReset(){
+ const email=document.getElementById("resetEmail").value.trim().toLowerCase();
+ const code=document.getElementById("resetOtp").value.trim();
+ const password=document.getElementById("resetNewPassword").value;
+ const confirm=document.getElementById("resetConfirmPassword").value;
+ const button=document.getElementById("confirmResetPasswordButton");
+ if(!/^\d{6}$/.test(code)){showAuthNotice("ກະລຸນາໃສ່ລະຫັດ OTP 6 ຕົວ","warning");return;}
+ if(password.length<8){showAuthNotice("ລະຫັດຜ່ານໃໝ່ຕ້ອງມີຢ່າງໜ້ອຍ 8 ຕົວ","warning");return;}
+ if(password!==confirm){showAuthNotice("ລະຫັດຜ່ານສອງຊ່ອງບໍ່ກົງກັນ","warning");return;}
+ setResetBusy(button,true,"ກຳລັງປ່ຽນລະຫັດ...");
+ try{
+  const result=await authRequest("resetPassword",{email,code,newPassword:password});
+  if(!result||!result.success)throw new Error(result&&result.message||"ປ່ຽນລະຫັດບໍ່ສຳເລັດ");
+  ["resetOtp","resetNewPassword","resetConfirmPassword"].forEach(id=>document.getElementById(id).value="");
+  showLogin();
+  document.getElementById("loginEmail").value=email;
+  document.getElementById("loginPassword").value="";
+  showAuthResultDialog("Password changed successfully. Please sign in again.");
+ }catch(e){showAuthNotice(e.message||"ປ່ຽນລະຫັດບໍ່ສຳເລັດ","warning");}
+ finally{setResetBusy(button,false);}
+}
+
+
+function showAuthResultDialog(message){
+ const old=document.getElementById("x3dAuthResultDialog");if(old)old.remove();
+ const overlay=document.createElement("div");overlay.id="x3dAuthResultDialog";
+ overlay.style.cssText="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:18px;background:rgba(10,30,55,.42);backdrop-filter:blur(5px)";
+ overlay.innerHTML=`<div role="alertdialog" aria-modal="true" style="width:min(360px,100%);padding:25px 22px;border-radius:22px;background:#fff;text-align:center;box-shadow:0 20px 60px rgba(0,50,100,.2)"><div style="width:62px;height:62px;margin:0 auto 13px;display:grid;place-items:center;border-radius:50%;background:#e9f9ef;color:#16a34a;font-size:35px;font-weight:900">✓</div><h3 style="margin:0;color:#1e3d59;font-size:18px">Success</h3><p style="margin:10px 0 20px;color:#718399;font-size:13px;line-height:1.7">${String(message||"Completed successfully.")}</p><button type="button" style="min-width:112px;padding:11px 22px;border:0;border-radius:12px;background:linear-gradient(100deg,#087cff,#20a9ff);color:white;font-weight:900;cursor:pointer">OK</button></div>`;
+ document.body.appendChild(overlay);
+ const close=()=>overlay.remove();
+ overlay.querySelector("button").addEventListener("click",close);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+ overlay.querySelector("button").focus();
 }
 
 async function registerAccount(){
@@ -10975,7 +10993,7 @@ async function loginAccount(){
   const identifier = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
   if(!identifier || !password){
-    showAuthNotice("ກະລຸນາໃສ່ Username ຫຼື Email ແລະ Password","error");
+    showAuthNotice("ກະລຸນາໃສ່ Username ຫຼື Email ແລະ Password","warning");
     return;
   }
 
@@ -10997,7 +11015,7 @@ async function loginAccount(){
         JSON.stringify(Object.assign({}, result.user, {token:result.token || ""}))
       );
 
-      showAuthNotice("ເຂົ້າສູ່ລະບົບສຳເລັດ ✓ OK","success");
+      showAuthResultDialog("You have signed in successfully.");
 
       closeLogin();
 
@@ -11053,7 +11071,7 @@ async function loginAccount(){
 
         showAuthNotice(
           result.message || "Email ຫຼື Password ບໍ່ຖືກຕ້ອງ",
-          "error"
+          "warning"
         );
 
         return;
@@ -11182,7 +11200,7 @@ async function uploadProfilePhoto(file){
 
 async function openProfile(){
   let user=getLoggedInUser();
-  if(!user){ showAuthNotice("ກະລຸນາລັອກອິນກ່ອນ","error"); openLogin(); return; }
+  if(!user){ showAuthNotice("ກະລຸນາເຂົ້າສູ່ລະບົບກ່ອນ","warning"); openLogin(); return; }
   // Always refresh the saved profile photo from the API so it survives logout/login
   // and does not depend only on an older browser localStorage value.
   if(user.token){
@@ -11211,11 +11229,38 @@ async function openProfile(){
   document.getElementById("profileEditName").value=name;
   document.getElementById("profileEditEmail").value=email;
   document.getElementById("profileEditPassword").value="";
+  const currentPasswordInput=document.getElementById("profileCurrentPassword");
+  if(currentPasswordInput)currentPasswordInput.value="";
   const isAdmin=String(user.role||"").toLowerCase()!=="user";
-  document.getElementById("profilePasswordFields").hidden=isAdmin;
-  document.getElementById("profileEditForm").hidden=isAdmin;
+  const passwordFields=document.getElementById("profilePasswordFields");
+  const passwordToggle=document.getElementById("profilePasswordToggle");
+  if(passwordFields)passwordFields.hidden=true;
+  if(passwordToggle){
+    passwordToggle.hidden=isAdmin;
+    passwordToggle.setAttribute("aria-expanded","false");
+    passwordToggle.classList.remove("is-open");
+  }
+  document.getElementById("profileEditForm").hidden=false;
   document.getElementById("profileAdminButton").hidden=!isAdmin;
   document.getElementById("profileModal").classList.add("show");
+}
+
+function toggleProfilePasswordFields(){
+ const fields=document.getElementById("profilePasswordFields");
+ const toggle=document.getElementById("profilePasswordToggle");
+ if(!fields||!toggle)return;
+ const willOpen=fields.hidden;
+ fields.hidden=!willOpen;
+ toggle.setAttribute("aria-expanded",String(willOpen));
+ toggle.classList.toggle("is-open",willOpen);
+ if(willOpen){
+   document.getElementById("profileCurrentPassword")?.focus();
+ }else{
+   const current=document.getElementById("profileCurrentPassword");
+   const next=document.getElementById("profileEditPassword");
+   if(current)current.value="";
+   if(next)next.value="";
+ }
 }
 
 async function saveProfileChanges(event){
@@ -11223,9 +11268,18 @@ async function saveProfileChanges(event){
  const user=getLoggedInUser(); if(!user||!user.token)return;
  const payload={token:user.token,name:document.getElementById("profileEditName").value.trim(),email:document.getElementById("profileEditEmail").value.trim()};
  const password=document.getElementById("profileEditPassword").value;
- if(String(user.role||"user").toLowerCase()==="user" && password)payload.newPassword=password;
+ const currentPassword=document.getElementById("profileCurrentPassword")?.value||"";
+ if(String(user.role||"user").toLowerCase()==="user" && password){
+   if(!currentPassword){showAuthNotice("ກະລຸນາໃສ່ລະຫັດຜ່ານປັດຈຸບັນໃຫ້ຖືກຕ້ອງກ່ອນປ່ຽນລະຫັດໃໝ່","warning");document.getElementById("profileCurrentPassword")?.focus();return;}
+   if(password.length<8){showAuthNotice("ລະຫັດຜ່ານໃໝ່ຕ້ອງມີຢ່າງໜ້ອຍ 8 ຕົວອັກສອນ","warning");document.getElementById("profileEditPassword")?.focus();return;}
+   payload.currentPassword=currentPassword;
+   payload.newPassword=password;
+ }
  try{const result=await apiRequest("updateProfile",payload,"POST");if(!result||!result.success)throw new Error(result?.message||"ບັນທຶກບໍ່ສຳເລັດ");
-  const updated={...user,name:result.user.name,email:result.user.email};localStorage.setItem("laogaming_user",JSON.stringify(updated));updateLoginStatus();openProfile();showAuthNotice("ອັບເດດໂປຣໄຟລ໌ສຳເລັດ","success");
+  const updated={...user,name:result.user.name,email:result.user.email};localStorage.setItem("laogaming_user",JSON.stringify(updated));
+  document.getElementById("profileEditPassword").value="";
+  const currentInput=document.getElementById("profileCurrentPassword");if(currentInput)currentInput.value="";
+  updateLoginStatus();openProfile();showAuthResultDialog("ອັບເດດໂປຣໄຟລ໌ສຳເລັດ");
  }catch(error){showAuthNotice(error.message||"ອັບເດດບໍ່ສຳເລັດ","error");}
 }
 
@@ -11272,7 +11326,7 @@ const GMAIL_PACKAGES = [
 ];
 
 let selectedGmailPackage = null;
-let selectedGmailPayment = "IBCOOL";
+let selectedGmailPayment = "BCELONE";
 
 function renderGmailPackages(){
   const box=document.getElementById("gmailPackages");
@@ -11320,13 +11374,13 @@ function openGmailPayment(){
     return;
   }
 
-  selectedGmailPayment="IBCOOL";
+  selectedGmailPayment="BCELONE";
   renderGmailPayment();
   document.getElementById("gmailPaymentModal").classList.add("show");
 }
 
 function selectGmailPayment(type){
-  selectedGmailPayment="IBCOOL";
+  selectedGmailPayment=type==="UMONEY"?"UMONEY":"BCELONE";
   renderGmailPayment();
 }
 
@@ -11334,10 +11388,9 @@ function renderGmailPayment(){
   const item=selectedGmailPackage;
   if(!item)return;
 
-  selectedGmailPayment="IBCOOL";
-  const bankName="IB COOL";
-  const bankFullName="Indochina Bank";
-  const qr=PAYMENT_QR.IBCOOL;
+  const bankName=selectedGmailPayment==="UMONEY"?"U-MONEY":"BCEL ONE";
+  const bankFullName=selectedGmailPayment==="UMONEY"?"U-MONEY":"BCEL Bank";
+  const qr=selectedGmailPayment==="UMONEY"?PAYMENT_QR.UMONEY:"";
 
   const content=document.getElementById("gmailPaymentContent");
   if(!content)return;
@@ -11361,23 +11414,26 @@ function renderGmailPayment(){
 
       <div class="gmail-payment-methods">
         <button type="button"
-          class="gmail-pay-method ${selectedGmailPayment==="IBCOOL"?"active":""}"
-          onclick="selectGmailPayment('IBCOOL')">
-          <img src="${PAYMENT_ICON.IBCOOL}" alt="IB COOL">
-          <div><strong>IB COOL</strong><span>Indochina Bank</span></div>
+          class="gmail-pay-method ${selectedGmailPayment==="BCELONE"?"active":""}"
+          onclick="selectGmailPayment('BCELONE')">
+          <img src="https://www.bcel.com.la/bcel/resources/imgs/bcelone.png" alt="BCEL ONE">
+          <div><strong>BCEL ONE</strong><span>BCEL Bank</span></div>
+        </button>
+        <button type="button"
+          class="gmail-pay-method ${selectedGmailPayment==="UMONEY"?"active":""}"
+          onclick="selectGmailPayment('UMONEY')">
+          <img src="${PAYMENT_ICON.UMONEY}" alt="U-MONEY">
+          <div><strong>U-MONEY</strong><span>U-MONEY</span></div>
         </button>
 </div>
 
       <div class="gmail-payment-bank">
         ບັນຊີທີ່ເລືອກ: <b>${bankName}</b>
         <br>${bankFullName}
+        ${selectedGmailPayment==="BCELONE" ? `<p class="gmail-bcel-account"><span>ເລກບັນຊີຮັບເງິນ</span><b>8888888015898983</b> <button type="button" onclick="copyPaymentAccount('8888888015898983',this)">ຄັດລອກ</button></p>` : ""}
       </div>
 
-      <div class="gmail-qr-label">ສະແກນ QR Code ເພື່ອຊຳລະຜ່ານ ${bankName}</div>
-
-      <div class="gmail-qr">
-        <img src="${qr}" alt="QR ${bankName}">
-      </div>
+      ${qr ? `<div class="gmail-qr-label">ສະແກນ QR Code ເພື່ອຊຳລະຜ່ານ ${bankName}</div><div class="gmail-qr"><img src="${qr}" alt="U-MONEY payment QR"></div>` : `<div class="gmail-transfer-note gmail-bcel-steps"><b>ວິທີຊຳລະຜ່ານ BCEL ONE</b><span>1. ເປີດແອັບ BCEL ONE ແລະໂອນເງິນໄປຫາເລກບັນຊີດ້ານເທິງ.</span><span>2. ກວດຊື່ຜູ້ຮັບ ແລະຍອດເງິນກ່ອນຢືນຢັນ.</span><span>3. ຫຼັງໂອນສຳເລັດ ໃຫ້ແນບສະລິບ ແລະທັກຫາແອັດມິນ.</span></div>`}
 
       <div class="gmail-transfer-note">
         ກະລຸນາໂອນເງິນ <b>${formatPrice(item.price)}</b> ໃຫ້ຄົບກ່ອນ.
@@ -11397,7 +11453,7 @@ function renderGmailPayment(){
 function sendGmailWhatsApp(){
   if(!selectedGmailPackage)return;
 
-  const bankName=selectedGmailPayment==="UMONEY"?"U-MONEY":"IB COOL";
+  const bankName=selectedGmailPayment==="UMONEY"?"U-MONEY":"BCEL ONE";
 
   const message =
 `ສະບາຍດີ LAO GAMING PRO X3D
@@ -13272,151 +13328,7 @@ body.dark-mode .stock-number{
 
 <!-- ===== BACKGROUND MUSIC ===== -->
 <!-- Music control is placed inside the 3-line menu; nothing floats over the webpage. -->
-<div id="youtubeMusicFrame" aria-hidden="true"></div>
-
-
-<script id="lao-music-player-script">
-/* ===== BACKGROUND MUSIC: YouTube =====
-   Video: https://youtu.be/gqaVSkZJTQk
-   Browser policy note: autoplay with sound may be blocked until
-   the visitor interacts with the page. The button always enables
-   audible playback after a user click.
-*/
-const BACKGROUND_MUSIC_ID = "gqaVSkZJTQk";
-let backgroundMusicPlayer = null;
-let backgroundMusicReady = false;
-// Start music automatically when the website opens.
-// If the browser blocks audible autoplay, the first user interaction
-// on the page will start/unmute it automatically.
-let backgroundMusicWanted = localStorage.getItem("laogaming_music") !== "off";
-
-function updateMusicUI(playing){
-  const menuIcon = document.getElementById("musicMenuIcon");
-  const menuText = document.getElementById("musicMenuText");
-
-  if(menuIcon && menuText){
-    if(playing){
-      menuIcon.innerHTML = `
-        <path d="M6 5v14"/>
-        <path d="M18 5v14"/>`;
-      menuText.textContent = "ປິດເພງ";
-    }else{
-      menuIcon.innerHTML = `
-        <path d="M9 18V5l10-2v13"/>
-        <circle cx="6" cy="18" r="3"/>
-        <circle cx="16" cy="16" r="3"/>`;
-      menuText.textContent = "ເປີດເພງ";
-    }
-  }
-}
-
-function onYouTubeMusicAPIReady(){
-  backgroundMusicPlayer = new YT.Player("youtubeMusicFrame", {
-    videoId: BACKGROUND_MUSIC_ID,
-    playerVars:{
-      autoplay:1,
-      controls:0,
-      loop:1,
-      playlist:BACKGROUND_MUSIC_ID,
-      playsinline:1,
-      rel:0,
-      modestbranding:1
-    },
-    events:{
-      onReady:function(){
-        backgroundMusicReady = true;
-        backgroundMusicPlayer.setVolume(55);
-
-        /* Try to start automatically as soon as the page opens.
-           Browsers may block audible autoplay; if so, start muted first
-           and automatically unmute on the first user interaction. */
-        if(backgroundMusicWanted){
-          try{
-            backgroundMusicPlayer.mute();
-            backgroundMusicPlayer.playVideo();
-            setTimeout(function(){
-              try{
-                backgroundMusicPlayer.unMute();
-                backgroundMusicPlayer.setVolume(55);
-                backgroundMusicPlayer.playVideo();
-              }catch(e){}
-            },120);
-          }catch(e){}
-        }
-      },
-      onStateChange:function(event){
-        if(event.data === YT.PlayerState.PLAYING){
-          updateMusicUI(true);
-        }else if(event.data === YT.PlayerState.PAUSED ||
-                 event.data === YT.PlayerState.ENDED){
-          updateMusicUI(false);
-        }
-      }
-    }
-  });
-}
-
-function toggleBackgroundMusic(){
-  if(!backgroundMusicReady || !backgroundMusicPlayer){
-    backgroundMusicWanted = true;
-    localStorage.setItem("laogaming_music","on");
-    updateMusicUI(false);
-    return;
-  }
-
-  const state = backgroundMusicPlayer.getPlayerState();
-
-  if(state === YT.PlayerState.PLAYING){
-    backgroundMusicPlayer.pauseVideo();
-    backgroundMusicWanted = false;
-    localStorage.setItem("laogaming_music","off");
-    updateMusicUI(false);
-  }else{
-    /* This click is a user gesture, so audible playback is allowed
-       on browsers that permit YouTube playback in the current page. */
-    backgroundMusicWanted = true;
-    localStorage.setItem("laogaming_music","on");
-    backgroundMusicPlayer.unMute();
-    backgroundMusicPlayer.setVolume(55);
-    backgroundMusicPlayer.playVideo();
-    updateMusicUI(true);
-  }
-}
-
-// If autoplay with sound is blocked by the browser, the first tap/click
-// anywhere on the page will immediately unmute and continue the music.
-function unlockBackgroundMusic(){
-  if(!backgroundMusicReady || !backgroundMusicPlayer || !backgroundMusicWanted) return;
-  try{
-    backgroundMusicPlayer.unMute();
-    backgroundMusicPlayer.setVolume(55);
-    backgroundMusicPlayer.playVideo();
-    updateMusicUI(true);
-  }catch(e){}
-  document.removeEventListener("pointerdown",unlockBackgroundMusic);
-  document.removeEventListener("keydown",unlockBackgroundMusic);
-}
-document.addEventListener("pointerdown",unlockBackgroundMusic,{passive:true});
-document.addEventListener("keydown",unlockBackgroundMusic,{passive:true});
-
-(function loadYouTubeMusicAPI(){
-  if(document.getElementById("youtube-iframe-api")) return;
-  const tag = document.createElement("script");
-  tag.id = "youtube-iframe-api";
-  tag.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(tag);
-})();
-
-updateMusicUI(false);
-</script>
-
-
 <script id="lao-youtube-api-callback">
-window.onYouTubeIframeAPIReady = function(){
-  if(typeof onYouTubeMusicAPIReady === "function"){
-    onYouTubeMusicAPIReady();
-  }
-};
 
 /* MAIN BANNER SLIDER */
 let mainBannerIndex = 0;
@@ -17044,6 +16956,223 @@ function stopX3DOrderPolling(){
 })();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+
+
+<style id="bank-picker-mouse-touch-fix">
+#paymentModal .modal-box,#paymentModal .modal-body,#paymentModal #paymentContent,
+#paymentModal .x3d-bank-picker,#paymentModal .x3d-bank-choice-grid{position:relative;pointer-events:auto!important}
+#paymentModal .x3d-bank-choice,#paymentModal .x3d-bank-continue{
+ position:relative!important;z-index:5!important;pointer-events:auto!important;
+ touch-action:manipulation!important;-webkit-tap-highlight-color:rgba(8,124,255,.14);
+ user-select:none;-webkit-user-select:none;
+}
+#paymentModal .x3d-bank-choice{cursor:pointer!important}
+#paymentModal .x3d-bank-choice:active,#paymentModal .x3d-bank-continue:active{transform:scale(.99)}
+#paymentModal .x3d-bank-choice:focus-visible,#paymentModal .x3d-bank-continue:focus-visible{outline:3px solid #8ecbff!important;outline-offset:3px!important}
+#paymentModal .x3d-bank-continue{cursor:pointer!important}
+</style>
+
+
+<style id="x3d-profile-layout-polish-v1">
+/* Profile-only visual polish. All rules are scoped to #profileModal. */
+#profileModal .x3d-profile-layout{
+  width:min(790px,calc(100vw - 28px))!important;
+  max-height:min(92dvh,880px)!important;
+  border:1px solid #dceafa!important;
+  border-radius:22px!important;
+  background:#fff!important;
+  box-shadow:0 22px 70px rgba(14,55,95,.22)!important;
+}
+#profileModal .profile-modern-header{
+  min-height:66px!important;
+  padding:14px 20px!important;
+  border-bottom:1px solid #e8f0f8!important;
+  background:linear-gradient(105deg,#fff 0%,#f7fbff 100%)!important;
+}
+#profileModal .profile-modern-header .modal-title-icon{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  margin:0!important;color:#174a7a!important;font-size:17px!important;font-weight:950!important;
+}
+#profileModal .profile-modern-header .title-icon-box{
+  width:34px!important;height:34px!important;display:grid!important;place-items:center!important;
+  border-radius:11px!important;background:#eaf5ff!important;color:#087cff!important;
+}
+#profileModal .profile-modern-header .title-icon-box svg{width:19px!important;height:19px!important}
+#profileModal .x3d-profile-body{
+  padding:20px!important;max-height:calc(92dvh - 66px)!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+}
+#profileModal .x3d-profile-hero{
+  display:flex!important;align-items:center!important;gap:20px!important;
+  min-width:0!important;padding:19px 21px!important;
+  border:1px solid #dcecf9!important;border-radius:18px!important;
+  background:linear-gradient(115deg,#f0f8ff 0%,#fff 78%)!important;
+  box-shadow:0 5px 16px rgba(19,91,155,.045)!important;
+}
+#profileModal .x3d-profile-avatar-wrap{flex:0 0 96px!important;width:96px!important;height:96px!important}
+#profileModal #profileAvatar{
+  width:96px!important;height:96px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;border:4px solid #fff!important;border-radius:50%!important;
+  background:linear-gradient(140deg,#087cff,#39b5f4)!important;
+  box-shadow:0 4px 15px rgba(8,124,255,.17)!important;font-size:30px!important;
+}
+#profileModal #profileAvatar img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+#profileModal .x3d-profile-photo-edit{right:0!important;bottom:0!important;width:32px!important;height:32px!important;border:3px solid #fff!important;font-size:16px!important}
+#profileModal .x3d-profile-identity{flex:1!important;min-width:0!important}
+#profileModal .x3d-profile-identity h2{margin:0!important;color:#183b5c!important;font-size:21px!important;line-height:1.35!important;font-weight:950!important;overflow-wrap:anywhere!important}
+#profileModal .x3d-profile-identity .profile-email{margin:5px 0 10px!important;color:#71859a!important;font-size:12px!important;line-height:1.55!important;overflow-wrap:anywhere!important}
+#profileModal .profile-member-badge{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:6px 10px!important;border:1px solid #d7e9f8!important;border-radius:30px!important;background:#f6fbff!important;color:#3974a8!important;font-size:10px!important;font-weight:850!important}
+#profileModal .profile-status-dot{width:7px!important;height:7px!important;flex:0 0 7px!important;border-radius:50%!important}
+#profileModal .x3d-profile-columns{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;gap:14px!important;margin-top:14px!important;align-items:start!important}
+#profileModal .x3d-profile-info,#profileModal .x3d-profile-edit{
+  min-width:0!important;margin:0!important;padding:17px!important;
+  border:1px solid #e0eaf4!important;border-radius:16px!important;
+  background:#fff!important;box-shadow:0 4px 15px rgba(20,70,115,.035)!important;
+}
+#profileModal .x3d-profile-info{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:0!important}
+#profileModal .x3d-profile-info:before{
+  content:"ຂໍ້ມູນບັນຊີ";display:block!important;margin:0 0 12px!important;
+  color:#24577f!important;font-size:14px!important;font-weight:950!important;
+}
+#profileModal .x3d-profile-info>div{
+  display:grid!important;grid-template-columns:minmax(75px,.72fr) minmax(0,1.28fr)!important;
+  align-items:start!important;gap:10px!important;padding:11px 0!important;
+  border-bottom:1px solid #edf2f7!important;
+}
+#profileModal .x3d-profile-info>div:last-child{padding-bottom:2px!important;border-bottom:0!important}
+#profileModal .x3d-profile-info span{color:#8292a3!important;font-size:11px!important;line-height:1.55!important}
+#profileModal .x3d-profile-info b{max-width:none!important;color:#294762!important;font-size:11px!important;line-height:1.55!important;text-align:right!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+#profileModal .x3d-profile-edit h3{margin:0 0 13px!important;color:#24577f!important;font-size:14px!important;font-weight:950!important}
+#profileModal .x3d-profile-edit label{display:block!important;margin:0 0 12px!important;color:#637b91!important;font-size:11px!important;font-weight:850!important;line-height:1.5!important}
+#profileModal .x3d-profile-edit label small{color:#91a0ae!important;font-size:10px!important;font-weight:600!important}
+#profileModal .x3d-profile-edit input{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:43px!important;
+  margin-top:6px!important;padding:10px 12px!important;border:1px solid #dce7f1!important;
+  border-radius:10px!important;background:#f9fcff!important;color:#24425d!important;
+  font:inherit!important;font-size:12px!important;outline:none!important;transition:border-color .18s,box-shadow .18s!important;
+}
+#profileModal .x3d-profile-edit input:focus{border-color:#1687ef!important;box-shadow:0 0 0 3px rgba(8,124,255,.10)!important;background:#fff!important}
+#profileModal .profile-save-button,#profileModal .profile-admin-button,#profileModal .profile-logout-button{
+  box-sizing:border-box!important;width:100%!important;min-height:45px!important;
+  margin-top:11px!important;border-radius:11px!important;font-size:12px!important;font-weight:900!important;
+  transition:transform .18s,box-shadow .18s,background .18s!important;
+}
+#profileModal .profile-save-button{background:linear-gradient(100deg,#087cff,#1caaff)!important;box-shadow:0 5px 13px rgba(8,124,255,.15)!important}
+#profileModal .profile-admin-button{background:#eff7ff!important;color:#0873d1!important;border:1px solid #d5eaff!important}
+#profileModal .profile-logout-button{background:#fff7f7!important;color:#d33!important;border:1px solid #f5dada!important}
+#profileModal .profile-save-button:hover,#profileModal .profile-admin-button:hover,#profileModal .profile-logout-button:hover{transform:translateY(-1px)!important;box-shadow:0 6px 15px rgba(20,70,115,.10)!important}
+#profileModal .profile-logout-button{margin-top:13px!important}
+#profileModal .profile-admin-button[hidden],#profileModal #profileEditForm[hidden],#profileModal #profilePasswordFields[hidden]{display:none!important}
+@media(max-width:640px){
+  #profileModal{padding:8px!important}
+  #profileModal .x3d-profile-layout{width:100%!important;max-height:96dvh!important;border-radius:17px!important}
+  #profileModal .profile-modern-header{min-height:57px!important;padding:11px 14px!important}
+  #profileModal .profile-modern-header .modal-title-icon{font-size:15px!important}
+  #profileModal .x3d-profile-body{padding:12px!important;max-height:calc(96dvh - 57px)!important}
+  #profileModal .x3d-profile-hero{gap:12px!important;padding:13px!important;border-radius:14px!important}
+  #profileModal .x3d-profile-avatar-wrap{flex-basis:72px!important;width:72px!important;height:72px!important}
+  #profileModal #profileAvatar{width:72px!important;height:72px!important;font-size:23px!important}
+  #profileModal .x3d-profile-photo-edit{width:27px!important;height:27px!important;font-size:14px!important}
+  #profileModal .x3d-profile-identity h2{font-size:16px!important}
+  #profileModal .x3d-profile-identity .profile-email{font-size:10px!important;margin:4px 0 7px!important}
+  #profileModal .profile-member-badge{font-size:9px!important;padding:5px 8px!important}
+  #profileModal .x3d-profile-columns{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin-top:10px!important}
+  #profileModal .x3d-profile-info,#profileModal .x3d-profile-edit{padding:13px!important;border-radius:13px!important}
+  #profileModal .x3d-profile-info:before{margin-bottom:7px!important}
+  #profileModal .x3d-profile-info>div{grid-template-columns:minmax(75px,.7fr) minmax(0,1.3fr)!important;padding:9px 0!important}
+  #profileModal .x3d-profile-info span,#profileModal .x3d-profile-info b{font-size:10px!important}
+  #profileModal .x3d-profile-edit h3{font-size:13px!important}
+  #profileModal .x3d-profile-edit input{min-height:42px!important}
+  #profileModal .profile-save-button,#profileModal .profile-admin-button,#profileModal .profile-logout-button{min-height:43px!important}
+}
+@media(max-width:360px){
+  #profileModal .x3d-profile-hero{gap:9px!important;padding:10px!important}
+  #profileModal .x3d-profile-avatar-wrap{flex-basis:62px!important;width:62px!important;height:62px!important}
+  #profileModal #profileAvatar{width:62px!important;height:62px!important;font-size:20px!important}
+  #profileModal .x3d-profile-identity h2{font-size:14px!important}
+  #profileModal .profile-member-badge{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){#profileModal .profile-save-button,#profileModal .profile-admin-button,#profileModal .profile-logout-button{transition:none!important}}
+</style>
+
+
+<style id="x3d-profile-password-and-bcel-copy-polish">
+/* Additive, component-scoped polish only: profile password fields + BCEL transfer instructions. */
+#profileModal .x3d-profile-password-fields{margin-top:5px;padding:13px;border:1px solid #dcecff;border-radius:13px;background:#f7fbff}
+#profileModal .x3d-profile-password-heading{margin:0 0 5px;color:#24577f;font-size:12px;font-weight:950}
+#profileModal .x3d-profile-password-help{margin:0 0 12px;color:#718399;font-size:10px;line-height:1.7}
+#profileModal .x3d-profile-password-fields label{margin-bottom:10px}
+#profileModal .x3d-profile-password-fields label:last-child{margin-bottom:0}
+#profileModal .x3d-profile-password-fields input{background:#fff}
+#paymentModal .x3d-bcel-transfer-note{display:flex;flex-direction:column;gap:6px;margin-top:13px;padding:12px 13px;border:1px solid #dcecff;border-radius:12px;background:#f5faff;color:#58728d;font-size:11px;line-height:1.7}
+#paymentModal .x3d-bcel-transfer-note strong{color:#1d4d78;font-size:12px;font-weight:900}
+#paymentModal .x3d-account-line span{font-weight:800;color:#58728d}
+#paymentModal .x3d-account-line strong{font-size:clamp(14px,3.5vw,18px);letter-spacing:.35px}
+@media(max-width:600px){#profileModal .x3d-profile-password-fields{padding:11px}#paymentModal .x3d-bcel-transfer-note{font-size:10px}}
+</style>
+
+<style id="x3d-gmail-bcel-account-polish">
+/* Scoped Gmail checkout readability; does not affect other payment methods. */
+.gmail-payment-bank .gmail-bcel-account{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;padding:11px;border:1px solid #dcecff;border-radius:12px;background:#f5faff}
+.gmail-payment-bank .gmail-bcel-account span{flex-basis:100%;color:#718399;font-size:11px;font-weight:800}
+.gmail-payment-bank .gmail-bcel-account b{color:#1d3c5b;font-size:16px;letter-spacing:.3px}
+.gmail-payment-bank .gmail-bcel-account button{padding:8px 12px;border:0;border-radius:9px;background:#087cff;color:#fff;font-weight:850;cursor:pointer}
+.gmail-payment-box .gmail-bcel-steps{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid #dcecff;border-radius:12px;background:#f5faff;color:#58728d;font-size:11px;line-height:1.7}
+.gmail-payment-box .gmail-bcel-steps>b{color:#1d4d78;font-size:12px}
+</style>
+
+<style id="x3d-profile-password-toggle-style">
+#profileModal .x3d-profile-password-toggle{
+  width:100%; min-height:46px; display:flex; align-items:center; gap:10px;
+  margin:12px 0 0; padding:11px 14px; border:1px solid #c9def5;
+  border-radius:12px; background:#f4f9ff; color:#123b67;
+  font:600 14px/1.35 inherit; text-align:left; cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+#profileModal .x3d-profile-password-toggle:hover,
+#profileModal .x3d-profile-password-toggle:focus-visible{
+  background:#eaf4ff; border-color:#78afe8; outline:2px solid transparent;
+}
+#profileModal .x3d-profile-password-toggle:active{transform:scale(.99)}
+#profileModal .x3d-profile-password-toggle[hidden],
+#profileModal #profilePasswordFields[hidden]{display:none!important}
+#profileModal .x3d-profile-password-toggle-arrow{margin-left:auto;font-size:19px;transition:transform .18s ease}
+#profileModal .x3d-profile-password-toggle.is-open .x3d-profile-password-toggle-arrow{transform:rotate(180deg)}
+#profileModal .x3d-profile-password-fields{margin-top:10px;padding:13px;border:1px solid #dce9f7;border-radius:12px;background:#fff}
+#profileModal .x3d-profile-password-help{line-height:1.65;color:#64748b;font-size:12px;margin:7px 0 12px}
+#profileModal .x3d-profile-password-fields label{display:block;margin-top:10px}
+#profileModal .x3d-profile-password-fields input{width:100%;box-sizing:border-box}
+@media(max-width:640px){
+ #profileModal .x3d-profile-password-toggle{min-height:48px;font-size:13px}
+ #profileModal .x3d-profile-password-fields{padding:11px}
+}
+</style>
+
+
+<style id="x3d-profile-auth-responsive-adjustments">
+/* Responsive profile password editor: scoped to profile only */
+#profileModal .x3d-profile-password-fields,
+#profileModal .x3d-profile-edit {box-sizing:border-box;width:100%;max-width:100%;}
+#profileModal .x3d-profile-password-fields input,
+#profileModal .x3d-profile-edit input {box-sizing:border-box;width:100%;min-width:0;max-width:100%;}
+#profileModal .x3d-profile-password-help {overflow-wrap:anywhere;line-height:1.65;}
+#profileModal .x3d-profile-password-toggle {max-width:100%;white-space:normal;}
+@media (max-width:600px){
+  #profileModal .modal-content,#profileModal .modal-dialog {width:calc(100% - 20px)!important;max-width:calc(100% - 20px)!important;margin:10px auto!important;}
+  #profileModal .modal-body {padding:14px!important;}
+  #profileModal .x3d-profile-edit label {display:block;width:100%;}
+  #profileModal .x3d-profile-edit input {font-size:16px;}
+}
+/* Forgot-password link follows the right-aligned accent treatment in reference image 2 */
+#loginModal .x3d-forgot-link {display:flex!important;justify-content:flex-end!important;align-items:center!important;width:100%;margin:8px 0 12px!important;padding:0 2px!important;text-align:right!important;}
+#loginModal .x3d-forgot-link button {display:inline-block!important;margin:0!important;padding:2px 0!important;border:0!important;background:transparent!important;color:#e87824!important;font-size:13px!important;font-weight:600!important;text-align:right!important;text-decoration:none!important;cursor:pointer!important;}
+#loginModal .x3d-forgot-link button:hover {color:#c85d12!important;text-decoration:underline!important;}
+@media (max-width:420px){
+  #loginModal .x3d-forgot-link {margin:6px 0 10px!important;}
+  #loginModal .x3d-forgot-link button {font-size:12px!important;}
+}
+</style>
 
 </body>
 
@@ -22247,4 +22376,126 @@ html, body {
 #x3dCategorySections .x3d-category-block{display:block!important;visibility:visible!important}
 #x3dCategorySections .x3d-category-banner{display:flex!important;visibility:visible!important;min-height:128px!important;background-color:#eaf5ff!important;background-repeat:no-repeat!important;background-position:center!important;background-size:cover!important;position:relative!important;overflow:hidden!important}
 @media(max-width:600px){#contactChannelDetail .contact-channel-hero{min-height:135px}#contactChannelDetail .contact-channel-hero img{width:48px;height:48px}}
+</style>
+
+
+<style id="x3d-profile-payment-auth-final">
+/* Scoped profile redesign; does not alter global component styles. */
+#profileModal .x3d-profile-layout{width:min(760px,calc(100vw - 24px));max-height:min(94dvh,900px);overflow:hidden;border-radius:24px}
+#profileModal .x3d-profile-body{padding:22px;max-height:calc(94dvh - 72px);overflow-y:auto}
+#profileModal .x3d-profile-hero{display:flex;align-items:center;gap:24px;padding:18px 20px;border:1px solid #dcecf8;border-radius:22px;background:linear-gradient(120deg,#f0f9ff,#fff);box-shadow:0 8px 24px rgba(12,105,190,.06)}
+#profileModal .x3d-profile-avatar-wrap{position:relative;flex:0 0 112px;width:112px;height:112px}
+#profileModal #profileAvatar{width:112px;height:112px;border:4px solid #fff;border-radius:50%;box-shadow:0 5px 18px rgba(8,124,255,.16);font-size:34px}
+#profileModal .x3d-profile-photo-edit{position:absolute;right:-1px;bottom:0;width:38px;height:38px;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:linear-gradient(135deg,#087cff,#20a9ff);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 5px 13px rgba(8,124,255,.22)}
+#profileModal .x3d-profile-identity{min-width:0}
+#profileModal .x3d-profile-identity h2{margin:0;color:#193a5c;font-size:22px;font-weight:950;overflow-wrap:anywhere}
+#profileModal .x3d-profile-identity .profile-email{margin:6px 0 11px;color:#7a8da1;font-size:13px;overflow-wrap:anywhere}
+#profileModal .profile-member-badge{display:inline-flex;max-width:100%;padding:7px 12px;border:1px solid #dceaf7;border-radius:30px;background:#f7fbff;color:#3776ae;font-size:11px;font-weight:850}
+#profileModal .x3d-profile-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:stretch}
+#profileModal .x3d-profile-info,#profileModal .x3d-profile-edit{min-width:0;margin:0;padding:17px;border:1px solid #dceaf7;border-radius:20px;background:#fff;box-shadow:0 7px 22px rgba(15,75,125,.045)}
+#profileModal .x3d-profile-info{display:flex;flex-direction:column;justify-content:space-around;gap:14px}
+#profileModal .x3d-profile-info>div{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #edf3f8}
+#profileModal .x3d-profile-info>div:last-child{padding:0;border:0}
+#profileModal .x3d-profile-info span{color:#8193a5;font-size:12px}
+#profileModal .x3d-profile-info b{max-width:68%;color:#294763;font-size:12px;text-align:right;overflow-wrap:anywhere}
+#profileModal .x3d-profile-edit h3{margin:0 0 13px;color:#254a6c;font-size:15px}
+#profileModal .x3d-profile-edit label{display:block;margin:0 0 11px;color:#8193a5;font-size:12px;font-weight:800}
+#profileModal .x3d-profile-edit input{width:100%;min-height:44px;margin-top:6px;padding:10px 12px;border:1px solid #dce8f2;border-radius:12px;background:#f8fbfd;color:#24425d;font:inherit;font-size:13px}
+#profileModal .profile-save-button,#profileModal .profile-admin-button,#profileModal .profile-logout-button{width:100%;min-height:48px;margin-top:14px;border-radius:13px;font-weight:900}
+#profileModal .profile-save-button{background:linear-gradient(100deg,#087cff,#1caaff)}
+#profileModal .profile-logout-button{background:#fff1f1;color:#d33;border:1px solid #ffdada}
+#profileModal .profile-admin-button{background:#eaf5ff;color:#087cff;border:1px solid #cfe8ff}
+.x3d-forgot-link{text-align:right;margin:0 0 14px}
+.x3d-forgot-link button,.x3d-forgot-form .login-switch button{border:0;background:none;color:#087cff;font:inherit;font-size:12px;font-weight:850;cursor:pointer}
+.x3d-forgot-help{margin:0 0 16px;color:#718399;font-size:12px;line-height:1.7}
+.x3d-forgot-form .login-input{width:100%;min-height:46px;padding:11px 13px;border:1px solid #d8e8f5;border-radius:12px;background:#f8fbff}
+#authNotice.warning{background:#fff8df!important;border:1px solid #f4d36b!important;color:#805b00!important}
+#authNotice.warning .notice-icon{background:#ffe9a6!important;color:#946500!important}
+.x3d-bank-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.x3d-bank-choice{position:relative;min-width:0;min-height:76px;display:flex;align-items:center;gap:11px;padding:11px;border:2px solid #e2edf7;border-radius:16px;background:#fff;text-align:left;cursor:pointer}
+.x3d-bank-choice.active{border-color:#1685f5;background:#f2f9ff;box-shadow:0 7px 18px rgba(8,124,255,.10)}
+.x3d-bank-choice>span:not(.x3d-bank-logo){display:flex;flex-direction:column;min-width:0}
+.x3d-bank-choice b{color:#23425f;font-size:13px}
+.x3d-bank-choice small{margin-top:4px;color:#8494a5;font-size:10px}
+.x3d-bank-choice i{display:none;margin-left:auto;color:#087cff;font-style:normal;font-weight:1000}
+.x3d-bank-choice.active i{display:block}
+.x3d-bank-choice img{width:48px;height:48px;object-fit:contain;border-radius:11px}
+.x3d-bank-logo{width:48px;height:48px;flex:0 0 48px;display:grid;place-content:center;border-radius:12px;background:#c91e32;color:white;text-align:center;font-size:13px;font-weight:1000;line-height:1}
+.x3d-bank-logo small{color:white;font-size:9px}
+.x3d-payment-total{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:14px 0;padding:14px;border:1px solid #d8eaff;border-radius:14px;background:#f5faff;color:#607a94;font-size:12px}
+.x3d-payment-total strong{color:#087cff;font-size:21px}
+.x3d-selected-bank-panel{padding:14px;border:1px solid #dceaf7;border-radius:16px;background:#fbfdff}
+.x3d-account-line{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center}
+.x3d-account-line span{grid-column:1/-1;color:#70859b;font-size:12px}
+.x3d-account-line strong{font-size:17px;letter-spacing:.4px;color:#1d3c5b;overflow-wrap:anywhere}
+.x3d-account-line button{padding:9px 13px;border:0;border-radius:10px;background:#087cff;color:#fff;font-weight:850;cursor:pointer}
+.x3d-bcel-transfer-note{margin-top:12px;color:#718399;font-size:12px;line-height:1.7}
+.x3d-bank-choice:focus-visible,.x3d-account-line button:focus-visible{outline:3px solid #8ecbff;outline-offset:2px}
+@media(max-width:600px){
+ #profileModal{padding:8px!important}
+ #profileModal .x3d-profile-layout{width:100%;max-height:96dvh;border-radius:19px}
+ #profileModal .x3d-profile-body{padding:13px;max-height:calc(96dvh - 60px)}
+ #profileModal .x3d-profile-hero{gap:13px;padding:14px}
+ #profileModal .x3d-profile-avatar-wrap,#profileModal #profileAvatar{width:82px;height:82px;flex-basis:82px}
+ #profileModal #profileAvatar{font-size:26px}
+ #profileModal .x3d-profile-photo-edit{width:31px;height:31px;font-size:16px}
+ #profileModal .x3d-profile-identity h2{font-size:18px}
+ #profileModal .x3d-profile-identity .profile-email{font-size:11px;overflow-wrap:anywhere}
+ #profileModal .profile-member-badge{font-size:9px;padding:6px 8px}
+ #profileModal .x3d-profile-columns{grid-template-columns:1fr;gap:11px;margin-top:11px}
+ #profileModal .x3d-profile-info{gap:10px}
+ #profileModal .x3d-profile-info>div{padding-bottom:9px}
+ .x3d-bank-choice-grid{grid-template-columns:1fr;gap:8px}
+ .x3d-bank-choice{min-height:65px}
+ .x3d-payment-total strong{font-size:18px}
+ .x3d-account-line strong{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#profileModal *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="x3d-auth-loading-spinner">
+#loginModal .login-button[data-auth-busy="1"]::before,
+#loginModal .login-button.is-loading::before{
+ content:"";display:inline-block;width:14px;height:14px;margin-right:9px;vertical-align:-2px;
+ border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;
+ animation:x3dAuthSpin .7s linear infinite;
+}
+@keyframes x3dAuthSpin{to{transform:rotate(360deg)}}
+</style>
+
+<style id="two-bank-payment-picker-fix">
+#paymentModal .x3d-bank-choice-grid{display:grid!important;grid-template-columns:1fr!important;gap:11px!important}
+#paymentModal .x3d-bank-choice{width:100%;min-height:78px;padding:12px 14px!important;display:flex!important;align-items:center!important;gap:13px!important;border:1px solid #e0edf8!important;border-radius:17px!important;background:#fff!important;text-align:left!important;cursor:pointer!important}
+#paymentModal .x3d-bank-choice img{width:48px;height:48px;object-fit:contain;padding:2px;border-radius:10px;background:#fff;flex:0 0 48px}
+#paymentModal .x3d-bank-choice span{flex:1;min-width:0}
+#paymentModal .x3d-bank-choice b{display:block;color:#173754;font-size:15px;font-weight:950}
+#paymentModal .x3d-bank-choice small{display:block;margin-top:4px;color:#73869a;font-size:11px;line-height:1.35}
+#paymentModal .x3d-bank-choice i{display:none;width:25px;height:25px;align-items:center;justify-content:center;border-radius:50%;background:#087cff;color:#fff;font-style:normal;font-weight:900}
+#paymentModal .x3d-bank-choice.active{border:2px solid #1687ff!important;background:linear-gradient(120deg,#eff7ff,#fff)!important;box-shadow:0 7px 18px rgba(8,124,255,.10)!important}
+#paymentModal .x3d-bank-choice.active i{display:flex}
+#paymentModal .x3d-bank-continue{width:100%;min-height:50px;margin-top:17px;border:0;border-radius:13px;background:linear-gradient(100deg,#087cff,#19a8ff);color:#fff;font:inherit;font-weight:950;cursor:pointer}
+#paymentModal .x3d-bank-back{display:block;margin:0 0 14px;padding:9px 12px;border:1px solid #d8eaff;border-radius:10px;background:#fff;color:#087cff;font:inherit;font-weight:850;cursor:pointer}
+#paymentModal .x3d-bank-detail-logo{width:62px;height:62px;margin:8px auto 14px;padding:5px;border:1px solid #e0edf8;border-radius:15px;background:#fff}
+#paymentModal .x3d-bank-detail-logo img{width:100%;height:100%;object-fit:contain}
+@media(max-width:480px){#paymentModal .x3d-bank-choice{min-height:72px;padding:10px!important}#paymentModal .x3d-bank-choice img{width:44px;height:44px;flex-basis:44px}}
+</style>
+
+
+<style id="x3d-restore-original-brand-colors">
+/* Restore Laogamingprox3d's original blue, white and dark text palette.
+   This overrides the orange color copied from the reference screenshot. */
+#loginModal .x3d-forgot-link button,
+#loginModal .x3d-forgot-form .login-switch button {
+  color: #087cff !important;
+}
+#loginModal .x3d-forgot-link button:hover,
+#loginModal .x3d-forgot-form .login-switch button:hover {
+  color: #075fc7 !important;
+}
+#loginModal .x3d-forgot-link button:focus-visible,
+#loginModal .x3d-forgot-form .login-switch button:focus-visible {
+  outline: 2px solid #087cff !important;
+  outline-offset: 3px !important;
+  border-radius: 4px !important;
+}
 </style>
