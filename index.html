@@ -1577,18 +1577,6 @@ body::after{
  0 8px 22px rgba(215,25,32,.12);
 }
 
-.payment-method.umoney.active{
- border-color:#9edcff;
- background:
- linear-gradient(
- 135deg,
- rgba(8,124,255,.09),
- rgba(255,255,255,.96)
- );
- box-shadow:
- 0 8px 22px rgba(8,124,255,.14);
-}
-
 .bank-icon{
  width:58px;
  height:58px;
@@ -1614,11 +1602,6 @@ body::after{
 
 .bank-icon.bcel-logo{
  border-color:#ffd8da;
- background:#fff;
-}
-
-.bank-icon.umoney-logo{
- border-color:#cfeaff;
  background:#fff;
 }
 
@@ -1668,11 +1651,6 @@ body::after{
  box-shadow:0 4px 10px rgba(215,25,32,.22);
 }
 
-.payment-method.umoney.active .bank-selected{
- background:#9edcff;
- box-shadow:0 4px 10px rgba(8,124,255,.22);
-}
-
 .bank-name{
  margin-top:16px;
  padding:12px 14px;
@@ -1696,15 +1674,6 @@ body::after{
 
 .bank-name.bcel b{
  color:#d71920;
-}
-
-.bank-name.umoney{
- background:#eef8ff;
- border-color:#cfeaff;
-}
-
-.bank-name.umoney b{
- color:#9edcff;
 }
 
 .qr-label{
@@ -7984,6 +7953,21 @@ class="modal-body">
 
 <!-- PAYMENT MODAL -->
 
+<!-- Bank selection step shown before the payment details -->
+<div id="paymentBankModal" class="modal" onclick="closeBankSelectionOutside(event)">
+ <div class="modal-box bank-select-box">
+  <div class="modal-header">
+   <h3>ເລືອກທະນາຄານຊຳລະເງິນ</h3>
+   <button class="close-modal" type="button" onclick="closeBankSelection()">×</button>
+  </div>
+  <div class="modal-body">
+   <p class="bank-select-intro">ເລືອກບັນຊີທີ່ທ່ານຕ້ອງການໂອນເງິນ</p>
+   <div id="paymentBankChoices" class="payment-bank-choices"></div>
+   <button type="button" class="bank-continue-btn" onclick="continueToBankPayment()">ສືບຕໍ່ໄປໜ້າຊຳລະເງິນ</button>
+  </div>
+ </div>
+</div>
+
 <div
 id="paymentModal"
 class="modal"
@@ -8054,8 +8038,10 @@ class="modal-body">
       <div class="profile-hero">
         <div class="profile-photo-shell">
           <div class="profile-avatar" id="profileAvatar">U</div>
+          <label class="profile-photo-upload" for="profilePhotoFile" aria-label="ປ່ຽນຮູບໂປຣໄຟລ໌" title="ປ່ຽນຮູບໂປຣໄຟລ໌">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+          </label>
         </div>
-        <label class="profile-photo-upload" for="profilePhotoFile">📷 ປ່ຽນຮູບໂປຣໄຟລ໌</label>
         <input id="profilePhotoFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadProfilePhoto(this.files&&this.files[0])">
         <h2 id="profileName">-</h2>
         <p class="profile-email" id="profileEmail">-</p>
@@ -8068,7 +8054,13 @@ class="modal-body">
         <div><span>Email</span><b id="profileEmailInfo">-</b></div>
       </div>
 
-      <form id="profileEditForm" class="profile-edit-form" onsubmit="saveProfileChanges(event)"><h3>ແກ້ໄຂຂໍ້ມູນບັນຊີ</h3><label>ຊື່ຜູ້ໃຊ້<input id="profileEditName" maxlength="80" required></label><label>Email<input id="profileEditEmail" type="email" maxlength="180" required></label><button type="submit" class="profile-save-button">ບັນທຶກການແກ້ໄຂ</button></form><button id="profileAdminButton" class="profile-admin-button" type="button" onclick="closeProfile();openProductImageAdmin()" hidden>ເຂົ້າຫຼັງບ້ານ Admin</button><button class="profile-logout-button" type="button" onclick="logoutAccount()">ອອກຈາກລະບົບ</button>
+      <form id="profileEditForm" class="profile-edit-form" onsubmit="saveProfileChanges(event)"><h3>ແກ້ໄຂຂໍ້ມູນບັນຊີ</h3><label>ຊື່ຜູ້ໃຊ້<input id="profileEditName" maxlength="80" required></label><label>Email<input id="profileEditEmail" type="email" maxlength="180" required></label><button type="submit" class="profile-save-button">ບັນທຶກການແກ້ໄຂ</button></form><form id="profilePasswordForm" class="profile-password-form" onsubmit="changeProfilePassword(event)">
+ <h3>ປ່ຽນລະຫັດຜ່ານ</h3>
+ <label>ລະຫັດຜ່ານປັດຈຸບັນ<input id="profileCurrentPassword" type="password" autocomplete="current-password" required></label>
+ <label>ລະຫັດຜ່ານໃໝ່<input id="profileNewPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+ <label>ຢືນຢັນລະຫັດຜ່ານໃໝ່<input id="profileConfirmPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+ <button type="submit">ບັນທຶກລະຫັດຜ່ານ</button>
+</form><button id="profileAdminButton" class="profile-admin-button" type="button" onclick="closeProfile();openProductImageAdmin()" hidden>ເຂົ້າຫຼັງບ້ານ Admin</button><button class="profile-logout-button" type="button" onclick="logoutAccount()">ອອກຈາກລະບົບ</button>
     </div>
   </div>
 </div>
@@ -8391,25 +8383,30 @@ const PAYMENT_QR = {
 
  // Indochina Bank — QR ໃໝ່ສຳລັບການສັ່ງຊື້ສິນຄ້າ
  IBCOOL:
- "https://i.ibb.co/HT6pVkDY/Whats-App-Image-2026-10-11-at-22-52-37.jpg",
-
- // U-MONEY — QR ໃໝ່ສຳລັບການສັ່ງຊື້ສິນຄ້າ
- UMONEY:
- "https://i.ibb.co/21SNSTR5/Whats-App-Image-2026-10-11-at-22-52-37.jpg"
-
-};
+ "https://i.ibb.co/HT6pVkDY/Whats-App-Image-2026-10-11-at-22-52-37.jpg",};
 
 const PAYMENT_ICON = {
 
  IBCOOL:
- "https://i.ibb.co/RXFzRyg/f2d469ac-d381-4058-817c-5bc94d2c34f2.jpg",
-
- UMONEY:
- "https://i.ibb.co/k2mVSCjD/79184134-4e26-4e71-8729-523478e32831.jpg"
+ "https://cdn.aptoide.com/imgs/f/b/2/fb20e6d13a2fcac7b1f38e76f87ee2ae_icon.png",
+ BCEL_ONE:
+ "https://www.bcel.com.la/bcel/resources/imgs/logobcel.png"
 
 };
 
-let selectedPayment="IBCOOL";
+const PAYMENT_BANKS={IBCOOL:{id:"IBCOOL",name:"IB COOL",fullName:"Indochina Bank",qr:PAYMENT_QR.IBCOOL,logo:PAYMENT_ICON.IBCOOL},BCEL_ONE:{id:"BCEL_ONE",name:"BCEL ONE",fullName:"Banque Pour Le Commerce Exterieur Lao Public",qr:"",logo:PAYMENT_ICON.BCEL_ONE}};
+let selectedPayment="IBCOOL",pendingPaymentProductId=null;
+function renderPaymentBankChoices(){
+ const box=document.getElementById("paymentBankChoices");if(!box)return;
+ box.innerHTML=Object.values(PAYMENT_BANKS).map(bank=>`<button type="button" class="payment-bank-option ${selectedPayment===bank.id?"active":""}" onclick="selectPaymentBank('${bank.id}')">
+ <span class="payment-bank-logo-wrap"><img class="payment-bank-logo" src="${bank.logo}" alt="${bank.name} logo" referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.classList.add('logo-fallback')"><span class="payment-bank-logo-fallback">${bank.id==="BCEL_ONE"?"BCEL":"IB"}</span></span>
+ <span class="payment-bank-copy"><b>${bank.name}</b><small>${bank.fullName}</small></span><span class="payment-bank-check">✓</span></button>`).join("");
+}
+function selectPaymentBank(id){if(!PAYMENT_BANKS[id])return;selectedPayment=id;renderPaymentBankChoices();}
+function closeBankSelection(){document.getElementById("paymentBankModal")?.classList.remove("show");pendingPaymentProductId=null;}
+function closeBankSelectionOutside(event){if(event.target.id==="paymentBankModal")closeBankSelection();}
+function continueToBankPayment(){if(!pendingPaymentProductId)return;const id=pendingPaymentProductId;document.getElementById("paymentBankModal").classList.remove("show");renderPayment(id);document.getElementById("paymentModal").classList.add("show");pendingPaymentProductId=null;}
+function copyBcelAccount(){const number="8888 8880 158983";if(navigator.clipboard?.writeText){navigator.clipboard.writeText(number).then(()=>showAuthNotice("ຄັດລອກເລກບັນຊີແລ້ວ","success")).catch(()=>showAuthNotice("ບໍ່ສາມາດຄັດລອກໄດ້","error"));}else{const el=document.createElement("textarea");el.value=number;document.body.appendChild(el);el.select();try{document.execCommand("copy");showAuthNotice("ຄັດລອກເລກບັນຊີແລ້ວ","success");}catch(e){showAuthNotice(number,"info");}el.remove();}}
 
 /* =========================
    20-MINUTE QR PAYMENT SESSION
@@ -8640,7 +8637,7 @@ function createCard(product){
   const idText=String(product.id).padStart(4,"0");
   const codePackages=product.productType==="code" && Array.isArray(product.packageOptions) ? product.packageOptions.filter(x=>Number.isFinite(Number(x.price)) && Number(x.price)>=0) : [];
   const startingPrice=codePackages.length ? Math.min(...codePackages.map(x=>Number(x.price))) : product.price;
-  const priceText=startingPrice!=null ? (codePackages.length ? "ເລີ່ມຕົ້ນ "+formatPrice(startingPrice) : formatPrice(startingPrice)) : "ສອບຖາມລາຄາ";
+  const originalStartingPrice=Number(product.originalPrice||0); const hasDiscount=originalStartingPrice>Number(startingPrice||0) && Number(startingPrice||0)>=0; const priceText=startingPrice!=null ? (hasDiscount ? `<span class="x3d-sale-price"><s>${formatPrice(originalStartingPrice)}</s><strong>${codePackages.length?"ເລີ່ມຕົ້ນ ":""}${formatPrice(startingPrice)}</strong><span class="x3d-discount-tag">SALE</span></span>` : (codePackages.length ? "ເລີ່ມຕົ້ນ "+formatPrice(startingPrice) : formatPrice(startingPrice))) : "ສອບຖາມລາຄາ";
 
   card.innerHTML=`
     <div class="product-image premium-product-image">
@@ -9267,7 +9264,7 @@ function openDetail(id){
           ${helperProduct ? "" : `<div class="detail-price-summary" aria-live="polite">
             <span class="detail-price-summary-label">ລາຄາລວມທັງໝົດ</span>
             ${available
-              ? `<strong class="detail-price" id="detailTotalPrice">${product.price!=null ? formatPrice(Number(product.price) * window.detailSelectedQty) : "ສອບຖາມລາຄາ"}</strong>`
+              ? `${Number(product.originalPrice||0)>Number(product.price||0)?`<div class="x3d-detail-original-price">ລາຄາເກົ່າ: ${formatPrice(Number(product.originalPrice)*window.detailSelectedQty)}</div>`:""}<strong class="detail-price" id="detailTotalPrice">${product.price!=null ? formatPrice(Number(product.price) * window.detailSelectedQty) : "ສອບຖາມລາຄາ"}</strong>`
               : `<strong class="detail-price detail-price-sold" id="detailTotalPrice">${product.price!=null ? formatPrice(product.price) : "ສິນຄ້າຂາຍແລ້ວ"}</strong>`}
           </div>`}
 
@@ -9364,6 +9361,8 @@ function changeDetailQuantity(delta){
    if(isHelper) updateHelperPackageSummary();
    else if(product.price!=null) totalPrice.textContent=formatPrice(Number(product.price)*window.detailSelectedQty);
  }
+ const oldPrice=document.querySelector(".x3d-detail-original-price");
+ if(oldPrice&&product.originalPrice)oldPrice.textContent="ລາຄາເກົ່າ: "+formatPrice(Number(product.originalPrice)*window.detailSelectedQty);
  if(minus)minus.disabled=window.detailSelectedQty<=1;
  if(plus)plus.disabled=window.detailSelectedQty>=max;
 }
@@ -9498,90 +9497,46 @@ async function savePurchaseQr(url, bankName){
 }
 
 function renderPayment(id){
-
  const product=products.find(p=>String(p.id)===String(id));
  if(!product)return;
-
- currentPaymentProductId=id;
- resetPaymentGate();
- selectedPayment="IBCOOL";
-
- const bankName="IB COOL";
- const qr="https://i.ibb.co/sdJH9Gzn/Whats-App-Image-2026-12-02-at-20-32-22.jpg";
+ currentPaymentProductId=id; resetPaymentGate();
+ const bank=PAYMENT_BANKS[selectedPayment]||PAYMENT_BANKS.IBCOOL;
  const purchaseQty=Math.max(1,Math.floor(Number(window.currentPurchaseQty||1)));
  const unitPrice=Number(window.currentPurchaseUnitPrice ?? product.price)||0;
  const totalPrice=unitPrice*purchaseQty;
+ window.x3dCouponState={code:"",discountAmount:0,subtotal:totalPrice,total:totalPrice,productId:String(product.id)};
  const productId=JSON.stringify(String(product.id)).replace(/'/g,"\\u0027");
-
+ const isBcel=selectedPayment==="BCEL_ONE";
+ const paymentVisual=isBcel
+  ? `<div class="bcel-account-panel"><div class="bcel-account-bank">ທະນາຄານການຄ້າຕ່າງປະເທດລາວ (BCEL)</div><div class="bcel-account-label">ເລກບັນຊີຮັບເງິນ</div><div class="bcel-account-number" id="bcelAccountNumber">8888 8880 158983</div><button type="button" class="copy-account-btn" onclick="copyBcelAccount()">ຄັດລອກເລກບັນຊີ</button><div class="bcel-account-label">ຈຳນວນເງິນທີ່ຕ້ອງໂອນ</div><div class="bcel-account-amount" id="paymentDueAmount">${formatPrice(totalPrice)}</div></div>`
+  : `<div class="x3d-qr-payment-card"><div class="x3d-qr-frame"><div id="paymentQrArea" class="qr-box x3d-qr-box"><img src="${bank.qr}" alt="QR ຊຳລະເງິນ ${bank.name}" onerror="this.closest('.x3d-qr-frame').classList.add('qr-load-error')"><div class="x3d-qr-scan-line" aria-hidden="true"></div></div></div><div class="x3d-qr-bank-name">${bank.name}</div><div class="x3d-qr-amount-label">ຍອດເງິນທີ່ຕ້ອງຊຳລະ</div><div class="x3d-qr-amount" id="paymentDueAmount">${formatPrice(totalPrice)}</div></div>`;
  document.getElementById("paymentContent").innerHTML=`
-  <div class="payment-box x3d-qr-payment">
+ <div class="payment-box x3d-qr-payment"><div class="x3d-qr-heading"><span class="x3d-qr-heading-icon" aria-hidden="true">⌁</span><h3>ຊຳລະຜ່ານ ${bank.name}</h3><p>${isBcel?"ໂອນເງິນໄປຫາເລກບັນຊີ BCEL ONE ຕາມຈຳນວນທີ່ລະບຸ":"ກະລຸນາສະແກນ QR ແລະໂອນເງິນຕາມຍອດທີ່ສະແດງ"}</p></div>
+ ${paymentVisual}
+ ${String(product.productType||"game_id")!=="code"?`<div class="x3d-customer-coupon"><label for="x3dCustomerCouponCode">ໂຄ້ດສ່ວນຫຼຸດ</label><div class="x3d-customer-coupon-row"><input id="x3dCustomerCouponCode" type="text" maxlength="40" autocomplete="off" placeholder="ໃສ່ Coupon Code"><button type="button" id="x3dApplyCouponButton" onclick="applyX3DCustomerCoupon()">ໃຊ້ໂຄ້ດ</button></div><div id="x3dCustomerCouponMessage" role="status"></div><div id="x3dCustomerCouponSummary" hidden></div></div>`:""}
+ ${!isBcel?`<div class="x3d-qr-instruction">ກະລຸນາໂອນເງິນໃຫ້ຄົບຕາມຍອດຂ້າງເທິງ<span>ຫຼັງຈາກໂອນສຳເລັດ ໃຫ້ອັບໂຫຼດຮູບສະລິບດ້ານລຸ່ມ</span></div><button type="button" class="payment-qr-save-button x3d-qr-save" onclick="savePurchaseQr('${bank.qr}','${bank.name}')">⬇ ບັນທຶກ QR Code</button>`:""}
+ <div class="slip-upload-box x3d-slip-upload-box"><div class="slip-upload-title"><span class="x3d-slip-upload-symbol" aria-hidden="true">↥</span> ອັບໂຫຼດສະລິບການໂອນ</div><label class="slip-upload-label x3d-slip-upload-label" for="paymentSlipFile"><span class="slip-upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg></span><span>ແຕະເພື່ອແນບສະລິບການໂອນ</span><small>ຮອງຮັບ JPG, PNG ແລະ WEBP</small></label><input id="paymentSlipFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewPaymentSlip(event)"><div id="paymentSlipPreview" class="slip-preview"></div></div>
+ <label class="payment-confirm-row x3d-payment-confirm"><input id="paymentConfirmCheck" type="checkbox" onchange="updatePaymentSendButton()"><div class="payment-confirm-label"><b>ຂ້ອຍໄດ້ໂອນເງິນແລ້ວ ແລະຢືນຢັນສະລິບ</b><span>ກະລຸນາສົ່ງສະລິບທີ່ຖືກຕ້ອງເທົ່ານັ້ນ</span></div></label>
+ <button id="paymentSendButton" class="payment-send-button x3d-payment-submit" type="button" onclick='submitOrderWithSlip(${productId})' disabled>ຢືນຢັນການຊຳລະເງິນ</button><div id="paymentViolationAlert" class="violation-alert">${icon("warning","sm")}<span>ກະລຸນາແນບສະລິບ ແລະຢືນຢັນການຊຳລະກ່ອນ</span></div><div class="payment-warning-small">⚠ ຫ້າມອັບໂຫຼດສະລິບປອມ</div></div>`;
+}
 
-   <div class="x3d-qr-heading">
-    <span class="x3d-qr-heading-icon" aria-hidden="true">⌁</span>
-    <h3>ສະແກນເພື່ອໂອນເງິນ</h3>
-    <p>ກະລຸນາສະແກນ QR ແລະໂອນເງິນຕາມຍອດທີ່ສະແດງ</p>
-   </div>
-
-   <div class="x3d-qr-payment-card">
-    <div class="x3d-qr-frame">
-     <div id="paymentQrArea" class="qr-box x3d-qr-box">
-      <img src="${qr}" alt="QR ຊຳລະເງິນ ${bankName}" onerror="this.closest('.x3d-qr-frame').classList.add('qr-load-error')">
-      <div class="x3d-qr-scan-line" aria-hidden="true"></div>
-     </div>
-    </div>
-    <div class="x3d-qr-bank-name">IB COOL</div>
-    <div class="x3d-qr-amount-label">ຍອດເງິນທີ່ຕ້ອງຊຳລະ</div>
-    <div class="x3d-qr-amount">${formatPrice(totalPrice)}</div>
-   </div>
-
-   <div class="x3d-qr-instruction">
-    ກະລຸນາໂອນເງິນໃຫ້ຄົບຕາມຍອດຂ້າງເທິງ
-    <span>ຫຼັງຈາກໂອນສຳເລັດ ໃຫ້ອັບໂຫຼດຮູບສະລິບດ້ານລຸ່ມ</span>
-   </div>
-
-   <button type="button" class="payment-qr-save-button x3d-qr-save" onclick="savePurchaseQr('${qr}','${bankName}')">
-    ⬇ ບັນທຶກ QR Code
-   </button>
-
-   <div class="slip-upload-box x3d-slip-upload-box">
-    <div class="slip-upload-title">
-     <span class="x3d-slip-upload-symbol" aria-hidden="true">↥</span>
-     ອັບໂຫຼດສະລິບການໂອນ
-    </div>
-    <label class="slip-upload-label x3d-slip-upload-label" for="paymentSlipFile">
-     <span class="slip-upload-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-       <path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/>
-      </svg>
-     </span>
-     <span>ແຕະເພື່ອແນບສະລິບການໂອນ</span>
-     <small>ຮອງຮັບ JPG, PNG ແລະ WEBP</small>
-    </label>
-    <input id="paymentSlipFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewPaymentSlip(event)">
-    <div id="paymentSlipPreview" class="slip-preview"></div>
-   </div>
-
-   <label class="payment-confirm-row x3d-payment-confirm">
-    <input id="paymentConfirmCheck" type="checkbox" onchange="updatePaymentSendButton()">
-    <div class="payment-confirm-label">
-     <b>ຂ້ອຍໄດ້ໂອນເງິນແລ້ວ ແລະຢືນຢັນສະລິບ</b>
-     <span>ກະລຸນາສົ່ງສະລິບທີ່ຖືກຕ້ອງເທົ່ານັ້ນ</span>
-    </div>
-   </label>
-
-   <button id="paymentSendButton" class="payment-send-button x3d-payment-submit" type="button"
-    onclick='submitOrderWithSlip(${productId})' disabled>
-    ຢືນຢັນການຊຳລະເງິນ
-   </button>
-
-   <div id="paymentViolationAlert" class="violation-alert">
-    ${icon("warning","sm")}
-    <span>ກະລຸນາແນບສະລິບ ແລະຢືນຢັນການຊຳລະກ່ອນ</span>
-   </div>
-
-   <div class="payment-warning-small">⚠ ຫ້າມອັບໂຫຼດສະລິບປອມ</div>
-  </div>
- `;
+async function applyX3DCustomerCoupon(){
+ const input=document.getElementById("x3dCustomerCouponCode"),msg=document.getElementById("x3dCustomerCouponMessage"),summary=document.getElementById("x3dCustomerCouponSummary"),btn=document.getElementById("x3dApplyCouponButton");
+ const user=getLoggedInUser(),product=products.find(p=>String(p.id)===String(currentPaymentProductId));
+ if(!user||!user.token){if(msg)msg.textContent="ກະລຸນາ Login ກ່ອນ.";return;}
+ if(!product||String(product.productType||"game_id")==="code"){if(msg)msg.textContent="ໂຄ້ດສ່ວນຫຼຸດໃຊ້ໄດ້ສະເພາະ Game ID.";return;}
+ const code=String(input&&input.value||"").trim().toUpperCase();if(!code){if(msg)msg.textContent="ກະລຸນາໃສ່ໂຄ້ດສ່ວນຫຼຸດ.";return;}
+ if(btn){btn.disabled=true;btn.textContent="ກຳລັງກວດ...";}
+ try{
+  const r=await apiRequest("couponValidate",{token:user.token,code:code,productId:String(product.id),quantity:Math.max(1,Number(window.currentPurchaseQty||1))},"POST");
+  if(!r||!r.success)throw new Error(r&&r.message||"ໂຄ້ດບໍ່ຖືກຕ້ອງ");
+  window.x3dCouponState={code:r.code,discountAmount:Number(r.discountAmount)||0,subtotal:Number(r.subtotal)||0,total:Number(r.total)||0,productId:String(product.id)};
+  const due=document.getElementById("paymentDueAmount");if(due)due.textContent=formatPrice(r.total);
+  if(msg)msg.textContent="✓ ໃຊ້ໂຄ້ດສຳເລັດ";
+  if(summary){summary.hidden=false;summary.innerHTML='<div><span>ລາຄາເດີມ</span><b>'+formatPrice(r.subtotal)+'</b></div><div><span>ສ່ວນຫຼຸດ</span><b>− '+formatPrice(r.discountAmount)+'</b></div><div class="final"><span>ຍອດທີ່ຕ້ອງໂອນ</span><b>'+formatPrice(r.total)+'</b></div>';}
+  if(input)input.readOnly=true;if(btn){btn.disabled=true;btn.textContent="ນຳໃຊ້ແລ້ວ";}
+ }catch(e){window.x3dCouponState={code:"",discountAmount:0,subtotal:0,total:0,productId:String(product.id)};if(msg)msg.textContent=e.message||"ໂຄ້ດບໍ່ສຳເລັດ";}
+ finally{if(btn&&!window.x3dCouponState.code){btn.disabled=false;btn.textContent="ໃຊ້ໂຄ້ດ";}}
 }
 
 function updatePaymentSendButton(){
@@ -9692,14 +9647,12 @@ function openPayment(id){
   alert("ຂໍອະໄພ ສະຕ້ອກຂອງແພັກເກັດນີ້ບໍ່ພໍສຳລັບຈຳນວນທີ່ເລືອກ.");
   return;
  }
-  createQrSession(id,false); // keep backend order/session compatibility; no visible countdown
+  createQrSession(id,false);
   selectedPayment="IBCOOL";
-  renderPayment(id);
-closeDetail();
-
- document
- .getElementById("paymentModal")
- .classList.add("show");
+  pendingPaymentProductId=String(id);
+  renderPaymentBankChoices();
+  closeDetail();
+  document.getElementById("paymentBankModal").classList.add("show");
 
 }
 
@@ -9854,7 +9807,7 @@ if(!checkbox || !checkbox.checked){
 
  try{
   const slipBase64=await fileToDataURL(file);
-  const bankName=selectedPayment==="UMONEY"?"U-MONEY":"IB COOL";
+  const bankName=(PAYMENT_BANKS[selectedPayment]||PAYMENT_BANKS.IBCOOL).name;
 
   const result = await apiRequest("createOrder",{
    token:String(user.token || ""),
@@ -9867,7 +9820,8 @@ if(!checkbox || !checkbox.checked){
    slipName:file.name||"slip.jpg",
    slipMimeType:file.type||"image/jpeg",
    slipBase64:slipBase64,
-   paymentMethod:bankName
+   paymentMethod:bankName,
+   discountCode:String(window.x3dCouponState&&window.x3dCouponState.productId===String(product.id)?window.x3dCouponState.code||"":"")
   },"POST");
 
   // ບັນທຶກ Order ໄວ້ໃນ browser ຂອງບັນຊີນີ້ກ່ອນ ເພື່ອໃຫ້ History ຍັງເຫັນໄດ້
@@ -9881,7 +9835,8 @@ if(!checkbox || !checkbox.checked){
       productId:String(product.id), product:String(product.name||""), productName:String(product.name||""), qty:purchaseQty,
       packageName:String(window.currentPurchasePackageName||""),
       unitPrice:Number(window.currentPurchaseUnitPrice ?? product.price)||0,
-      price:(Number(window.currentPurchaseUnitPrice ?? product.price)||0)*purchaseQty, payment:bankName,
+      price:Number(result.price ?? ((Number(window.currentPurchaseUnitPrice ?? product.price)||0)*purchaseQty)), payment:bankName,
+      subtotal:Number(result.subtotal||0),discountCode:String(result.discountCode||""),discountAmount:Number(result.discountAmount||0),
       date:new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Vientiane"}).format(new Date()),
       time:new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Vientiane",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date()),
       slipName:file.name||"slip.jpg",
@@ -10696,6 +10651,9 @@ async function loadProductsFromAPI(){
           const parsed=typeof raw==="number"?raw:Number(String(raw).replace(/[,\sກີບ]/g,""));
           return Number.isFinite(parsed)&&parsed>=0?parsed:0;
         })(),
+        originalPrice:(function(){const n=Number(item.originalPrice??item.price??0);return Number.isFinite(n)&&n>=0?n:0;})(),
+        discountType:String(item.discountType||"none"),
+        discountValue:Number(item.discountValue||0),
         stock:Number(item.stock || 0) > 0,
         stockQty:Number(item.stock || 0),
         soldCount:Number(item.soldCount || 0),
@@ -11254,8 +11212,10 @@ async function openProfile(){
   document.getElementById("profileEmailInfo").textContent=email;
   document.getElementById("profileEditName").value=name;
   document.getElementById("profileEditEmail").value=email;
-  const isAdmin=String(user.role||"").toLowerCase()!=="user";
+  const profileRole=String(user.role||"user").toLowerCase();
+  const isAdmin=profileRole!=="user" && profileRole.length>0;
   document.getElementById("profileEditForm").hidden=isAdmin;
+  document.getElementById("profilePasswordForm").hidden=isAdmin;
   document.getElementById("profileAdminButton").hidden=!isAdmin;
   document.getElementById("profileModal").classList.add("show");
 }
@@ -11269,6 +11229,22 @@ async function saveProfileChanges(event){
  }catch(error){showAuthNotice(error.message||"ອັບເດດບໍ່ສຳເລັດ","error");}
 }
 
+async function changeProfilePassword(event){
+ if(event)event.preventDefault();
+ const user=getLoggedInUser(),current=document.getElementById("profileCurrentPassword"),next=document.getElementById("profileNewPassword"),confirm=document.getElementById("profileConfirmPassword");
+ if(!user||!user.token)return showAuthNotice("ກະລຸນາ Login ໃໝ່","error");
+ if(!current.value.trim()){showAuthNotice("ກະລຸນາໃສ່ລະຫັດຜ່ານປັດຈຸບັນກ່ອນ","error");current.focus();return;}
+ if(next.value.length<8){showAuthNotice("ລະຫັດຜ່ານໃໝ່ຕ້ອງມີຢ່າງໜ້ອຍ 8 ຕົວ","error");next.focus();return;}
+ if(next.value!==confirm.value){showAuthNotice("ລະຫັດຜ່ານໃໝ່ບໍ່ກົງກັນ","error");confirm.focus();return;}
+ if(current.value===next.value){showAuthNotice("ລະຫັດໃໝ່ຕ້ອງບໍ່ຊ້ຳກັບລະຫັດເກົ່າ","error");next.focus();return;}
+ const button=document.querySelector("#profilePasswordForm button[type=submit]");
+ try{if(button){button.disabled=true;button.textContent="ກຳລັງບັນທຶກ...";}
+  const result=await apiRequest("changePassword",{token:user.token,currentPassword:current.value,newPassword:next.value},"POST");
+  if(!result||!result.success)throw new Error(result?.message||"ປ່ຽນລະຫັດບໍ່ສຳເລັດ");
+  document.getElementById("profilePasswordForm").reset();showAuthNotice("ປ່ຽນລະຫັດຜ່ານສຳເລັດ","success");
+ }catch(error){showAuthNotice(error.message||"ປ່ຽນລະຫັດບໍ່ສຳເລັດ","error");}
+ finally{if(button){button.disabled=false;button.textContent="ບັນທຶກລະຫັດຜ່ານ";}}
+}
 function closeProfile(){
   const modal=document.getElementById("profileModal");
   if(modal) modal.classList.remove("show");
@@ -11437,7 +11413,7 @@ function renderGmailPayment(){
 function sendGmailWhatsApp(){
   if(!selectedGmailPackage)return;
 
-  const bankName=selectedGmailPayment==="UMONEY"?"U-MONEY":"IB COOL";
+  const bankName="IB COOL";
 
   const message =
 `ສະບາຍດີ LAO GAMING PRO X3D
@@ -14271,6 +14247,7 @@ function x2OpenTopup(){
    <button type="button" class="active" data-admin-tab="dashboard" onclick="switchX3DAdminTab('dashboard',this)">ສະຖິຕິຮ້ານ</button>
    <button type="button" data-admin-tab="products" onclick="switchX3DAdminTab('products',this)">ຈັດການສິນຄ້າ</button>
    <button type="button" data-admin-tab="categories" onclick="switchX3DAdminTab('categories',this)">ຈັດການໝວດໝູ່</button>
+   <button type="button" data-admin-tab="coupons" onclick="switchX3DAdminTab('coupons',this)">ສ່ວນຫຼຸດ / Coupon</button>
    <button type="button" data-admin-tab="orders" onclick="switchX3DAdminTab('orders',this)">ຄຳສັ່ງຊື້ <span id="x3dAdminPendingCount">0</span></button>
   </nav>
   <section id="x3dAdminDashboardSection">
@@ -14310,7 +14287,12 @@ function x2OpenTopup(){
     <div class="admin-category-quick-create"><label for="adminNewCategoryName">ສ້າງໝວດໝູ່ໃໝ່</label><div class="admin-category-quick-row"><input id="adminNewCategoryName" type="text" maxlength="100" placeholder="ພິມຊື່ໝວດໝູ່ໃໝ່"><button type="button" id="adminCreateCategoryButton" class="product-image-admin-secondary" onclick="createAdminCategoryFromProduct()">＋ ສ້າງໝວດໝູ່</button></div><small>ສ້າງແລ້ວລະບົບຈະເລືອກໝວດໝູ່ນັ້ນໃຫ້ອັດຕະໂນມັດ</small></div>
     <input id="adminGameName" type="hidden" value="Free Fire">
     <label class="admin-wide">ຊື່ສິນຄ້າ<input id="adminProductName" type="text" maxlength="120" placeholder="ຕົວຢ່າງ: ໂຄ້ດເຕີມເກມ / ID Free Fire"></label>
-    <label>ລາຄາໜ້າສິນຄ້າ / ລາຄາເລີ່ມຕົ້ນ (ກີບ)<input id="adminProductPrice" type="number" min="0" step="1000" inputmode="numeric" placeholder="199000" required></label>
+    <label>ລາຄາໜ້າສິນຄ້າ / ລາຄາເລີ່ມຕົ້ນ (ກີບ)<input id="adminProductPrice" type="number" min="0" step="1000" inputmode="numeric" oninput="previewAdminProductDiscount()" placeholder="199000" required></label>
+    <div class="admin-wide x3d-product-discount-fields">
+      <label>ປະເພດສ່ວນຫຼຸດ<select id="adminProductDiscountType" onchange="previewAdminProductDiscount()"><option value="none">ບໍ່ມີສ່ວນຫຼຸດ</option><option value="fixed">ຫຼຸດເປັນຈຳນວນເງິນ (ກີບ)</option><option value="percent">ຫຼຸດເປັນເປີເຊັນ (%)</option></select></label>
+      <label>ມູນຄ່າສ່ວນຫຼຸດ<input id="adminProductDiscountValue" type="number" min="0" step="1" value="0" placeholder="50000" oninput="previewAdminProductDiscount()"></label>
+      <div id="adminProductDiscountPreview" class="x3d-product-discount-preview">ລາຄາຫຼັງຫຼຸດຈະສະແດງຢູ່ໜ້າສິນຄ້າອັດຕະໂນມັດ</div>
+    </div>
     <label>ສະຖານະສິນຄ້າ<select id="adminProductStatus"><option value="available">Ready for Sale</option><option value="paused">Under Maintenance &amp; Update</option><option value="sold">Out of Stock</option><option value="installment">Installment</option></select></label>
     <label class="admin-wide">ຂໍ້ຄວາມປ້າຍສິນຄ້າຜ່ອນໄດ້<input id="adminInstallmentLabel" type="text" maxlength="80" placeholder="ຕົວຢ່າງ: ຜ່ອນໄດ້ / ຈ່າຍກ່ອນ 50%"></label>
     <label class="admin-wide">ລາຍລະອຽດສິນຄ້າ<textarea id="adminProductDescription" rows="4" maxlength="1000" placeholder="ໃສ່ລາຍລະອຽດສິນຄ້າ..."></textarea></label>
@@ -14366,6 +14348,24 @@ function x2OpenTopup(){
   <div class="x3d-category-form-actions"><button type="button" class="product-image-admin-primary" id="x3dAdminCategorySaveButton" onclick="saveAdminCategory()">ບັນທຶກໝວດໝູ່</button><button type="button" class="product-image-admin-secondary" onclick="resetAdminCategoryForm()">ລ້າງຟອມ</button></div>
  </div>
  <div id="x3dAdminCategoryList" class="x3d-admin-category-list"></div><p id="x3dAdminCategoryStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="x3dAdminCouponsSection" hidden>
+ <div class="x3d-admin-orders-head"><div><h3>ຈັດການໂຄ້ດສ່ວນຫຼຸດ</h3><p>ສ້າງໂຄ້ດອັດຕະໂນມັດ · 1 ໂຄ້ດ / 1 ຄົນ / ໃຊ້ໄດ້ຄັ້ງດຽວ · ສະເພາະ Game ID</p></div><button type="button" class="x3d-admin-refresh" onclick="refreshX3DCoupons()">↻ ໂຫຼດໃໝ່</button></div>
+ <div class="x3d-coupon-create-card">
+  <div class="x3d-coupon-create-title"><span>✦</span><div><b>ສ້າງ Coupon ໃໝ່</b><small>ໂຄ້ດທຸກອັນຈະຜູກກັບ Game ID ທີ່ເລືອກ ແລະຖືກປິດທັນທີເມື່ອນຳໃຊ້ສຳເລັດ</small></div></div>
+  <div class="x3d-coupon-form-grid">
+   <label>ສິນຄ້າ Game ID<select id="x3dCouponProduct"><option value="">ກຳລັງໂຫຼດສິນຄ້າ...</option></select></label>
+   <label>ປະເພດສ່ວນຫຼຸດ<select id="x3dCouponType"><option value="fixed">ຫຼຸດເປັນຈຳນວນເງິນ (ກີບ)</option><option value="percent">ຫຼຸດເປັນເປີເຊັນ (%)</option></select></label>
+   <label>ມູນຄ່າສ່ວນຫຼຸດ<input id="x3dCouponValue" type="number" min="1" step="1" value="500000" placeholder="500000"></label>
+   <label>ຈຳນວນໂຄ້ດທີ່ຈະສ້າງ<input id="x3dCouponCount" type="number" min="1" max="100" step="1" value="1"></label>
+   <label>ວັນໝົດອາຍຸ (ບໍ່ບັງຄັບ)<input id="x3dCouponExpiry" type="date"></label>
+  </div>
+  <div class="x3d-coupon-example"><b>ຕົວຢ່າງ:</b> ສິນຄ້າ 5,000,000 ກີບ ຫຼຸດ 500,000 ກີບ = <strong>4,500,000 ກີບ</strong>. ໂຄ້ດແຕ່ລະອັນໃຊ້ໄດ້ຄົນດຽວ 1 ຄັ້ງ.</div>
+  <button type="button" class="product-image-admin-primary x3d-coupon-generate" id="x3dCouponGenerateButton" onclick="generateX3DCoupons()">✦ ສ້າງໂຄ້ດສ່ວນຫຼຸດອັດຕະໂນມັດ</button>
+  <p id="x3dCouponMessage" role="status" aria-live="polite"></p>
+ </div>
+ <div class="x3d-coupon-list-head"><h4>ໂຄ້ດທີ່ສ້າງແລ້ວ</h4><span>ສະແດງສະຖານະຈາກ Google Sheets</span></div>
+ <div id="x3dCouponList" class="x3d-coupon-list"><div class="x3d-admin-orders-empty">ກຳລັງໂຫຼດ...</div></div>
 </section>
 <section id="x3dAdminOrdersSection" hidden>
    <div class="x3d-admin-orders-head">
@@ -14673,8 +14673,8 @@ async function refreshAdminProducts(){
  catch(e){productImageAdminMessage(e.message||"ບໍ່ສາມາດໂຫຼດສິນຄ້າໄດ້",true);}
 }
 function toggleAdminStockFields(){const rawType=document.getElementById("adminProductType").value;const type=rawType==="helper_code"||rawType==="game_code"?"code":rawType;document.getElementById("adminCodeStockFields").hidden=type!=="code";document.getElementById("adminGameStockFields").hidden=type!=="game_id";const isNew=document.getElementById("productImageAdminProduct").value==="__new__";document.getElementById("adminStockEntryPanel").hidden=false;const stockBtn=document.getElementById("adminAddStockButton");if(stockBtn)stockBtn.hidden=isNew;const hint=document.querySelector("#adminStockEntryPanel .admin-product-stock-hint");}
-function resetAdminProductForm(){adminExistingGalleryUrls=[];adminNewGalleryFiles=[];const ids=["adminProductId","adminProductName","adminProductPrice","adminProductDescription","adminInstallmentLabel","adminStockCode","adminStockEmail","adminStockEmailKey","adminStockPassword","adminStockBackupCodes"];ids.forEach(id=>{const e=document.getElementById(id);if(e)e.value=""});document.getElementById("adminProductType").value="game_id";document.getElementById("adminGameName").value="Free Fire";if(document.getElementById("adminProductCategory")){const ff=x3dAdminCategories.find(c=>/free\\s*fire/i.test(c.name||""))||x3dAdminCategories.find(c=>c.active!==false);document.getElementById("adminProductCategory").value=ff?String(ff.categoryId):"";syncAdminProductCategory();}toggleAdminPackageOptions();document.getElementById("adminProductStatus").value="available";document.getElementById("adminInstallmentLabel").value="";document.getElementById("adminPackageOptions").value="";toggleAdminPackageOptions();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminCoverPreview").hidden=true;document.getElementById("adminGalleryPreview").replaceChildren();document.getElementById("adminCurrentImages").replaceChildren();document.getElementById("adminProductId").readOnly=false;document.getElementById("productImageAdminSave").textContent="＋ ບັນທຶກສິນຄ້າ";document.getElementById("adminStockEntryPanel").hidden=true;toggleAdminStockFields();}
-function loadSelectedProductImageFields(){const id=document.getElementById("productImageAdminProduct").value;if(id==="__new__"||!id){resetAdminProductForm();return;}const p=productImageAdminProducts.find(x=>String(x.productId||x.id)===String(id));if(!p)return;document.getElementById("adminProductId").value=p.productId||p.id;document.getElementById("adminProductId").readOnly=true;document.getElementById("adminProductType").value=p.productType!=="code"?"game_id":(p.codeKind==="helper"?"helper_code":"game_code");document.getElementById("adminGameName").value=(/phantom/i.test(String(p.name||p.productName||""))?"ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ":(p.gameName||"Free Fire"));if(document.getElementById("adminProductCategory")){const c=x3dAdminCategories.find(x=>String(x.categoryId)===String(p.categoryId||""))||x3dAdminCategories.find(x=>String(x.name||"").trim()===String(p.gameName||"").trim());document.getElementById("adminProductCategory").value=c?String(c.categoryId):"";}document.getElementById("adminProductName").value=p.name||"";document.getElementById("adminProductPrice").value=Number(p.price??p.Price??p.amount??p.Amount??p.unitPrice??0);document.getElementById("adminProductDescription").value=Array.isArray(p.description)?p.description.join("\n"):p.description||"";document.getElementById("adminProductStatus").value=p.status||"available";document.getElementById("adminInstallmentLabel").value=p.installmentLabel||"";document.getElementById("adminPackageOptions").value=formatAdminPackageOptions(p.packageOptions);toggleAdminPackageOptions();refreshAdminCodePackageSelect();renderAdminPackageStockSummary();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminStockCode").value="";document.getElementById("adminStockEmail").value="";document.getElementById("adminStockEmailKey").value="";document.getElementById("adminStockPassword").value="";document.getElementById("adminStockBackupCodes").value="";renderExistingGameAccounts(p);const cover=document.getElementById("adminCoverPreview");if(p.imageUrl){cover.src=p.imageUrl;cover.hidden=false;}else cover.hidden=true;adminExistingGalleryUrls=Array.isArray(p.galleryUrls)?p.galleryUrls.slice(0,20):[];adminNewGalleryFiles=[];renderAdminExistingGallery();renderAdminNewGalleryFiles();document.getElementById("productImageAdminSave").textContent="✓ ບັນທຶກການແກ້ໄຂ";document.getElementById("adminStockEntryPanel").hidden=false;toggleAdminStockFields();}
+function resetAdminProductForm(){adminExistingGalleryUrls=[];adminNewGalleryFiles=[];const ids=["adminProductId","adminProductName","adminProductPrice","adminProductDescription","adminInstallmentLabel","adminStockCode","adminStockEmail","adminStockEmailKey","adminStockPassword","adminStockBackupCodes"];ids.forEach(id=>{const e=document.getElementById(id);if(e)e.value=""});document.getElementById("adminProductType").value="game_id";document.getElementById("adminProductDiscountType").value="none";document.getElementById("adminProductDiscountValue").value="0";previewAdminProductDiscount();document.getElementById("adminGameName").value="Free Fire";if(document.getElementById("adminProductCategory")){const ff=x3dAdminCategories.find(c=>/free\\s*fire/i.test(c.name||""))||x3dAdminCategories.find(c=>c.active!==false);document.getElementById("adminProductCategory").value=ff?String(ff.categoryId):"";syncAdminProductCategory();}toggleAdminPackageOptions();document.getElementById("adminProductStatus").value="available";document.getElementById("adminInstallmentLabel").value="";document.getElementById("adminPackageOptions").value="";toggleAdminPackageOptions();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminCoverPreview").hidden=true;document.getElementById("adminGalleryPreview").replaceChildren();document.getElementById("adminCurrentImages").replaceChildren();document.getElementById("adminProductId").readOnly=false;document.getElementById("productImageAdminSave").textContent="＋ ບັນທຶກສິນຄ້າ";document.getElementById("adminStockEntryPanel").hidden=true;toggleAdminStockFields();}
+function loadSelectedProductImageFields(){const id=document.getElementById("productImageAdminProduct").value;if(id==="__new__"||!id){resetAdminProductForm();return;}const p=productImageAdminProducts.find(x=>String(x.productId||x.id)===String(id));if(!p)return;document.getElementById("adminProductId").value=p.productId||p.id;document.getElementById("adminProductId").readOnly=true;document.getElementById("adminProductType").value=p.productType!=="code"?"game_id":(p.codeKind==="helper"?"helper_code":"game_code");document.getElementById("adminGameName").value=(/phantom/i.test(String(p.name||p.productName||""))?"ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ":(p.gameName||"Free Fire"));if(document.getElementById("adminProductCategory")){const c=x3dAdminCategories.find(x=>String(x.categoryId)===String(p.categoryId||""))||x3dAdminCategories.find(x=>String(x.name||"").trim()===String(p.gameName||"").trim());document.getElementById("adminProductCategory").value=c?String(c.categoryId):"";}document.getElementById("adminProductName").value=p.name||"";document.getElementById("adminProductPrice").value=Number(p.price??p.Price??p.amount??p.Amount??p.unitPrice??0);document.getElementById("adminProductDiscountType").value=p.discountType||"none";document.getElementById("adminProductDiscountValue").value=Number(p.discountValue||0);previewAdminProductDiscount();document.getElementById("adminProductDescription").value=Array.isArray(p.description)?p.description.join("\n"):p.description||"";document.getElementById("adminProductStatus").value=p.status||"available";document.getElementById("adminInstallmentLabel").value=p.installmentLabel||"";document.getElementById("adminPackageOptions").value=formatAdminPackageOptions(p.packageOptions);toggleAdminPackageOptions();refreshAdminCodePackageSelect();renderAdminPackageStockSummary();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminStockCode").value="";document.getElementById("adminStockEmail").value="";document.getElementById("adminStockEmailKey").value="";document.getElementById("adminStockPassword").value="";document.getElementById("adminStockBackupCodes").value="";renderExistingGameAccounts(p);const cover=document.getElementById("adminCoverPreview");if(p.imageUrl){cover.src=p.imageUrl;cover.hidden=false;}else cover.hidden=true;adminExistingGalleryUrls=Array.isArray(p.galleryUrls)?p.galleryUrls.slice(0,20):[];adminNewGalleryFiles=[];renderAdminExistingGallery();renderAdminNewGalleryFiles();document.getElementById("productImageAdminSave").textContent="✓ ບັນທຶກການແກ້ໄຂ";document.getElementById("adminStockEntryPanel").hidden=false;toggleAdminStockFields();}
 
 function renderAdminExistingGallery(){
  const wrap=document.getElementById("adminCurrentImages");if(!wrap)return;wrap.replaceChildren();
@@ -14750,6 +14750,15 @@ function refreshAdminCodePackageSelect(){
  if(current&&Array.from(sel.options).some(o=>o.value===current))sel.value=current;
  renderAdminPackageStockSummary();
 }
+function previewAdminProductDiscount(){
+ const price=Number(document.getElementById("adminProductPrice")?.value||0);
+ const type=document.getElementById("adminProductDiscountType")?.value||"none";
+ const value=Math.max(0,Number(document.getElementById("adminProductDiscountValue")?.value||0));
+ const off=type==="percent"?price*Math.min(100,value)/100:(type==="fixed"?Math.min(price,value):0);
+ const final=Math.max(0,Math.round(price-off));
+ const el=document.getElementById("adminProductDiscountPreview");
+ if(el)el.textContent=type==="none"||value<=0?"ບໍ່ໄດ້ເປີດສ່ວນຫຼຸດ · ລາຄາ "+price.toLocaleString("en-US")+" ກີບ":"ລາຄາເດີມ "+price.toLocaleString("en-US")+" ກີບ → ລາຄາຫຼັງຫຼຸດ "+final.toLocaleString("en-US")+" ກີບ";
+}
 async function saveAdminProduct(){
  const btn=document.getElementById("productImageAdminSave");
  const select=document.getElementById("productImageAdminProduct");
@@ -14793,7 +14802,7 @@ async function saveAdminProduct(){
   if(isHelperCodeProduct(gameName,document.getElementById("adminProductType").value) && !packageOptions.length) throw new Error("ກະລຸນາກຳນົດແພັກເກັດ ແລະລາຄາແຕ່ລະໄລຍະກ່ອນ");
   const displayPrice=packageOptions.length?Math.min(...packageOptions.map(x=>Number(x.price)||0)):price;
   document.getElementById("adminProductPrice").value=displayPrice;
-  const payload={token:productImageAdminToken,productId,name,price:displayPrice,description,installmentLabel,gameName,categoryId,status,productType,codeKind,packageOptions};
+  const payload={token:productImageAdminToken,productId,name,price:displayPrice,description,installmentLabel,gameName,categoryId,status,productType,codeKind,packageOptions,discountType:document.getElementById("adminProductDiscountType").value,discountValue:Number(document.getElementById("adminProductDiscountValue").value||0)};
   if(editing){
    // Backend now saves product fields and image URLs in one Sheets update/API call.
    if(coverFile)payload.imageUrl=imageUrl;
@@ -15087,7 +15096,9 @@ function switchX3DAdminTab(tab, button){
   const products = document.getElementById("x3dAdminProductsSection");
   const orders = document.getElementById("x3dAdminOrdersSection");
   const categories = document.getElementById("x3dAdminCategoriesSection");
+  const coupons = document.getElementById("x3dAdminCouponsSection");
   if(categories) categories.hidden = tab !== "categories";
+  if(coupons) coupons.hidden = tab !== "coupons";
   if(dashboard) dashboard.hidden = tab !== "dashboard";
   if(products) products.hidden = tab !== "products";
   if(orders) orders.hidden = tab !== "orders";
@@ -15104,6 +15115,12 @@ function switchX3DAdminTab(tab, button){
     if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · CATEGORY MANAGEMENT";
     if(mark) mark.innerHTML = icon("layout-grid","lg");
     loadAdminCategories();
+  }else if(tab === "coupons"){
+    if(title) title.textContent = "ຈັດການໂຄ້ດສ່ວນຫຼຸດ";
+    if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · SINGLE-USE COUPONS";
+    if(mark) mark.innerHTML = icon("ticket-percent","lg");
+    loadX3DCouponProducts();
+    refreshX3DCoupons();
   }else if(tab === "orders"){
     if(title) title.textContent = "ຈັດການຄຳສັ່ງຊື້";
     if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · ORDER MANAGEMENT";
@@ -15116,6 +15133,40 @@ function switchX3DAdminTab(tab, button){
     refreshAdminProducts();
   }
 }
+
+let x3dCouponAdminProducts = [];
+async function loadX3DCouponProducts(){
+ const select=document.getElementById("x3dCouponProduct");if(!select)return;
+ try{
+  const r=await apiRequest("adminGetProducts",{token:productImageAdminToken});
+  x3dCouponAdminProducts=Array.isArray(r.products)?r.products.filter(p=>String(p.productType||"game_id")!=="code"):[];
+  select.innerHTML='<option value="">ເລືອກສິນຄ້າ Game ID</option>'+x3dCouponAdminProducts.map(p=>'<option value="'+escapeHtml(p.productId||p.id)+'">'+escapeHtml(p.name||p.productId||p.id)+' · '+Number(p.price||0).toLocaleString("en-US")+' ກີບ</option>').join("");
+ }catch(e){select.innerHTML='<option value="">ໂຫຼດສິນຄ້າບໍ່ສຳເລັດ</option>';}
+}
+async function generateX3DCoupons(){
+ const btn=document.getElementById("x3dCouponGenerateButton"),msg=document.getElementById("x3dCouponMessage");
+ const productId=document.getElementById("x3dCouponProduct").value,type=document.getElementById("x3dCouponType").value,value=Number(document.getElementById("x3dCouponValue").value),count=Math.max(1,Math.min(100,Math.floor(Number(document.getElementById("x3dCouponCount").value)||1))),expiresAt=document.getElementById("x3dCouponExpiry").value;
+ if(!productId||!value||value<=0){if(msg)msg.textContent="ກະລຸນາເລືອກ Game ID ແລະໃສ່ມູນຄ່າສ່ວນຫຼຸດ.";return;}
+ if(type==="percent"&&value>100){if(msg)msg.textContent="ເປີເຊັນສ່ວນຫຼຸດຕ້ອງບໍ່ເກີນ 100%.";return;}
+ if(btn){btn.disabled=true;btn.textContent="ກຳລັງສ້າງໂຄ້ດ...";}
+ try{
+  const r=await apiRequest("adminGenerateCoupons",{token:productImageAdminToken,productId:productId,discountType:type,discountValue:value,count:count,expiresAt:expiresAt});
+  if(!r||!r.success)throw new Error(r&&r.message||"ສ້າງໂຄ້ດບໍ່ສຳເລັດ");
+  if(msg)msg.textContent="ສ້າງໂຄ້ດສຳເລັດ "+r.count+" ໂຄ້ດ. ແຕ່ລະໂຄ້ດໃຊ້ໄດ້ 1 ຄັ້ງ.";
+  await refreshX3DCoupons();
+ }catch(e){if(msg)msg.textContent=e.message||"ສ້າງໂຄ້ດບໍ່ສຳເລັດ";}
+ finally{if(btn){btn.disabled=false;btn.textContent="✦ ສ້າງໂຄ້ດສ່ວນຫຼຸດອັດຕະໂນມັດ";}}
+}
+async function refreshX3DCoupons(){
+ const box=document.getElementById("x3dCouponList");if(!box||!productImageAdminToken)return;
+ box.innerHTML='<div class="x3d-admin-orders-empty">ກຳລັງໂຫຼດໂຄ້ດ...</div>';
+ try{
+  const r=await apiRequest("adminGetCoupons",{token:productImageAdminToken});const list=Array.isArray(r.coupons)?r.coupons:[];
+  if(!list.length){box.innerHTML='<div class="x3d-admin-orders-empty">ຍັງບໍ່ມີໂຄ້ດສ່ວນຫຼຸດ</div>';return;}
+  box.innerHTML=list.map(c=>{const used=String(c.status).toLowerCase()==="used";const value=c.discountType==="percent"?Number(c.discountValue)+"%":Number(c.discountValue).toLocaleString("en-US")+" ກີບ";return '<article class="x3d-coupon-row"><div class="x3d-coupon-row-main"><b>'+escapeHtml(c.code)+'</b><span>'+escapeHtml(c.productName)+'</span><small>ຫຼຸດ '+escapeHtml(value)+' · ໃຊ້ '+Number(c.usedCount||0)+'/1</small></div><span class="x3d-coupon-status '+(used?'used':'active')+'">'+(used?'ໃຊ້ແລ້ວ':'ພ້ອມໃຊ້')+'</span><button type="button" class="x3d-coupon-copy" onclick="copyX3DCoupon(\''+escapeHtml(c.code)+'\')" '+(used?'disabled':'')+'>ຄັດລອກ</button></article>';}).join("");
+ }catch(e){box.innerHTML='<div class="x3d-admin-orders-empty">'+escapeHtml(e.message||"ໂຫຼດໂຄ້ດບໍ່ສຳເລັດ")+'</div>';}
+}
+function copyX3DCoupon(code){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>{const m=document.getElementById("x3dCouponMessage");if(m)m.textContent="ຄັດລອກໂຄ້ດ "+code+" ແລ້ວ";});else prompt("ຄັດລອກໂຄ້ດ",code);}
 
 function x3dAdminOrderDate(value){
   if(!value) return "-";
@@ -16938,6 +16989,85 @@ function stopX3DOrderPolling(){
 })();
 </script>
 
+
+<style id="payment-bank-selector-and-profile-refresh">
+#paymentBankModal{padding:12px;background:rgba(5,17,35,.62);backdrop-filter:blur(10px)}
+#paymentBankModal .bank-select-box{width:min(100%,520px);max-height:92vh;overflow:auto;border:1px solid #d8eaff;border-radius:23px;background:#fff;box-shadow:0 25px 80px rgba(8,64,130,.22)}
+#paymentBankModal .modal-header{background:#fff;border-bottom:1px solid #e5f1fc;color:#087cff}
+#paymentBankModal .modal-header h3{font-size:17px;font-weight:950;color:#087cff}
+#paymentBankModal .modal-body{padding:20px;background:linear-gradient(180deg,#fff,#f8fcff)}
+.bank-select-intro{margin:0 0 14px;color:#607b98;font-size:13px;font-weight:750}
+.payment-bank-choices{display:grid;gap:11px}
+.payment-bank-option{display:flex;align-items:center;gap:13px;width:100%;min-height:78px;padding:12px;border:1.5px solid #dcecff;border-radius:17px;background:#fff;text-align:left;cursor:pointer;transition:.2s}
+.payment-bank-option:hover{border-color:#82c6ff;background:#f6fbff;transform:translateY(-1px)}
+.payment-bank-option.active{border:2px solid #087cff;background:linear-gradient(120deg,#eaf5ff,#fff);box-shadow:0 7px 20px rgba(8,124,255,.10)}
+.payment-bank-logo{display:flex;align-items:center;justify-content:center;width:54px;height:54px;flex:0 0 54px;border:1px solid #e3effb;border-radius:14px;background:#fff;overflow:hidden}
+.payment-bank-logo img{width:100%;height:100%;object-fit:contain;padding:5px}
+.payment-bank-logo.bcel-wordmark{flex-direction:column;background:#d71920;color:#fff;font-size:12px;font-weight:1000;letter-spacing:.4px}
+.payment-bank-logo.bcel-wordmark span{font-size:17px;line-height:1.05}
+.payment-bank-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.payment-bank-copy b{color:#183b61;font-size:15px;font-weight:950}
+.payment-bank-copy small{color:#7890a8;font-size:11px;line-height:1.4}
+.payment-bank-check{display:none;width:25px;height:25px;align-items:center;justify-content:center;border-radius:50%;background:#087cff;color:#fff;font-weight:900}
+.payment-bank-option.active .payment-bank-check{display:flex}
+.bank-continue-btn{width:100%;min-height:49px;margin-top:17px;border:0;border-radius:14px;background:linear-gradient(110deg,#087cff,#19a8ff);color:#fff;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 9px 22px rgba(8,124,255,.2)}
+.bcel-account-panel{width:min(100%,390px);margin:0 auto;padding:20px 16px;border:1px solid #dcecff;border-radius:22px;background:linear-gradient(145deg,#f1f8ff,#fff 65%);box-shadow:0 12px 30px rgba(8,92,175,.10);text-align:center}
+.bcel-account-logo{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:86px;height:86px;border-radius:50%;background:#d71920;color:#fff;border:5px solid #fff;outline:2px solid #d71920;font-weight:1000;font-size:15px;box-shadow:0 7px 20px rgba(215,25,32,.16)}
+.bcel-account-logo span{font-size:25px;line-height:1}
+.bcel-account-bank{margin:13px 0 20px;color:#506d8b;font-size:11px;font-weight:800}
+.bcel-account-label{color:#7188a1;font-size:12px;font-weight:800}
+.bcel-account-number{margin:7px 0 10px;color:#123b68;font-size:clamp(21px,5vw,27px);font-weight:1000;letter-spacing:1px;white-space:nowrap}
+.copy-account-btn{margin:0 0 20px;padding:8px 13px;border:1px solid #b9dcff;border-radius:10px;background:#eaf5ff;color:#087cff;font-size:12px;font-weight:800;cursor:pointer}
+.bcel-account-amount{margin-top:5px;color:#087cff;font-size:clamp(25px,6vw,33px);font-weight:1000}
+#profileModal .profile-box{width:min(100%,760px)!important;max-height:94dvh!important;overflow:auto!important;border:1px solid #d9edff!important;border-radius:24px!important;background:#fff!important;box-shadow:0 25px 80px rgba(8,70,130,.20)!important}
+#profileModal .profile-modern-header{background:#fff!important;border-bottom:1px solid #e7f2fc!important;color:#087cff!important}
+#profileModal .profile-modern-body{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:clamp(13px,3vw,24px)!important;background:linear-gradient(180deg,#fff,#f7fbff)!important}
+#profileModal .profile-hero{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;align-items:center;column-gap:17px;padding:20px;border:1px solid #dceeff;border-radius:19px;background:linear-gradient(120deg,#edf7ff,#fff)}
+#profileModal .profile-photo-shell{grid-row:1/4;width:88px;height:88px}
+#profileModal .profile-avatar{width:88px;height:88px;border:3px solid #fff;outline:2px solid #8bcaff;box-shadow:0 7px 20px rgba(8,124,255,.12)}
+#profileModal .profile-hero h2{align-self:end;margin:0;color:#173a60;font-size:22px}
+#profileModal .profile-email{margin:4px 0;color:#7890a8;font-size:12px;overflow-wrap:anywhere}
+#profileModal .profile-member-badge{justify-self:start;margin-top:5px;background:#e5f3ff;color:#087cff;border:1px solid #cce8ff}
+#profileModal .profile-photo-upload{grid-column:2;justify-self:start;margin:0 0 7px;padding:7px 11px;border:1px solid #cce8ff;border-radius:10px;background:#fff;color:#087cff;font-size:11px;font-weight:850}
+#profileModal .profile-info-card,#profileModal .profile-edit-form,#profileModal .profile-password-form{margin:0;padding:17px;border:1px solid #dceeff;border-radius:17px;background:#fff;box-shadow:0 7px 20px rgba(8,124,255,.045)}
+#profileModal .profile-info-card{display:grid;gap:0}
+#profileModal .profile-info-card>div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf4fb}
+#profileModal .profile-info-card>div:last-child{border-bottom:0}
+#profileModal .profile-info-card span{color:#7890a8;font-size:12px}
+#profileModal .profile-info-card b{max-width:65%;color:#203f60;font-size:12px;text-align:right;overflow-wrap:anywhere}
+#profileModal .profile-edit-form,#profileModal .profile-password-form{display:grid;gap:11px}
+#profileModal .profile-edit-form h3,#profileModal .profile-password-form h3{margin:0 0 3px;color:#1c4268;font-size:14px}
+#profileModal .profile-edit-form label,#profileModal .profile-password-form label{display:grid;gap:6px;color:#7188a1;font-size:11px;font-weight:800}
+#profileModal .profile-edit-form input,#profileModal .profile-password-form input{width:100%;min-width:0;padding:11px 12px;border:1px solid #dcecff;border-radius:11px;background:#f8fbff;color:#173a60;font-size:13px;font-weight:700;outline:none}
+#profileModal .profile-edit-form input:focus,#profileModal .profile-password-form input:focus{border-color:#68b8ff;box-shadow:0 0 0 3px #e4f3ff}
+#profileModal .profile-save-button,#profileModal .profile-password-form button{min-height:43px;border:0;border-radius:11px;background:linear-gradient(110deg,#087cff,#19a8ff);color:#fff;font-weight:900}
+@media(max-width:620px){#paymentBankModal .modal-body{padding:14px}#profileModal .profile-modern-body{grid-template-columns:1fr}#profileModal .profile-hero{grid-column:1;grid-template-columns:72px 1fr;padding:14px;column-gap:13px}#profileModal .profile-photo-shell,#profileModal .profile-avatar{width:70px;height:70px}#profileModal .profile-info-card,#profileModal .profile-edit-form,#profileModal .profile-password-form{padding:14px}#profileModal .profile-hero h2{font-size:19px}}
+</style>
+
+<style id="x3d-single-use-coupon-ui">
+.x3d-coupon-create-card{padding:clamp(14px,2.5vw,22px);border:1px solid #d9eaff;border-radius:20px;background:linear-gradient(145deg,#f2f8ff,#fff 70%);box-shadow:0 10px 28px rgba(20,88,145,.06)}
+.x3d-coupon-create-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}.x3d-coupon-create-title>span{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#087cff,#38b7ff);color:#fff;font-size:22px}.x3d-coupon-create-title b{display:block;color:#173d64;font-size:16px}.x3d-coupon-create-title small{display:block;margin-top:4px;color:#7890a8;font-size:11px;line-height:1.6}
+.x3d-coupon-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.x3d-coupon-form-grid label{display:grid;gap:7px;color:#355878;font-size:12px;font-weight:850}.x3d-coupon-form-grid input,.x3d-coupon-form-grid select{width:100%;min-width:0;min-height:45px;padding:10px 12px;border:1px solid #d6e7f8;border-radius:12px;background:#fff;color:#173d64;font:inherit;font-size:13px;box-sizing:border-box}.x3d-coupon-example{margin:15px 0;padding:12px 14px;border:1px dashed #a9d4fb;border-radius:13px;background:#f5faff;color:#58748f;font-size:12px;line-height:1.8}.x3d-coupon-example strong{color:#0875df}.x3d-coupon-generate{width:100%;min-height:48px;border-radius:13px!important}.x3d-coupon-create-card #x3dCouponMessage{margin:10px 0 0;color:#0874df;font-size:12px}.x3d-coupon-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px}.x3d-coupon-list-head h4{margin:0;color:#173d64;font-size:15px}.x3d-coupon-list-head span{color:#8295aa;font-size:10px}.x3d-coupon-list{display:grid;gap:9px}.x3d-coupon-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:13px;border:1px solid #dfebf7;border-radius:15px;background:#fff;box-shadow:0 5px 15px rgba(20,70,115,.035)}.x3d-coupon-row-main{display:grid;gap:4px;min-width:0}.x3d-coupon-row-main>b{color:#0874df;font-family:ui-monospace,Consolas,monospace;font-size:14px;letter-spacing:.4px}.x3d-coupon-row-main span{color:#294c6d;font-size:11px;font-weight:800}.x3d-coupon-row-main small{color:#8799ac;font-size:10px}.x3d-coupon-status{padding:6px 9px;border-radius:30px;font-size:10px;font-weight:900;white-space:nowrap}.x3d-coupon-status.active{background:#e9f9f0;color:#16834a}.x3d-coupon-status.used{background:#f1f4f8;color:#718096}.x3d-coupon-copy{min-height:34px;padding:6px 10px;border:1px solid #cfe5fa;border-radius:10px;background:#f3f9ff;color:#0874df;font:inherit;font-size:10px;font-weight:900;cursor:pointer}.x3d-coupon-copy:disabled{opacity:.45;cursor:not-allowed}
+.x3d-customer-coupon{margin:14px 0;padding:13px;border:1px solid #d6e9fb;border-radius:15px;background:#f6fbff;text-align:left}.x3d-customer-coupon>label{display:block;margin-bottom:8px;color:#254c73;font-size:12px;font-weight:900}.x3d-customer-coupon-row{display:flex;gap:8px}.x3d-customer-coupon-row input{flex:1;min-width:0;min-height:42px;padding:9px 11px;border:1px solid #d4e6f7;border-radius:10px;background:#fff;color:#173d64;font:inherit;font-size:13px;text-transform:uppercase}.x3d-customer-coupon-row button{flex:0 0 auto;min-width:92px;padding:8px 12px;border:0;border-radius:10px;background:linear-gradient(110deg,#087cff,#22aaff);color:#fff;font:inherit;font-size:11px;font-weight:900}.x3d-customer-coupon-row button:disabled{opacity:.65}.x3d-customer-coupon #x3dCustomerCouponMessage{margin-top:7px;color:#16834a;font-size:11px}.x3d-customer-coupon #x3dCustomerCouponSummary{margin-top:10px;padding-top:9px;border-top:1px solid #deebf7}.x3d-customer-coupon #x3dCustomerCouponSummary>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;color:#71869c;font-size:11px}.x3d-customer-coupon #x3dCustomerCouponSummary b{color:#385b7d}.x3d-customer-coupon #x3dCustomerCouponSummary .final{margin-top:4px;padding-top:8px;border-top:1px dashed #cbdff2;color:#0874df;font-weight:900}.x3d-customer-coupon #x3dCustomerCouponSummary .final b{color:#0874df;font-size:14px}
+@media(max-width:600px){.x3d-coupon-form-grid{grid-template-columns:1fr}.x3d-coupon-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.x3d-coupon-row .x3d-coupon-copy{grid-column:1/-1;width:100%}.x3d-coupon-list-head{align-items:flex-start;flex-direction:column}.x3d-customer-coupon-row button{min-width:82px}}
+</style>
+
+<style id="x3d-bank-logo-and-product-discount-styles">
+.payment-bank-option{display:flex!important;align-items:center!important;gap:14px!important}
+.payment-bank-logo-wrap{width:48px;height:48px;flex:0 0 48px;border-radius:12px;background:#fff;border:1px solid #e4edf7;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.payment-bank-logo{display:block;width:100%;height:100%;object-fit:contain;padding:3px}
+.payment-bank-logo-fallback{display:none;font-weight:900;color:#2563eb;font-size:13px}
+.payment-bank-logo-wrap.logo-fallback .payment-bank-logo-fallback{display:block}
+.payment-bank-copy{flex:1;min-width:0}
+.x3d-product-discount-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.x3d-product-discount-preview{grid-column:1/-1;border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:10px 13px;color:#1e40af;font-size:13px}
+.x3d-sale-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.x3d-sale-price s{font-size:.78em;color:#94a3b8;font-weight:600}
+.x3d-sale-price strong{color:#0878d9}
+.x3d-discount-tag{display:inline-flex;align-items:center;border-radius:999px;background:#fee2e2;color:#b91c1c;padding:3px 8px;font-size:11px;font-weight:800;margin-left:5px}
+.x3d-detail-original-price{font-size:13px;color:#94a3b8;text-decoration:line-through;margin-bottom:3px}
+@media(max-width:640px){.x3d-product-discount-fields{grid-template-columns:1fr}}
+</style>
 </body>
 
 <style id="receipt-logo-compact-update">
@@ -22232,3 +22362,141 @@ window.copyProductCode=async function(button,value){
 };
 })();
 </script>
+
+
+<style id="x3d-profile-tablet-and-real-bank-logos">
+/* Real bank marks in the bank picker and BCEL account panel. */
+.payment-bank-logo{width:62px!important;height:62px!important;flex-basis:62px!important;padding:3px!important;background:#fff!important;border-radius:15px!important}
+.payment-bank-logo img{width:100%!important;height:100%!important;object-fit:contain!important;padding:1px!important;background:#fff!important}
+.payment-bank-logo.bcel-real-logo{border-color:#d9e5f2!important}
+.bcel-account-logo{width:94px!important;height:94px!important;padding:5px!important;background:#fff!important;border:1px solid #dce8f5!important;outline:0!important;overflow:hidden!important}
+.bcel-account-logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+
+/* Responsive profile: desktop and iPad use a balanced two-column layout. */
+#profileModal .profile-box{
+  width:min(900px,calc(100vw - 32px))!important;
+  max-width:900px!important;
+  max-height:92dvh!important;
+  overflow:auto!important;
+  border-radius:25px!important;
+  background:#fff!important;
+}
+#profileModal .profile-modern-header{min-height:62px!important;padding:13px 20px!important}
+#profileModal .profile-modern-body{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:16px!important;
+  padding:clamp(16px,2.5vw,26px)!important;
+  background:linear-gradient(180deg,#fff,#f5faff)!important;
+}
+#profileModal .profile-hero{
+  grid-column:1/-1!important;
+  display:grid!important;
+  grid-template-columns:116px minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto!important;
+  align-items:center!important;
+  justify-items:start!important;
+  column-gap:20px!important;
+  row-gap:4px!important;
+  padding:19px 22px!important;
+  text-align:left!important;
+  border:1px solid #dceeff!important;
+  border-radius:20px!important;
+  background:linear-gradient(120deg,#edf7ff,#fff 75%)!important;
+}
+#profileModal .profile-photo-shell{
+  position:relative!important;
+  grid-column:1!important;
+  grid-row:1/4!important;
+  width:108px!important;height:108px!important;
+  margin:0!important;
+  overflow:visible!important;
+}
+#profileModal .profile-avatar{
+  width:108px!important;height:108px!important;
+  margin:0!important;
+  border:4px solid #fff!important;
+  outline:1px solid #cfe7ff!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  background:linear-gradient(145deg,#d9efff,#a8d8ff)!important;
+  color:#087cff!important;
+  box-shadow:0 8px 22px rgba(8,124,255,.16)!important;
+}
+#profileModal .profile-avatar img{width:100%!important;height:100%!important;object-fit:cover!important}
+#profileModal .profile-photo-upload{
+  position:absolute!important;
+  z-index:5!important;
+  right:-3px!important;
+  bottom:1px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:37px!important;height:37px!important;
+  margin:0!important;padding:0!important;
+  border:3px solid #fff!important;
+  border-radius:50%!important;
+  background:linear-gradient(135deg,#087cff,#20a8ff)!important;
+  color:#fff!important;
+  box-shadow:0 5px 15px rgba(8,124,255,.30)!important;
+  cursor:pointer!important;
+}
+#profileModal .profile-photo-upload svg{width:17px!important;height:17px!important;display:block!important}
+#profileModal .profile-hero h2{grid-column:2!important;grid-row:1!important;align-self:end!important;margin:0!important;font-size:clamp(20px,2.4vw,25px)!important;color:#153b62!important}
+#profileModal .profile-email{grid-column:2!important;grid-row:2!important;margin:2px 0 3px!important;font-size:13px!important;overflow-wrap:anywhere!important}
+#profileModal .profile-member-badge{grid-column:2!important;grid-row:3!important;justify-self:start!important;margin:2px 0 0!important}
+#profileModal .profile-info-card,
+#profileModal .profile-edit-form,
+#profileModal .profile-password-form{
+  width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  margin:0!important;padding:clamp(14px,2vw,19px)!important;
+  border:1px solid #dcecff!important;border-radius:18px!important;
+  background:#fff!important;box-shadow:0 7px 20px rgba(8,124,255,.045)!important;
+}
+#profileModal .profile-info-card{display:grid!important;gap:0!important}
+#profileModal .profile-info-card>div{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;padding:13px 0!important;border-bottom:1px solid #edf4fb!important}
+#profileModal .profile-info-card>div:last-child{border-bottom:0!important}
+#profileModal .profile-info-card span{font-size:12px!important;color:#7188a1!important}
+#profileModal .profile-info-card b{max-width:68%!important;font-size:12px!important;color:#173b60!important;text-align:right!important;overflow-wrap:anywhere!important}
+#profileModal .profile-edit-form,#profileModal .profile-password-form{display:grid!important;align-content:start!important;gap:12px!important}
+#profileModal .profile-edit-form h3,#profileModal .profile-password-form h3{margin:0 0 2px!important;font-size:15px!important;color:#17436d!important}
+#profileModal .profile-edit-form label,#profileModal .profile-password-form label{display:grid!important;gap:7px!important;font-size:12px!important;color:#7188a1!important}
+#profileModal .profile-edit-form input,#profileModal .profile-password-form input{width:100%!important;min-height:46px!important;box-sizing:border-box!important;padding:11px 13px!important;border:1px solid #d9eaff!important;border-radius:12px!important;background:#f8fbff!important;color:#173a60!important;font-size:14px!important}
+#profileModal .profile-save-button,
+#profileModal .profile-password-form button,
+#profileModal .profile-admin-button,
+#profileModal .profile-logout-button,
+#profileModal .profile-close-action{
+  width:100%!important;min-height:50px!important;box-sizing:border-box!important;
+  margin:4px 0 0!important;padding:12px 16px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:13px!important;font-family:inherit!important;
+  font-size:14px!important;font-weight:900!important;line-height:1.3!important;
+  cursor:pointer!important;transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#profileModal .profile-save-button,#profileModal .profile-password-form button,#profileModal .profile-admin-button{border:0!important;background:linear-gradient(110deg,#087cff,#19a8ff)!important;color:#fff!important;box-shadow:0 7px 18px rgba(8,124,255,.16)!important}
+#profileModal .profile-logout-button{grid-column:1/-1!important;min-height:54px!important;margin-top:2px!important;background:#fff5f5!important;border:1px solid #fecaca!important;color:#dc2626!important}
+#profileModal .profile-admin-button{grid-column:1/-1!important}
+#profileModal .profile-save-button:hover,#profileModal .profile-password-form button:hover,#profileModal .profile-admin-button:hover,#profileModal .profile-logout-button:hover{transform:translateY(-1px)!important;box-shadow:0 9px 22px rgba(8,124,255,.14)!important}
+@media(max-width:680px){
+ #profileModal .profile-box{width:calc(100vw - 20px)!important;max-height:94dvh!important;border-radius:21px!important}
+ #profileModal .profile-modern-body{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:14px!important}
+ #profileModal .profile-hero{grid-column:1!important;grid-template-columns:78px minmax(0,1fr)!important;padding:14px!important;column-gap:13px!important}
+ #profileModal .profile-photo-shell,#profileModal .profile-avatar{width:74px!important;height:74px!important}
+ #profileModal .profile-photo-upload{width:31px!important;height:31px!important;right:-2px!important;bottom:0!important}
+ #profileModal .profile-photo-upload svg{width:14px!important;height:14px!important}
+ #profileModal .profile-hero h2{font-size:19px!important}
+ #profileModal .profile-email{font-size:11px!important}
+ #profileModal .profile-info-card,#profileModal .profile-edit-form,#profileModal .profile-password-form{padding:14px!important}
+ #profileModal .profile-logout-button{grid-column:1!important}
+}
+@media(min-width:681px) and (max-width:900px){
+ #profileModal .profile-box{width:calc(100vw - 28px)!important}
+ #profileModal .profile-modern-body{gap:13px!important;padding:16px!important}
+ #profileModal .profile-hero{padding:16px!important}
+}
+</style>
+
+
+
