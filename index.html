@@ -8832,6 +8832,14 @@ function showPage(page){
  document.getElementById(page)
  .classList.add("active");
 
+ // Keep the four-item mobile navigation synchronized with the visible page.
+ if(typeof window.__x3dActivateMobileTab === "function"){
+  if(page === "home") window.__x3dActivateMobileTab("home");
+  else if(page === "history") window.__x3dActivateMobileTab("history");
+  else if(page === "topupGamesPage" || page === "freeFireTopupPage" || page === "mlTopupPage") window.__x3dActivateMobileTab("games");
+  else if(page === "x3dAllCategoriesPage" || page === "x3dCategoryAllPage") window.__x3dActivateMobileTab("categories");
+ }
+
  if(page==="home"){
   document.getElementById("homeNav")
   .classList.add("active");
@@ -11704,6 +11712,11 @@ applyTheme(localStorage.getItem("laogaming_theme") || "light");
 const __originalShowPage = showPage;
 showPage = function(page){
   __originalShowPage(page);
+  if(window.__x3dActivateMobileTab){
+    if(page==='home')window.__x3dActivateMobileTab('home');
+    else if(page==='x3dAllCategoriesPage'||page==='x3dCategoryAllPage'||page==='shop')window.__x3dActivateMobileTab('categories');
+    else if(page==='topupGamesPage'||page==='freeFireTopupPage'||page==='mlTopupPage')window.__x3dActivateMobileTab('games');
+  }
   if(page==="gmail"){
     document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
     const gmailNav=document.getElementById("gmailNav");
@@ -14321,26 +14334,29 @@ function sendFreeFireSlip(){
 
 
 <nav class="x3d-mobile-bottom" aria-label="ເມນູມືຖື">
- <button type="button" class="active" data-x3d-tab="home" onclick="showPage('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5M5.5 9.5V21h13V9.5M9.5 21v-6h5v6"/></svg><span>ໜ້າຫຼັກ</span></button>
- <button type="button" data-x3d-tab="history" onclick="openHistory()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg><span>ປະຫວັດ</span></button>
- <button type="button" data-x3d-tab="shop" onclick="showPage('shop')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11h10.9l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span>ເລືອກຊື້ໄອດີ</span></button>
- <button type="button" data-x3d-tab="games" onclick="showTopupGames()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 4.8 6.4l-1 3.3a2 2 0 0 1-3.6.6l-1.6-2.3H8.4l-1.6 2.3a2 2 0 0 1-3.6-.6l-1-3.3A5 5 0 0 1 7 8Z"/><path d="M7 11v4M5 13h4M17 12v3"/></svg><span>ເຕີມເກມ</span></button>
+ <button type="button" class="active" data-x3d-tab="home" onclick="showPage('home')" aria-label="ໜ້າຫຼັກ">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.8 9-7.3 9 7.3"/><path d="M5.5 9.8V21h13V9.8M9.5 21v-6h5v6"/></svg><span>ໜ້າຫຼັກ</span>
+ </button>
+ <button type="button" data-x3d-tab="categories" onclick="showAllCategoriesPage()" aria-label="ໝວດໝູ່ສິນຄ້າທັງໝົດ">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.8"/></svg><span>ໝວດໝູ່ສິນຄ້າທັງໝົດ</span>
+ </button>
+ <button type="button" data-x3d-tab="history" onclick="openHistory()" aria-label="ປະຫວັດ">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 11a8.8 8.8 0 1 1 1.9 6.2"/><path d="M3 4.8v6.5h6.5M12 7v5l3.3 2"/></svg><span>ປະຫວັດ</span>
+ </button>
+ <button type="button" data-x3d-tab="games" onclick="showTopupGames()" aria-label="ເຕີມເກມ">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.8 6.4l-1 3.3a2 2 0 0 1-3.6.6l-1.6-2.3H8.4l-1.6 2.3a2 2 0 0 1-3.6-.6l-1-3.3A5 5 0 0 1 7 8Z"/><path d="M7 11v4M5 13h4M17 12v3"/></svg><span>ເຕີມເກມ</span>
+ </button>
 </nav>
 <script>
 (function(){
  const tabs=document.querySelectorAll('.x3d-mobile-bottom [data-x3d-tab]');
- tabs.forEach(b=>b.addEventListener('click',()=>{
-  tabs.forEach(x=>x.classList.toggle('active',x===b));
- }));
+ function activate(tab){tabs.forEach(x=>x.classList.toggle('active',x===tab));}
+ tabs.forEach(b=>b.addEventListener('click',()=>activate(b)));
+ window.__x3dActivateMobileTab=function(name){const tab=document.querySelector('.x3d-mobile-bottom [data-x3d-tab="'+name+'"]');if(tab)activate(tab);};
 })();
 </script>
 
-<nav class="x2-mobile-bottom" aria-label="ເມນູມືຖື">
- <button class="active" type="button" onclick="x2SetActive(this);showPage('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></svg><span>ໜ້າຫຼັກ</span></button>
- <button type="button" onclick="x2SetActive(this);openHistory()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg><span>ປະຫວັດ</span></button>
- <button type="button" onclick="x2SetActive(this);showPage('shop')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>ເລືອກຊື້ໄອດີ</span></button>
- <button type="button" onclick="x2SetActive(this);x2OpenTopup()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 4.8 6.4l-1 3.3a2 2 0 0 1-3.6.6l-1.6-2.3H8.4l-1.6 2.3a2 2 0 0 1-3.6-.6l-1-3.3A5 5 0 0 1 7 8Z"/><path d="M7 11v4M5 13h4M17 12v3"/></svg><span>ເຕີມເກມ</span></button>
-</nav>
+<nav class="x2-mobile-bottom" aria-label="ເມນູມືຖື" aria-hidden="true" style="display:none!important"></nav>
 <script>
 function x2SetActive(btn){document.querySelectorAll('.x2-mobile-bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
 function x2OpenTopup(){
@@ -23319,4 +23335,25 @@ html, body {
     padding: 7px !important;
   }
 }
+</style>
+
+<style id="x3d-mobile-bottom-three-tabs-final">
+@media(max-width:900px){
+ .x3d-mobile-bottom{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important}
+ .x3d-mobile-bottom button{min-width:0!important;padding:5px 3px!important}
+ .x3d-mobile-bottom button span{font-size:10px!important;white-space:nowrap!important}
+ .x2-mobile-bottom{display:none!important}
+}
+</style>
+
+<style id="x3d-mobile-bottom-four-tabs">
+@media(max-width:900px){
+ .x3d-mobile-bottom{grid-template-columns:repeat(4,minmax(0,1fr))!important;height:calc(66px + env(safe-area-inset-bottom,0px))!important;padding-left:4px!important;padding-right:4px!important;background:#fff!important;border-top:1px solid #d9edff!important;box-shadow:0 -5px 22px rgba(8,124,255,.10)!important;}
+ .x3d-mobile-bottom button{min-width:0!important;padding:5px 2px 4px!important;gap:3px!important;color:#718399!important;font-size:9px!important;font-weight:800!important;white-space:nowrap!important;}
+ .x3d-mobile-bottom button svg{width:22px!important;height:22px!important;display:block!important;}
+ .x3d-mobile-bottom button.active{color:#087cff!important;background:linear-gradient(180deg,#eff8ff,#fff)!important;}
+ .x3d-mobile-bottom button span{display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;}
+}
+@media(max-width:360px){.x3d-mobile-bottom button{font-size:8px!important}.x3d-mobile-bottom button svg{width:20px!important;height:20px!important}}
 </style>
