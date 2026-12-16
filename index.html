@@ -7963,15 +7963,6 @@ class="modal-body">
           <h3>ແກ້ໄຂຂໍ້ມູນບັນຊີ</h3>
           <label>ຊື່ຜູ້ໃຊ້<input id="profileEditName" maxlength="80" required></label>
           <label>Email<input id="profileEditEmail" type="email" maxlength="180" required></label>
-          <button id="profilePasswordToggle" class="x3d-profile-password-toggle" type="button" onclick="toggleProfilePasswordFields()" aria-expanded="false" aria-controls="profilePasswordFields">
-            <span aria-hidden="true">🔒</span> ປ່ຽນແປງລະຫັດຜ່ານ <span class="x3d-profile-password-toggle-arrow" aria-hidden="true">⌄</span>
-          </button>
-          <div id="profilePasswordFields" class="x3d-profile-password-fields" hidden>
-            <div class="x3d-profile-password-heading">ປ່ຽນລະຫັດຜ່ານ</div>
-            <p class="x3d-profile-password-help">ຖ້າຕ້ອງການປ່ຽນລະຫັດ ຕ້ອງໃສ່ລະຫັດປັດຈຸບັນເພື່ອຢືນຢັນກ່ອນ. ຖ້າບໍ່ປ່ຽນ ໃຫ້ປ່ອຍວ່າງທັງສອງຊ່ອງ. ຖ້າລືມລະຫັດ ໃຫ້ໃຊ້ຟັງຊັນລືມລະຫັດຜ່ານໜ້າເຂົ້າລະບົບ.</p>
-            <label>ລະຫັດຜ່ານປັດຈຸບັນ<input id="profileCurrentPassword" type="password" autocomplete="current-password" placeholder="ໃສ່ລະຫັດຜ່ານປັດຈຸບັນ"></label>
-            <label>ລະຫັດຜ່ານໃໝ່<input id="profileEditPassword" type="password" minlength="8" autocomplete="new-password" placeholder="ຕັ້ງລະຫັດຜ່ານໃໝ່ (ຢ່າງໜ້ອຍ 8 ຕົວອັກສອນ)"></label>
-          </div>
           <button type="submit" class="profile-save-button">ບັນທຶກການແກ້ໄຂ</button>
         </form>
       </div>
@@ -8298,7 +8289,7 @@ const PAYMENT_QR = {
 
  // Indochina Bank — QR ໃໝ່ສຳລັບການສັ່ງຊື້ສິນຄ້າ
  IBCOOL:
- "https://i.ibb.co/HT6pVkDY/Whats-App-Image-2026-10-11-at-22-52-37.jpg",
+ "https://i.ibb.co/tTPn5JDW/Whats-App-Image-2026-12-02-at-20-32-22.jpg",
 
  // U-MONEY — QR ໃໝ່ສຳລັບການສັ່ງຊື້ສິນຄ້າ
  UMONEY:
@@ -9392,12 +9383,12 @@ async function savePurchaseQr(url, bankName){
   }
 }
 
-function renderPayment(id){
+function renderPayment(id,preserveSelected=false){
  const product=products.find(p=>String(p.id)===String(id));
  if(!product)return;
  currentPaymentProductId=id;
  resetPaymentGate();
- selectedPayment="IBCOOL";
+ if(!preserveSelected)selectedPayment="IBCOOL";
  const purchaseQty=Math.max(1,Math.floor(Number(window.currentPurchaseQty||1)));
  const unitPrice=Number(window.currentPurchaseUnitPrice ?? product.price)||0;
  const totalPrice=unitPrice*purchaseQty;
@@ -9437,6 +9428,14 @@ function renderPayment(id){
      });
      return;
    }
+   const backButton=event.target.closest("button[data-bank-back]");
+   if(backButton && content.contains(backButton)){
+     event.preventDefault();
+     event.stopPropagation();
+     const backProductId=backButton.getAttribute("data-product-id") || id;
+     renderPayment(backProductId,true);
+     return;
+   }
    const continueButton=event.target.closest("button[data-bank-continue]");
    if(continueButton && content.contains(continueButton)){
      event.preventDefault();
@@ -9469,16 +9468,22 @@ function openSelectedBankPayment(id){
  const logo=isIB
   ?"https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/33/68/c6/3368c63c-8195-d265-29bd-05966353a899/AppIcon-0-0-1x_U007emarketing-0-10-0-0-85-220.png/512x512bb.webp"
   :"https://www.bcel.com.la/bcel/resources/imgs/bcelone.png";
+ const accountHolderIB="MISS NITNAPHA VONGKHAMPHIEW";
+ const accountHolderBcel="ນາງນິດນະພາ ວົງຄໍາຜິວ";
  const paymentDetails=isIB
-  ? `<div class="x3d-qr-payment-card"><div class="x3d-qr-frame"><div class="qr-box x3d-qr-box"><img src="${PAYMENT_QR.IBCOOL}" alt="IB COOL payment QR" onerror="this.closest('.x3d-qr-frame').classList.add('qr-load-error')"></div></div><div class="x3d-qr-bank-name">IB COOL — Indochina Bank</div></div><button type="button" class="payment-qr-save-button x3d-qr-save" onclick="savePurchaseQr('${PAYMENT_QR.IBCOOL}','IB COOL')">⬇ ບັນທຶກ QR Code</button>`
-  : `<div class="x3d-account-line"><span>ເລກບັນຊີຮັບເງິນ · BCEL ONE</span><strong>8888888015898983</strong><button type="button" onclick="copyPaymentAccount('8888888015898983',this)">ຄັດລອກ</button></div><div class="x3d-bcel-transfer-note"><strong>ວິທີຊຳລະເງິນ</strong><span>1. ເປີດແອັບ BCEL ONE ແລະໂອນເງິນໄປຫາເລກບັນຊີດ້ານເທິງ.</span><span>2. ກວດສອບຊື່ຜູ້ຮັບ ແລະຈຳນວນເງິນກ່ອນຢືນຢັນ.</span><span>3. ຫຼັງຈາກໂອນສຳເລັດ ໃຫ້ອັບໂຫຼດຮູບສະລິບຢູ່ດ້ານລຸ່ມ.</span></div>`;
+  ? `<div class="x3d-account-display x3d-ib-account"><div class="x3d-account-brand"><img src="${logo}" alt="Indochina Bank logo"><div><strong>IB COOL</strong><span>Indochina Bank</span></div></div><div class="x3d-qr-frame x3d-account-qr"><div class="qr-box x3d-qr-box"><img src="${PAYMENT_QR.IBCOOL}" alt="Indochina Bank payment QR" onerror="this.closest('.x3d-qr-frame').classList.add('qr-load-error')"></div><span class="x3d-qr-scan-line" aria-hidden="true"></span></div><div class="x3d-account-holder"><span>ຊື່ບັນຊີ</span><strong>${accountHolderIB}</strong></div><div class="x3d-payment-total x3d-payment-total-inline"><span>ຍອດທີ່ຕ້ອງຊຳລະ</span><strong>${formatPrice(totalPrice)}</strong></div></div>`
+  : `<div class="x3d-account-display x3d-bcel-account"><div class="x3d-account-brand"><img src="${logo}" alt="BCEL ONE logo"><div><strong>BCEL ONE</strong><span>Banque Pour Le Commerce Exterieur Lao</span></div></div><div class="x3d-account-number"><span>ເລກບັນຊີ</span><strong>8888888015898983</strong><button type="button" onclick="copyPaymentAccount('8888888015898983',this)" aria-label="ຄັດລອກເລກບັນຊີ">ຄັດລອກ</button></div><div class="x3d-account-holder"><span>ຊື່ບັນຊີ</span><strong>${accountHolderBcel}</strong></div><div class="x3d-payment-total x3d-payment-total-inline"><span>ຍອດທີ່ຕ້ອງຊຳລະ</span><strong>${formatPrice(totalPrice)}</strong></div></div>`;
  const content=document.getElementById("paymentContent");
  content.innerHTML=`
   <div class="payment-box x3d-qr-payment x3d-bank-payment-page">
-   <button type="button" class="x3d-bank-back" onclick="renderPayment('${productId}')">← ກັບໄປເລືອກທະນາຄານ</button>
-   <div class="x3d-qr-heading"><h3>ຊຳລະຜ່ານ ${bankName}</h3><p>${isIB?"Indochina Bank":"Banque Pour Le Commerce Exterieur Lao Public"}</p></div>
-   <div class="x3d-bank-detail-logo"><img src="${logo}" alt="${bankName} logo"></div>
-   <div class="x3d-payment-total"><span>ຍອດທີ່ຕ້ອງຊຳລະ</span><strong>${formatPrice(totalPrice)}</strong></div>
+   <div class="x3d-payment-bank-head">
+    <button type="button" class="x3d-bank-back" data-bank-back="1" data-product-id="${String(product.id).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" aria-label="ກັບໄປເລືອກທະນາຄານ">←</button>
+    <img src="${logo}" alt="${bankName} logo">
+    <div class="x3d-qr-heading">
+     <h3>ໂອນຜ່ານ ${bankName}</h3>
+     <p>${isIB?"Indochina Bank":"Banque Pour Le Commerce Exterieur Lao Public"}</p>
+    </div>
+   </div>
    <div class="x3d-selected-bank-panel">${paymentDetails}</div>
    <div class="x3d-qr-instruction">ຫຼັງຈາກໂອນສຳເລັດ ໃຫ້ອັບໂຫຼດຮູບສະລິບດ້ານລຸ່ມ</div>
    <div class="slip-upload-box x3d-slip-upload-box"><div class="slip-upload-title"><span class="x3d-slip-upload-symbol" aria-hidden="true">↥</span>ອັບໂຫຼດສະລິບການໂອນ</div>
@@ -9588,12 +9593,8 @@ function openPayment(id){
    const detailModal=document.getElementById("detailModal");
    if(detailModal) detailModal.classList.remove("show");
 
-   // ເດັ້ງໄປໜ້າ Login / Register ທັນທີ
-   openLogin();
-   showAuthNotice(
-     "ກະລຸນາເຂົ້າສູ່ລະບົບ ຫຼື ສະໝັກສະມາຊິກກ່ອນສັ່ງຊື້",
-     "warning"
-   );
+   // Show the confirmation dialog from the supplied example first.
+   showLoginRequiredDialog();
    return;
  }
 
@@ -9623,8 +9624,7 @@ function sendWhatsApp(id){
  if(!purchaseUser || !purchaseUser.token || !["user","admin"].includes(String(purchaseUser.role || "user").toLowerCase())){
   sessionStorage.setItem("laogaming_pending_product",String(id));
   sessionStorage.setItem("laogaming_pending_quantity",String(window.currentPurchaseQty||window.detailSelectedQty||1));
-  openLogin();
-  showAuthNotice("ກະລຸນາເຂົ້າສູ່ລະບົບ ຫຼື ສະໝັກສະມາຊິກກ່ອນສັ່ງຊື້","warning");
+  showLoginRequiredDialog();
   return;
  }
 const checkbox=
@@ -10656,6 +10656,29 @@ document.addEventListener("visibilitychange", function(){
   if(document.visibilityState === "visible") loadProductsFromAPI();
 });
 
+function showLoginRequiredDialog(){
+  const existing=document.getElementById("x3dLoginRequiredDialog");
+  if(existing) existing.remove();
+  const overlay=document.createElement("div");
+  overlay.id="x3dLoginRequiredDialog";
+  overlay.style.cssText="position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:14px;background:rgba(0,0,0,.48);backdrop-filter:blur(2px)";
+  overlay.innerHTML=`<div role="alertdialog" aria-modal="true" aria-labelledby="x3dLoginRequiredTitle" style="width:min(480px,100%);min-height:315px;padding:36px 24px 24px;border-radius:5px;background:#fff;text-align:center;box-shadow:0 12px 42px rgba(0,0,0,.2);font-family:inherit"><div aria-hidden="true" style="width:80px;height:80px;margin:0 auto 28px;border:3px solid #f2c18f;border-radius:50%;display:grid;place-items:center;color:#f2b77f;font-size:54px;font-weight:300;line-height:1">!</div><h2 id="x3dLoginRequiredTitle" style="margin:0 0 14px;color:#222;font-size:25px;font-weight:800">Please log in</h2><p style="margin:0 0 28px;color:#777;font-size:15px;line-height:1.7">You need to log in before you can purchase this product.</p><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button type="button" data-login-required-action="login" style="min-width:96px;padding:12px 18px;border:0;border-radius:5px;background:#7161d9;color:#fff;font-weight:700;cursor:pointer">Log in</button><button type="button" data-login-required-action="cancel" style="min-width:96px;padding:12px 18px;border:0;border-radius:5px;background:#737b83;color:#fff;font-weight:700;cursor:pointer">Cancel</button></div></div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener("click",function(event){
+    const action=event.target&&event.target.getAttribute("data-login-required-action");
+    if(action==="login"){
+      overlay.remove();
+      openLogin();
+    }else if(action==="cancel" || event.target===overlay){
+      sessionStorage.removeItem("laogaming_pending_product");
+      sessionStorage.removeItem("laogaming_pending_quantity");
+      overlay.remove();
+    }
+  });
+  const cancel=overlay.querySelector('[data-login-required-action="cancel"]');
+  if(cancel) cancel.focus();
+}
+
 function openLogin(){
   const login = document.getElementById("loginModal");
   if(login) login.classList.add("show");
@@ -10715,17 +10738,9 @@ function setAuthBusy(formId, busy, label){
 }
 
 function showAuthNotice(message,type){
- const box=document.getElementById("authNotice");
- const text=document.getElementById("authNoticeText");
- const icon=document.getElementById("authNoticeIcon");
- if(!box || !text) return;
- clearTimeout(window.__authNoticeTimer);
- box.classList.remove("success","error","warning");
- box.classList.add(type==="success" ? "success" : (type==="warning" ? "warning" : "error"));
- if(icon) icon.textContent=type==="success" ? "✓" : (type==="warning" ? "⚠" : "!");
- text.textContent=message;
- box.classList.add("show");
- window.__authNoticeTimer=setTimeout(function(){box.classList.remove("show");},3200);
+ // All authentication notices use the same centered dialog and icon style.
+ // Only an explicit success response may display the green checkmark.
+ showAuthResultDialog(message, type === "success" ? "success" : "error");
 }
 
 
@@ -10744,16 +10759,33 @@ function setResetBusy(button,busy,label){
 async function requestPasswordResetCode(){
  const email=document.getElementById("resetEmail").value.trim().toLowerCase();
  const button=document.getElementById("requestResetCodeButton");
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAuthNotice("ກະລຸນາໃສ່ Email ໃຫ້ຖືກຕ້ອງ","warning");return;}
- setResetBusy(button,true,"ກຳລັງສົ່ງ...");
+ const codeFields=document.getElementById("resetCodeFields");
+ if(codeFields) codeFields.hidden=true;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+   showAuthResultDialog("ກະລຸນາໃສ່ Email ໃຫ້ຖືກຕ້ອງ","error");
+   return;
+ }
+ setResetBusy(button,true,"ກຳລັງກວດສອບ...");
  try{
-  const result=await authRequest("requestPasswordReset",{email});
-  if(!result||!result.success)throw new Error(result&&result.message||"ບໍ່ສາມາດສົ່ງລະຫັດໄດ້");
-  document.getElementById("resetCodeFields").hidden=false;
-  showAuthNotice("ຖ້າ Email ນີ້ມີບັນຊີ ລະຫັດຢືນຢັນຈະຖືກສົ່ງໄປແລ້ວ. ກວດ Inbox ແລະ Spam.","success");
- }catch(e){showAuthNotice(e.message||"ສົ່ງລະຫັດບໍ່ສຳເລັດ","warning");}
- finally{setResetBusy(button,false);}
+   const result=await authRequest("requestPasswordReset",{email:email});
+   // apiRequest/authRequest may return an error object. Never infer success.
+   if(!result || result.success !== true || result.code !== "OTP_SENT"){
+     const code=String(result && result.code || "");
+     const fallback=code==="ACCOUNT_NOT_FOUND"
+       ? "ບໍ່ພົບບັນຊີ Email ນີ້ໃນລະບົບເວັບ. ກະລຸນາກວດສອບ Email ຫຼື ສະໝັກບັນຊີໃໝ່"
+       : "ບໍ່ສາມາດສົ່ງລະຫັດຢືນຢັນໄດ້. ກະລຸນາກວດສອບ Email ແລະລອງໃໝ່";
+     showAuthResultDialog((result && result.message) || fallback,"error");
+     return;
+   }
+   if(codeFields) codeFields.hidden=false;
+   showAuthResultDialog("ກວດພົບບັນຊີ Email ນີ້ໃນລະບົບແລ້ວ. ລະຫັດຢືນຢັນ 6 ຕົວໄດ້ຖືກສົ່ງໄປທາງ Email ຂອງທ່ານແລ້ວ. ກະລຸນາກວດ Inbox ແລະ Spam ແລ້ວນຳລະຫັດມາປ້ອນ","success");
+ }catch(e){
+   showAuthResultDialog(e.message || "ບໍ່ສາມາດສົ່ງລະຫັດຢືນຢັນໄດ້. ກະລຸນາລອງໃໝ່","error");
+ }finally{
+   setResetBusy(button,false);
+ }
 }
+
 async function confirmPasswordReset(){
  const email=document.getElementById("resetEmail").value.trim().toLowerCase();
  const code=document.getElementById("resetOtp").value.trim();
@@ -10777,16 +10809,45 @@ async function confirmPasswordReset(){
 }
 
 
-function showAuthResultDialog(message){
- const old=document.getElementById("x3dAuthResultDialog");if(old)old.remove();
- const overlay=document.createElement("div");overlay.id="x3dAuthResultDialog";
- overlay.style.cssText="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:18px;background:rgba(10,30,55,.42);backdrop-filter:blur(5px)";
- overlay.innerHTML=`<div role="alertdialog" aria-modal="true" style="width:min(360px,100%);padding:25px 22px;border-radius:22px;background:#fff;text-align:center;box-shadow:0 20px 60px rgba(0,50,100,.2)"><div style="width:62px;height:62px;margin:0 auto 13px;display:grid;place-items:center;border-radius:50%;background:#e9f9ef;color:#16a34a;font-size:35px;font-weight:900">✓</div><h3 style="margin:0;color:#1e3d59;font-size:18px">Success</h3><p style="margin:10px 0 20px;color:#718399;font-size:13px;line-height:1.7">${String(message||"Completed successfully.")}</p><button type="button" style="min-width:112px;padding:11px 22px;border:0;border-radius:12px;background:linear-gradient(100deg,#087cff,#20a9ff);color:white;font-weight:900;cursor:pointer">OK</button></div>`;
- document.body.appendChild(overlay);
+function showAuthResultDialog(message, type){
+ const isSuccess = type === "success";
+ const old=document.getElementById("x3dAuthResultDialog");
+ if(old) old.remove();
+
+ const overlay=document.createElement("div");
+ overlay.id="x3dAuthResultDialog";
+ overlay.style.cssText="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:22px;background:rgba(8,35,64,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)";
+
+ const card=document.createElement("div");
+ card.setAttribute("role","alertdialog");
+ card.setAttribute("aria-modal","true");
+ card.setAttribute("aria-labelledby","x3dAuthDialogTitle");
+ card.style.cssText="box-sizing:border-box;width:min(460px,100%);min-height:280px;padding:32px 26px 25px;border:1px solid rgba(255,255,255,.8);border-radius:25px;background:rgba(255,255,255,.97);text-align:center;box-shadow:0 22px 65px rgba(0,35,75,.25);display:flex;flex-direction:column;align-items:center;justify-content:center";
+
+ const icon=document.createElement("div");
+ icon.textContent=isSuccess?"✓":"×";
+ icon.style.cssText="width:80px;height:80px;box-sizing:border-box;margin:0 auto 20px;border:3px solid "+(isSuccess?"#20b77a":"#e9434d")+";border-radius:50%;display:grid;place-items:center;color:"+(isSuccess?"#20b77a":"#e9434d")+";font-size:54px;font-weight:400;line-height:1;background:"+(isSuccess?"#f0fff7":"#fff5f5")+";box-shadow:0 5px 18px "+(isSuccess?"rgba(32,183,122,.10)":"rgba(233,67,77,.10)");
+
+ const title=document.createElement("h2");
+ title.id="x3dAuthDialogTitle";
+ title.textContent=isSuccess?"ສຳເລັດ":"ກວດສອບບໍ່ຜ່ານ";
+ title.style.cssText="margin:0 0 12px;color:#176a98;font-size:22px;font-weight:800;line-height:1.35";
+
+ const desc=document.createElement("p");
+ desc.textContent=String(message|| (isSuccess?"ເຂົ້າສູ່ລະບົບສຳເລັດ":"ກະລຸນາກວດສອບຂໍ້ມູນແລ້ວລອງໃໝ່"));
+ desc.style.cssText="margin:0 0 22px;max-width:100%;color:#687b8c;font-size:14px;font-weight:600;line-height:1.8;overflow-wrap:anywhere";
+
+ const button=document.createElement("button");
+ button.type="button";
+ button.textContent="ຕົກລົງ";
+ button.style.cssText="min-width:112px;padding:12px 28px;border:0;border-radius:13px;background:linear-gradient(110deg,#1599ee,#35b9f4);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 5px 15px rgba(24,157,235,.22)";
  const close=()=>overlay.remove();
- overlay.querySelector("button").addEventListener("click",close);
+ button.addEventListener("click",close);
  overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
- overlay.querySelector("button").focus();
+ card.append(icon,title,desc,button);
+ overlay.appendChild(card);
+ document.body.appendChild(overlay);
+ button.focus();
 }
 
 async function registerAccount(){
@@ -10959,7 +11020,7 @@ async function registerAccount(){
       }
 
       if(lower.includes("timeout") || msg === "TIMEOUT"){
-        showAuthNotice("ລະບົບຕອບຊ້າ — ກະລຸນາລອງໃໝ່", "error");
+        showAuthResultDialog("ລະບົບຕອບຊ້າ ກະລຸນາລອງໃໝ່ອີກຄັ້ງ","error");
         return;
       }
 
@@ -10993,7 +11054,9 @@ async function loginAccount(){
   const identifier = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
   if(!identifier || !password){
-    showAuthNotice("ກະລຸນາໃສ່ Username ຫຼື Email ແລະ Password","warning");
+    showAuthResultDialog("ກະລຸນາໃສ່ "+(!identifier ? "Email ຫຼື Username" : "Password")+" ໃຫ້ຄົບກ່ອນເຂົ້າສູ່ລະບົບ","error");
+    if(!identifier) document.getElementById("loginEmail").focus();
+    else document.getElementById("loginPassword").focus();
     return;
   }
 
@@ -11008,14 +11071,14 @@ async function loginAccount(){
       password:password
     });
 
-    if(result.success){
+    if(result && result.success && result.token && result.user){
 
       localStorage.setItem(
         "laogaming_user",
         JSON.stringify(Object.assign({}, result.user, {token:result.token || ""}))
       );
 
-      showAuthResultDialog("You have signed in successfully.");
+      showAuthResultDialog("ທ່ານໄດ້ເຂົ້າສູ່ລະບົບສຳເລັດແລ້ວ","success");
 
       closeLogin();
 
@@ -11062,34 +11125,33 @@ async function loginAccount(){
 
     }else{
 
-      // ຜິດ Gmail / Password ໃຫ້ສະແດງຂໍ້ຄວາມ Login ຕາມປົກກະຕິ
-      if(result.message !== "TIMEOUT" &&
-         result.message !== "NETWORK_ERROR" &&
-         result.message !== "HTTP_ERROR" &&
-         result.message !== "EMPTY_RESPONSE" &&
-         result.message !== "INVALID_JSON"){
-
-        showAuthNotice(
-          result.message || "Email ຫຼື Password ບໍ່ຖືກຕ້ອງ",
-          "warning"
-        );
-
+      const loginError=String((result && (result.message||result.error)) || "LOGIN_FAILED");
+      const loginMessages={
+        LOGIN_IDENTIFIER_REQUIRED:"ກະລຸນາໃສ່ອີເມວ ຫຼືຊື່ຜູ້ໃຊ້",
+        LOGIN_PASSWORD_REQUIRED:"ກະລຸນາໃສ່ລະຫັດຜ່ານ",
+        EMAIL_NOT_FOUND:"ບໍ່ພົບບັນຊີທີ່ໃຊ້ອີເມວນີ້ໃນລະບົບ. ກະລຸນາກວດອີເມວ ຫຼືສະໝັກສະມາຊິກກ່ອນ",
+        USERNAME_NOT_FOUND:"ບໍ່ພົບຊື່ຜູ້ໃຊ້ນີ້ໃນລະບົບ",
+        LOGIN_PASSWORD_INCORRECT:"ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ. ກະລຸນາກວດສອບແລ້ວລອງໃໝ່",
+        ACCOUNT_INACTIVE:"ບັນຊີນີ້ຖືກປິດໃຊ້ງານ. ກະລຸນາຕິດຕໍ່ຜູ້ດູແລລະບົບ"
+      };
+      if(loginMessages[loginError]){
+        showAuthResultDialog(loginMessages[loginError],"error");
+        if(loginError.includes("EMAIL") || loginError.includes("IDENTIFIER") || loginError.includes("USERNAME")){
+          document.getElementById("loginEmail").focus();
+        }else if(loginError.includes("PASSWORD")){
+          document.getElementById("loginPassword").focus();
+        }
         return;
       }
-
-      if(result.message === "TIMEOUT"){
-        showAuthNotice(
-          "ລະບົບຕອບຊ້າ — ກະລຸນາລອງໃໝ່",
-          "error"
-        );
+      if(loginError === "TIMEOUT"){
+        showAuthResultDialog("ລະບົບຕອບຊ້າ ກະລຸນາລອງໃໝ່ອີກຄັ້ງ","error");
         return;
       }
-
-      // ບໍ່ສະແດງວ່າ API ລົ້ມເຫຼວແບບຮຸນແຮງ
-      showAuthNotice(
-        "ການເຊື່ອມຕໍ່ຊ້າ — ກະລຸນາລອງ Login ໃໝ່",
-        "error"
-      );
+      if(["NETWORK_ERROR","HTTP_ERROR","EMPTY_RESPONSE","INVALID_JSON"].includes(loginError)){
+        showAuthResultDialog("ບໍ່ສາມາດເຊື່ອມຕໍ່ Server ໄດ້ ກະລຸນາລອງໃໝ່","error");
+        return;
+      }
+      showAuthResultDialog(loginError || "ເຂົ້າສູ່ລະບົບບໍ່ສຳເລັດ","error");
 
     }
 
@@ -11097,10 +11159,7 @@ async function loginAccount(){
 
     console.error("Login error:", error);
 
-    showAuthNotice(
-      "ກະລຸນາລອງ Login ໃໝ່ອີກຄັ້ງ",
-      "error"
-    );
+    showAuthResultDialog("ບໍ່ສາມາດເຂົ້າສູ່ລະບົບໄດ້ ກະລຸນາກວດສອບ Email ແລະ Password ແລ້ວລອງໃໝ່","error");
 
   }finally{
     setAuthBusy("loginForm", false);
@@ -11228,57 +11287,18 @@ async function openProfile(){
   document.getElementById("profileEmailInfo").textContent=email;
   document.getElementById("profileEditName").value=name;
   document.getElementById("profileEditEmail").value=email;
-  document.getElementById("profileEditPassword").value="";
-  const currentPasswordInput=document.getElementById("profileCurrentPassword");
-  if(currentPasswordInput)currentPasswordInput.value="";
   const isAdmin=String(user.role||"").toLowerCase()!=="user";
-  const passwordFields=document.getElementById("profilePasswordFields");
-  const passwordToggle=document.getElementById("profilePasswordToggle");
-  if(passwordFields)passwordFields.hidden=true;
-  if(passwordToggle){
-    passwordToggle.hidden=isAdmin;
-    passwordToggle.setAttribute("aria-expanded","false");
-    passwordToggle.classList.remove("is-open");
-  }
   document.getElementById("profileEditForm").hidden=false;
   document.getElementById("profileAdminButton").hidden=!isAdmin;
   document.getElementById("profileModal").classList.add("show");
-}
-
-function toggleProfilePasswordFields(){
- const fields=document.getElementById("profilePasswordFields");
- const toggle=document.getElementById("profilePasswordToggle");
- if(!fields||!toggle)return;
- const willOpen=fields.hidden;
- fields.hidden=!willOpen;
- toggle.setAttribute("aria-expanded",String(willOpen));
- toggle.classList.toggle("is-open",willOpen);
- if(willOpen){
-   document.getElementById("profileCurrentPassword")?.focus();
- }else{
-   const current=document.getElementById("profileCurrentPassword");
-   const next=document.getElementById("profileEditPassword");
-   if(current)current.value="";
-   if(next)next.value="";
- }
 }
 
 async function saveProfileChanges(event){
  if(event)event.preventDefault();
  const user=getLoggedInUser(); if(!user||!user.token)return;
  const payload={token:user.token,name:document.getElementById("profileEditName").value.trim(),email:document.getElementById("profileEditEmail").value.trim()};
- const password=document.getElementById("profileEditPassword").value;
- const currentPassword=document.getElementById("profileCurrentPassword")?.value||"";
- if(String(user.role||"user").toLowerCase()==="user" && password){
-   if(!currentPassword){showAuthNotice("ກະລຸນາໃສ່ລະຫັດຜ່ານປັດຈຸບັນໃຫ້ຖືກຕ້ອງກ່ອນປ່ຽນລະຫັດໃໝ່","warning");document.getElementById("profileCurrentPassword")?.focus();return;}
-   if(password.length<8){showAuthNotice("ລະຫັດຜ່ານໃໝ່ຕ້ອງມີຢ່າງໜ້ອຍ 8 ຕົວອັກສອນ","warning");document.getElementById("profileEditPassword")?.focus();return;}
-   payload.currentPassword=currentPassword;
-   payload.newPassword=password;
- }
  try{const result=await apiRequest("updateProfile",payload,"POST");if(!result||!result.success)throw new Error(result?.message||"ບັນທຶກບໍ່ສຳເລັດ");
   const updated={...user,name:result.user.name,email:result.user.email};localStorage.setItem("laogaming_user",JSON.stringify(updated));
-  document.getElementById("profileEditPassword").value="";
-  const currentInput=document.getElementById("profileCurrentPassword");if(currentInput)currentInput.value="";
   updateLoginStatus();openProfile();showAuthResultDialog("ອັບເດດໂປຣໄຟລ໌ສຳເລັດ");
  }catch(error){showAuthNotice(error.message||"ອັບເດດບໍ່ສຳເລັດ","error");}
 }
@@ -17121,33 +17141,7 @@ function stopX3DOrderPolling(){
 .gmail-payment-box .gmail-bcel-steps>b{color:#1d4d78;font-size:12px}
 </style>
 
-<style id="x3d-profile-password-toggle-style">
-#profileModal .x3d-profile-password-toggle{
-  width:100%; min-height:46px; display:flex; align-items:center; gap:10px;
-  margin:12px 0 0; padding:11px 14px; border:1px solid #c9def5;
-  border-radius:12px; background:#f4f9ff; color:#123b67;
-  font:600 14px/1.35 inherit; text-align:left; cursor:pointer;
-  transition:background .18s ease,border-color .18s ease,transform .18s ease;
-  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
-}
-#profileModal .x3d-profile-password-toggle:hover,
-#profileModal .x3d-profile-password-toggle:focus-visible{
-  background:#eaf4ff; border-color:#78afe8; outline:2px solid transparent;
-}
-#profileModal .x3d-profile-password-toggle:active{transform:scale(.99)}
-#profileModal .x3d-profile-password-toggle[hidden],
-#profileModal #profilePasswordFields[hidden]{display:none!important}
-#profileModal .x3d-profile-password-toggle-arrow{margin-left:auto;font-size:19px;transition:transform .18s ease}
-#profileModal .x3d-profile-password-toggle.is-open .x3d-profile-password-toggle-arrow{transform:rotate(180deg)}
-#profileModal .x3d-profile-password-fields{margin-top:10px;padding:13px;border:1px solid #dce9f7;border-radius:12px;background:#fff}
-#profileModal .x3d-profile-password-help{line-height:1.65;color:#64748b;font-size:12px;margin:7px 0 12px}
-#profileModal .x3d-profile-password-fields label{display:block;margin-top:10px}
-#profileModal .x3d-profile-password-fields input{width:100%;box-sizing:border-box}
-@media(max-width:640px){
- #profileModal .x3d-profile-password-toggle{min-height:48px;font-size:13px}
- #profileModal .x3d-profile-password-fields{padding:11px}
-}
-</style>
+
 
 
 <style id="x3d-profile-auth-responsive-adjustments">
@@ -17507,6 +17501,52 @@ body.dark-mode #homeSiteStats .stock-number{color:#83b7ff!important}
 }
 </style>
 
+
+<style id="x3d-profile-responsive-and-password-layout-20261216">
+#profileModal{padding:clamp(8px,2.2vw,24px)!important;}
+#profileModal .x3d-profile-layout{
+  width:min(960px,calc(100vw - 32px))!important;
+  max-width:960px!important;
+  max-height:calc(100dvh - 32px)!important;
+  margin:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+#profileModal .x3d-profile-body{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  flex:1 1 auto!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+}
+#profileModal .x3d-profile-columns{
+  display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  align-items:start!important;gap:16px!important;width:100%!important;min-width:0!important;
+}
+#profileModal .x3d-profile-info,#profileModal .x3d-profile-edit{
+  width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+}
+#profileModal .x3d-profile-password-fields{
+  display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  margin:8px 0 12px!important;padding:14px!important;
+  border:1px solid #d8efff!important;border-radius:13px!important;background:#f4faff!important;
+}
+#profileModal .x3d-profile-password-fields[hidden]{display:none!important}
+#profileModal .x3d-profile-password-heading{color:#087cff!important;font-size:13px!important;font-weight:950!important}
+#profileModal .x3d-profile-password-help{color:#718399!important;font-size:11px!important;line-height:1.7!important}
+#profileModal .x3d-profile-password-fields label{display:block!important;width:100%!important;box-sizing:border-box!important;margin:10px 0 0!important}
+#profileModal .x3d-profile-password-fields input{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+@media(max-width:760px){
+  #profileModal{padding:8px!important;align-items:center!important}
+  #profileModal .x3d-profile-layout{width:calc(100vw - 16px)!important;max-width:600px!important;max-height:96dvh!important;border-radius:17px!important}
+  #profileModal .x3d-profile-body{padding:12px!important;max-height:calc(96dvh - 58px)!important}
+  #profileModal .x3d-profile-columns{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  #profileModal .x3d-profile-hero{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+}
+@media(max-width:380px){
+  #profileModal .x3d-profile-layout{width:calc(100vw - 10px)!important}
+  #profileModal .x3d-profile-body{padding:9px!important}
+  #profileModal .x3d-profile-password-fields{padding:10px!important}
+}
+</style>
 </html>
 
 <style>
@@ -22424,6 +22464,9 @@ html, body {
 .x3d-bank-logo small{color:white;font-size:9px}
 .x3d-payment-total{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:14px 0;padding:14px;border:1px solid #d8eaff;border-radius:14px;background:#f5faff;color:#607a94;font-size:12px}
 .x3d-payment-total strong{color:#087cff;font-size:21px}
+#paymentModal .x3d-payment-total-inline{width:100%;margin:12px 0 14px;padding:15px 16px;border:2px solid #b9ddff;border-radius:15px;background:linear-gradient(135deg,#eff8ff,#fff);box-shadow:0 7px 18px rgba(8,124,255,.08)}
+#paymentModal .x3d-payment-total-inline span{font-size:13px;font-weight:900;color:#315779}
+#paymentModal .x3d-payment-total-inline strong{font-size:clamp(25px,4vw,32px);font-weight:1000;color:#087cff}
 .x3d-selected-bank-panel{padding:14px;border:1px solid #dceaf7;border-radius:16px;background:#fbfdff}
 .x3d-account-line{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center}
 .x3d-account-line span{grid-column:1/-1;color:#70859b;font-size:12px}
@@ -22497,5 +22540,209 @@ html, body {
   outline: 2px solid #087cff !important;
   outline-offset: 3px !important;
   border-radius: 4px !important;
+}
+</style>
+
+<style id="x3d-profile-final-responsive-no-password">
+#profileModal{box-sizing:border-box!important;padding:clamp(8px,2vw,24px)!important}
+#profileModal .x3d-profile-layout{
+  box-sizing:border-box!important;width:min(960px,calc(100vw - 32px))!important;
+  max-width:960px!important;max-height:calc(100dvh - 32px)!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;margin:auto!important
+}
+#profileModal .x3d-profile-body{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;flex:1 1 auto!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+#profileModal .x3d-profile-columns{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:16px!important;width:100%!important;min-width:0!important;align-items:start!important}
+#profileModal .x3d-profile-info,#profileModal .x3d-profile-edit{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important}
+#profileModal .x3d-profile-edit input{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important}
+@media(max-width:760px){
+ #profileModal{padding:8px!important}
+ #profileModal .x3d-profile-layout{width:calc(100vw - 16px)!important;max-width:600px!important;max-height:96dvh!important}
+ #profileModal .x3d-profile-body{padding:12px!important;max-height:calc(96dvh - 58px)!important}
+ #profileModal .x3d-profile-columns{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+}
+@media(max-width:380px){
+ #profileModal .x3d-profile-layout{width:calc(100vw - 10px)!important}
+ #profileModal .x3d-profile-body{padding:9px!important}
+ #profileModal .x3d-profile-hero{gap:9px!important;padding:10px!important}
+}
+#paymentModal .x3d-bank-back{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-height:44px!important;margin:0 0 14px!important;padding:10px 14px!important;border:1px solid #cfe5fb!important;border-radius:11px!important;background:#f4f9ff!important;color:#087cff!important;font:inherit!important;font-weight:850!important;cursor:pointer!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
+#paymentModal .x3d-bank-back:hover{background:#eaf4ff!important;border-color:#91c5f5!important}
+#paymentModal .x3d-bank-back:focus-visible{outline:3px solid #8ecbff!important;outline-offset:2px!important}
+</style>
+
+<style id="x3d-profile-device-fit-final">
+#profileModal{box-sizing:border-box!important;padding:clamp(8px,2vw,22px)!important;overflow-y:auto!important}
+#profileModal .x3d-profile-layout{
+ box-sizing:border-box!important;width:min(920px,calc(100vw - 32px))!important;
+ max-width:920px!important;max-height:calc(100dvh - 32px)!important;
+ margin:auto!important;display:flex!important;flex-direction:column!important;overflow:hidden!important
+}
+#profileModal .x3d-profile-body{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ flex:1 1 auto!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important
+}
+#profileModal .x3d-profile-hero{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#profileModal .x3d-profile-identity{min-width:0!important;flex:1 1 auto!important}
+#profileModal .x3d-profile-identity h2,#profileModal .x3d-profile-identity .profile-email{
+ max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important
+}
+#profileModal .x3d-profile-columns{
+ display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+ gap:16px!important;width:100%!important;min-width:0!important;align-items:start!important
+}
+#profileModal .x3d-profile-info,#profileModal .x3d-profile-edit{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important
+}
+#profileModal .x3d-profile-info>div{min-width:0!important}
+#profileModal .x3d-profile-info b{min-width:0!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+#profileModal .x3d-profile-edit input{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important}
+@media(max-width:760px){
+ #profileModal{padding:8px!important}
+ #profileModal .x3d-profile-layout{width:calc(100vw - 16px)!important;max-width:600px!important;max-height:96dvh!important}
+ #profileModal .x3d-profile-body{padding:12px!important;max-height:calc(96dvh - 58px)!important}
+ #profileModal .x3d-profile-columns{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #profileModal .x3d-profile-hero{align-items:center!important}
+}
+@media(max-width:390px){
+ #profileModal .x3d-profile-layout{width:calc(100vw - 10px)!important}
+ #profileModal .x3d-profile-body{padding:9px!important}
+ #profileModal .x3d-profile-hero{gap:9px!important;padding:10px!important}
+ #profileModal .x3d-profile-avatar-wrap,#profileModal #profileAvatar{width:58px!important;height:58px!important;flex-basis:58px!important}
+ #profileModal .x3d-profile-identity h2{font-size:14px!important}
+ #profileModal .x3d-profile-identity .profile-email{font-size:10px!important}
+}
+#paymentModal .x3d-payment-bank-head{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;
+ width:100%!important;min-width:0!important;margin:2px 0 16px!important;padding:12px!important;
+ border:1px solid #d7eaff!important;border-radius:14px!important;background:#f5faff!important;box-sizing:border-box!important
+}
+#paymentModal .x3d-payment-bank-head>img{
+ display:block!important;flex:0 0 48px!important;width:48px!important;height:48px!important;
+ object-fit:contain!important;border-radius:10px!important;background:#fff!important;padding:4px!important;box-sizing:border-box!important
+}
+#paymentModal .x3d-payment-bank-head .x3d-qr-heading{min-width:0!important;margin:0!important;text-align:left!important}
+#paymentModal .x3d-payment-bank-head .x3d-qr-heading h3{margin:0 0 3px!important}
+#paymentModal .x3d-payment-bank-head .x3d-qr-heading p{margin:0!important;overflow-wrap:anywhere!important}
+#paymentModal .x3d-account-display{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;padding:14px!important;
+ border:1px solid #d7eaff!important;border-radius:14px!important;background:#fff!important;
+ display:flex!important;flex-direction:column!important;gap:13px!important
+}
+#paymentModal .x3d-account-brand{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important}
+#paymentModal .x3d-account-brand img{
+ display:block!important;flex:0 0 38px!important;width:38px!important;height:38px!important;
+ object-fit:contain!important;padding:3px!important;border:1px solid #e2effb!important;border-radius:9px!important;background:#fff!important
+}
+#paymentModal .x3d-account-brand div{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
+#paymentModal .x3d-account-brand strong{color:#174b78!important;font-size:13px!important;font-weight:900!important}
+#paymentModal .x3d-account-brand span{color:#718ba5!important;font-size:10px!important;overflow-wrap:anywhere!important}
+#paymentModal .x3d-account-qr{width:min(100%,310px)!important;margin:0 auto!important;padding:10px!important;background:#fff!important;border:1px solid #e0edf8!important;border-radius:12px!important;box-sizing:border-box!important}
+#paymentModal .x3d-account-qr img{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important}
+#paymentModal .x3d-account-number,#paymentModal .x3d-account-holder{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+ flex-wrap:wrap!important;padding:11px 12px!important;border:1px solid #e3eef9!important;border-radius:10px!important;background:#f7fbff!important
+}
+#paymentModal .x3d-account-number span,#paymentModal .x3d-account-holder span{color:#71869b!important;font-size:11px!important;font-weight:700!important}
+#paymentModal .x3d-account-number strong,#paymentModal .x3d-account-holder strong{
+ color:#174b78!important;font-size:14px!important;font-weight:900!important;overflow-wrap:anywhere!important;word-break:break-word!important
+}
+#paymentModal .x3d-account-number button{
+ flex:0 0 auto!important;border:1px solid #cfe5fb!important;border-radius:8px!important;padding:6px 10px!important;
+ background:#eaf5ff!important;color:#087cff!important;font:inherit!important;font-size:11px!important;font-weight:800!important;cursor:pointer!important
+}
+@media(max-width:420px){
+ #paymentModal .x3d-payment-bank-head{gap:9px!important;padding:10px!important}
+ #paymentModal .x3d-payment-bank-head>img{flex-basis:42px!important;width:42px!important;height:42px!important}
+ #paymentModal .x3d-account-display{padding:10px!important}
+ #paymentModal .x3d-account-number strong,#paymentModal .x3d-account-holder strong{font-size:12px!important}
+}
+</style>
+
+<style id="x3d-payment-header-final-layout">
+#paymentModal .x3d-payment-bank-head{
+ display:flex!important;align-items:center!important;gap:10px!important;
+ width:100%!important;min-width:0!important;margin:2px 0 14px!important;
+ padding:11px!important;border:1px solid #d7eaff!important;border-radius:14px!important;
+ background:#f5faff!important;box-sizing:border-box!important
+}
+#paymentModal .x3d-payment-bank-head>img{
+ display:block!important;flex:0 0 46px!important;width:46px!important;height:46px!important;
+ object-fit:contain!important;border-radius:10px!important;background:#fff!important;padding:3px!important;
+ box-sizing:border-box!important
+}
+#paymentModal .x3d-payment-bank-head .x3d-bank-back{
+ display:grid!important;place-items:center!important;flex:0 0 34px!important;
+ width:34px!important;height:34px!important;min-height:34px!important;margin:0!important;
+ padding:0!important;border:1px solid #cfe5fb!important;border-radius:9px!important;
+ background:#fff!important;color:#087cff!important;font-size:19px!important;font-weight:900!important;
+ line-height:1!important;cursor:pointer!important;touch-action:manipulation!important
+}
+#paymentModal .x3d-payment-bank-head .x3d-qr-heading{
+ flex:1 1 auto!important;min-width:0!important;margin:0!important;text-align:left!important
+}
+#paymentModal .x3d-payment-bank-head .x3d-qr-heading h3{
+ margin:0 0 2px!important;color:#174b78!important;font-size:16px!important;font-weight:900!important
+}
+#paymentModal .x3d-payment-bank-head .x3d-qr-heading p{
+ margin:0!important;color:#718ba5!important;font-size:11px!important;overflow-wrap:anywhere!important
+}
+#paymentModal .x3d-payment-total-inline{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;flex-wrap:wrap!important;width:100%!important;margin:7px 0 0!important;
+ padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+ color:#607a94!important;font-size:10px!important;box-sizing:border-box!important
+}
+#paymentModal .x3d-payment-total-inline strong{
+ color:#087cff!important;font-size:17px!important;font-weight:950!important;white-space:nowrap!important
+}
+#paymentModal .x3d-account-qr{position:relative!important;overflow:hidden!important}
+#paymentModal .x3d-qr-scan-line{
+ position:absolute!important;left:3%!important;right:3%!important;top:1%!important;height:3px!important;
+ z-index:5!important;pointer-events:none!important;
+ background:linear-gradient(90deg,transparent,#21a6ff 18%,#fff 50%,#21a6ff 82%,transparent)!important;
+ box-shadow:0 0 12px 3px rgba(31,148,255,.48)!important;
+ animation:x3dQrScan 2.6s ease-in-out infinite alternate!important
+}
+@keyframes x3dQrScan{0%{top:1%}100%{top:98%}}
+@media(max-width:420px){
+ #paymentModal .x3d-payment-bank-head{gap:7px!important;padding:9px!important}
+ #paymentModal .x3d-payment-bank-head .x3d-bank-back{flex-basis:30px!important;width:30px!important;height:30px!important;min-height:30px!important}
+ #paymentModal .x3d-payment-bank-head>img{flex-basis:39px!important;width:39px!important;height:39px!important}
+ #paymentModal .x3d-payment-bank-head .x3d-qr-heading h3{font-size:14px!important}
+ #paymentModal .x3d-payment-total-inline strong{font-size:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #paymentModal .x3d-qr-scan-line{animation:none!important;top:50%!important}
+}
+</style>
+
+<style>
+#paymentModal .x3d-account-holder{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#paymentModal .x3d-account-holder>span{flex-basis:100%}
+#paymentModal .x3d-account-holder>strong{flex:1 1 auto;min-width:0}
+#paymentModal .x3d-copy-holder{border:1px solid #a8d4ff;border-radius:9px;background:#edf7ff;color:#0876d9;padding:8px 11px;font-size:12px;font-weight:800;cursor:pointer}
+#paymentModal .x3d-copy-holder:active{transform:scale(.97)}
+#paymentModal .x3d-account-display>.x3d-payment-total-inline{margin:14px 0 0}
+</style>
+
+<style id="x3d-light-blue-qr-scan-enhancement">
+/* Light-blue scanner beam over the payment QR */
+#paymentModal .x3d-account-qr{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#paymentModal .x3d-account-qr:before{
+ content:"";position:absolute;left:0;right:0;top:-30%;height:30%;z-index:4;pointer-events:none;
+ background:linear-gradient(180deg,transparent 0%,rgba(85,190,255,.05) 18%,rgba(72,177,255,.22) 72%,rgba(255,255,255,.55) 100%);
+ animation:x3dQrBlueSweep 2.8s ease-in-out infinite alternate;
+}
+#paymentModal .x3d-account-qr .x3d-qr-scan-line{
+ height:3px!important;left:1%!important;right:1%!important;z-index:6!important;
+ background:linear-gradient(90deg,transparent 0%,#55c5ff 18%,#fff 50%,#55c5ff 82%,transparent 100%)!important;
+ box-shadow:0 0 7px 2px rgba(67,177,255,.7),0 0 18px 5px rgba(43,150,255,.38)!important;
+ animation:x3dQrBlueLine 2.8s ease-in-out infinite alternate!important;
+}
+@keyframes x3dQrBlueSweep{0%{top:-30%}100%{top:100%}}
+@keyframes x3dQrBlueLine{0%{top:1%}100%{top:98%}}
+@media(prefers-reduced-motion:reduce){
+ #paymentModal .x3d-account-qr:before{animation:none!important;display:none!important}
+ #paymentModal .x3d-account-qr .x3d-qr-scan-line{animation:none!important;top:50%!important}
 }
 </style>
