@@ -9062,6 +9062,177 @@ function openDetail(id){
     `;
   });
 
+
+  // Dedicated replacement layout for Game ID products only.
+  // Other product types continue through the original detail renderer unchanged.
+  const gameIdType = String(product.productType || "").trim().toLowerCase().replace(/[\s-]+/g, "_");
+  const gameIdCategory = String(product.category || "").trim().toLowerCase();
+  const gameIdGame = String(product.gameName || "").trim().toLowerCase();
+  const isGameIdDetail = !helperProduct && (
+    ["game_id", "gameid", "game_account", "game_account_id"].includes(gameIdType) ||
+    /game[\s_-]*id|ໄອດີເກມ/.test(gameIdCategory) ||
+    /free[\s_-]*fire/.test(gameIdGame)
+  );
+
+  if (isGameIdDetail) {
+    const loggedInForGameId = !!(typeof getLoggedInUser === "function" && getLoggedInUser());
+    const gameIdShareUrl = (() => { const u = new URL(window.location.href); u.hash = ""; u.searchParams.set("productId", String(product.id)); return u.toString(); })();
+    const gameIdShareTitle = String(product.name || "Game ID");
+    const gameIdShareText = `${gameIdShareTitle} - ${product.price != null ? formatPrice(product.price) : ""}`;
+    const gameIdGalleryMarkup = detailGallery.map((img,index)=>`
+      <button class="gid-thumb detail-thumb ${index===0 ? "active" : ""}" type="button"
+        onclick="setDetailImage(${index})" aria-label="ເບິ່ງຮູບ ${index+1}">
+        <img src="${img}" alt="${escapeHtml(gameIdShareTitle)} ${index+1}" loading="lazy">
+      </button>`).join("");
+    const gameIdUnitPrice = product.price != null ? formatPrice(product.price) : "ສອບຖາມລາຄາ";
+    const gameIdTotalPrice = product.price != null ? formatPrice(Number(product.price) * Math.max(1,window.detailSelectedQty||1)) : "ສອບຖາມລາຄາ";
+    const gameIdBuyAction = `openPayment(${JSON.stringify(String(product.id)).replace(/'/g,"\\u0027")})`;
+
+    document.getElementById("detailContent").innerHTML = `
+      <div class="gid-page">
+        <div class="gid-layout">
+          <div class="gid-left">
+            <section class="gid-gallery-card">
+              <nav class="gid-breadcrumb" aria-label="breadcrumb">
+                <a href="#home" onclick="closeDetail();showPage('home');return false;">ໜ້າຫຼັກ</a>
+                <span>›</span>
+                <a href="#homeProducts" onclick="closeDetail();showPage('home');document.getElementById('homeProducts')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">ລາຍການສິນຄ້າ</a>
+                <span>›</span><strong>ລາຍລະອຽດ</strong>
+              </nav>
+              <div class="gid-main-image">
+                <img id="detailMainImage" src="${product.image || ""}" alt="${escapeHtml(gameIdShareTitle)}">
+                ${detailGallery.length > 1 ? `
+                  <button class="gid-image-arrow prev" type="button" onclick="moveDetailImage(-1)" aria-label="ຮູບກ່ອນໜ້າ">‹</button>
+                  <button class="gid-image-arrow next" type="button" onclick="moveDetailImage(1)" aria-label="ຮູບຕໍ່ໄປ">›</button>
+                  <span class="gid-image-count" id="galleryCounter">1 / ${detailGallery.length}</span>` : ""}
+              </div>
+              ${gameIdGalleryMarkup ? `<div class="gid-thumbnails">${gameIdGalleryMarkup}</div>` : ""}
+            </section>
+            <section class="gid-info-card">
+              <h3><span class="gid-info-icon">ⓘ</span> ຂໍ້ມູນສິນຄ້າ</h3>
+              <div class="gid-info-row"><span>ໝວດໝູ່</span><strong>${escapeHtml(String(product.category || product.gameName || "Free Fire"))}</strong></div>
+              <div class="gid-info-row"><span>ສະຖານະ</span><strong class="${available ? "available" : "sold"}"><i></i>${available ? "ພ້ອມຂາຍ" : "ຂາຍແລ້ວ"}</strong></div>
+              <div class="gid-info-row"><span>ຄົງເຫຼືອ</span><strong>${Math.max(0,qty).toLocaleString("en-US")} ຊິ້ນ</strong></div>
+              <div class="gid-info-row"><span>ຂາຍໄປແລ້ວ</span><strong>${Math.max(0,Number(product.soldCount || 0)).toLocaleString("en-US")} ຊິ້ນ</strong></div>
+              <div class="gid-info-row"><span>ປະເພດສິນຄ້າ</span><strong>ສິນຄ້າທົ່ວໄປ</strong></div>
+            </section>
+          </div>
+
+          <div class="gid-right">
+            <h1 class="gid-product-title">${escapeHtml(gameIdShareTitle)}</h1>
+            <section class="gid-description-card">
+              <div class="gid-product-code"><span class="gid-code-icon">▤</span><span>ID ສິນຄ້າ:</span><strong>${escapeHtml(String(product.id ?? ""))}</strong>
+                <button type="button" onclick='navigator.clipboard?.writeText(${JSON.stringify(String(product.id ?? ""))}).then(()=>{this.textContent="ຄັດລອກແລ້ວ";setTimeout(()=>this.textContent="ຄັດລອກ",1400)}).catch(()=>{})'>ຄັດລອກ</button>
+              </div>
+              <div class="gid-stock-banner ${available ? "" : "is-sold"}">
+                <span class="gid-check">${available ? "✓" : "!"}</span>
+                <span>${available ? `ມີສິນຄ້າພ້ອມຂາຍ <b>${qty}</b> ຊິ້ນ` : "ສິນຄ້າໝົດແລ້ວ"}</span>
+              </div>
+              <div class="gid-description-list">
+                <div class="gid-description-heading"><span class="gid-description-check">✓</span><div><b>ລາຍລະອຽດສິນຄ້າ</b><small>ຂໍ້ມູນສຳຄັນກ່ອນສັ່ງຊື້</small></div></div>
+                ${normalizeProductDescription(product.description).map((desc,index)=>`
+                  <div class="gid-description-row"><span class="gid-description-plus">${index===0 ? "✓" : "+"}</span><span>${escapeHtml(desc)}</span></div>
+                `).join("") || `<div class="gid-description-row"><span class="gid-description-plus">✓</span><span>ກະລຸນາກວດສອບຂໍ້ມູນສິນຄ້າກ່ອນສັ່ງຊື້</span></div>`}
+              </div>
+            </section>
+            <section class="gid-trust-card"><span>✓</span><div><b>ຊື້ຂາຍຜ່ານລະບົບຮ້ານ</b><small>ກວດສອບລາຍລະອຽດກ່ອນຢືນຢັນການສັ່ງຊື້</small></div></section>
+            <div class="gid-price-line"><span>ລາຄາຕໍ່ຊິ້ນ</span><strong>${gameIdUnitPrice}</strong></div>
+            <div class="gid-quantity-row"><span>ຈຳນວນສິນຄ້າ</span><div class="gid-stepper">
+              <button type="button" id="detailQtyMinus" onclick="changeDetailQuantity(-1)" ${available ? "" : "disabled"} aria-label="ຫຼຸດຈຳນວນ">−</button>
+              <output id="detailQtyValue">${available ? 1 : 0}</output>
+              <button type="button" id="detailQtyPlus" onclick="changeDetailQuantity(1)" ${available && qty>1 ? "" : "disabled"} aria-label="ເພີ່ມຈຳນວນ">+</button>
+            </div></div>
+            <div class="gid-total-line"><span>ລາຄາລວມທັງສິ້ນ</span><strong id="detailTotalPrice">${gameIdTotalPrice}</strong></div>
+            ${loggedInForGameId
+              ? `<button class="gid-buy-button" type="button" ${available && !installmentOnly ? `onclick='${gameIdBuyAction}'` : "disabled"}><svg class="gid-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 12.2a2 2 0 0 0 2 1.8h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="gid-buy-label">${installmentOnly ? "ຕິດຜ່ອນ" : available ? "ຢືນຢັນການສັ່ງຊື້" : "ສິນຄ້າໝົດແລ້ວ"}</span></button>`
+              : `<button class="gid-buy-button" type="button" onclick="openLogin()"><svg class="gid-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span class="gid-buy-label">ເຂົ້າສູ່ລະບົບເພື່ອສັ່ງຊື້</span></button>`}
+            <div class="gid-share-area">
+              <span>ແຊຣ໌ສິນຄ້ານີ້</span>
+              <div class="gid-share-buttons" id="gidShareButtons">
+                <button class="line" type="button" data-share="line" title="LINE" aria-label="ແຊຣ໌ LINE"><b>LINE</b></button>
+                <button class="facebook" type="button" data-share="facebook" title="Facebook" aria-label="ແຊຣ໌ Facebook"><b>f</b></button>
+                <button class="messenger" type="button" data-share="messenger" title="Messenger" aria-label="ແຊຣ໌ Messenger"><b>ϟ</b></button>
+                <button class="discord" type="button" data-share="discord" title="Discord" aria-label="ແຊຣ໌ Discord"><b>◉</b></button>
+                <button class="x" type="button" data-share="x" title="X" aria-label="ແຊຣ໌ X"><b>𝕏</b></button>
+                <button class="telegram" type="button" data-share="telegram" title="Telegram" aria-label="ແຊຣ໌ Telegram"><b>➤</b></button>
+                <button class="whatsapp" type="button" data-share="whatsapp" title="WhatsApp" aria-label="ແຊຣ໌ WhatsApp"><b>◔</b></button>
+                <button class="copy" type="button" data-share="copy" title="ຄັດລອກລິ້ງ" aria-label="ຄັດລອກລິ້ງ">▢</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+    const gameIdModal = document.getElementById("detailModal");
+    gameIdModal.classList.add("game-id-redesign-active");
+    gameIdModal.classList.add("show");
+    document.body.classList.add("product-detail-open");
+
+    // Bind share controls as real buttons after rendering; no inline JavaScript in HTML attributes.
+    const shareRoot = document.getElementById("gidShareButtons");
+    if (shareRoot) {
+      shareRoot.addEventListener("click", async function(event) {
+        const button = event.target.closest("button[data-share]");
+        if (!button) return;
+        const platform = button.dataset.share;
+        const url = gameIdShareUrl;
+        const title = gameIdShareTitle;
+        const text = gameIdShareText;
+        const encodedUrl = encodeURIComponent(url);
+        const encodedText = encodeURIComponent(text);
+        const destinations = {
+          line: "https://social-plugins.line.me/lineit/share?url=" + encodedUrl,
+          facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodedUrl,
+          messenger: "https://www.facebook.com/sharer/sharer.php?u=" + encodedUrl,
+          x: "https://twitter.com/intent/tweet?url=" + encodedUrl + "&text=" + encodedText,
+          telegram: "https://t.me/share/url?url=" + encodedUrl + "&text=" + encodedText,
+          whatsapp: "https://wa.me/?text=" + encodeURIComponent(text + " " + url)
+        };
+        if (platform === "copy" || platform === "discord" || platform === "messenger") {
+          const _serviceWindow = platform === "discord"
+            ? window.open("https://discord.com/app", "_blank", "noopener,noreferrer")
+            : (platform === "messenger" ? window.open("https://www.messenger.com/", "_blank", "noopener,noreferrer") : null);
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(url);
+            } else {
+              const temporary = document.createElement("textarea");
+              temporary.value = url;
+              temporary.style.position = "fixed";
+              temporary.style.opacity = "0";
+              document.body.appendChild(temporary);
+              temporary.select();
+              const copied = document.execCommand("copy");
+              temporary.remove();
+              if (!copied) throw new Error("copy failed");
+            }
+            if (typeof showAuthNotice === "function") {
+              const handoffMessage = platform === "discord"
+                ? "ຄັດລອກລິ້ງແລ້ວ ນຳໄປວາງໃນ Discord ໄດ້ເລີຍ"
+                : (platform === "messenger" ? "ຄັດລອກລິ້ງແລ້ວ ນຳໄປວາງໃນ Messenger ໄດ້ເລີຍ" : "ຄັດລອກລິ້ງສິນຄ້າແລ້ວ");
+              showAuthNotice(handoffMessage, "success");
+            } else {
+              alert("ຄັດລອກລິ້ງສິນຄ້າແລ້ວ");
+            }
+          } catch (error) {
+            window.prompt("ຄັດລອກລິ້ງສິນຄ້າ:", url);
+          }
+          return;
+        }
+        if (platform === "native" && navigator.share) {
+          try { await navigator.share({ title, text, url }); } catch (error) {}
+          return;
+        }
+        const destination = destinations[platform];
+        if (destination) window.open(destination, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    preloadDetailGallery();
+    return;
+  }
+  document.getElementById("detailModal").classList.remove("game-id-redesign-active");
+
   document.getElementById("detailContent").innerHTML=`
     <div class="detail-marketplace ${helperProduct ? "helper-detail-marketplace" : ""}">
 
@@ -9301,6 +9472,7 @@ function changeMainImage(url){
 }
 
 function closeDetail(){
+  document.getElementById("detailModal")?.classList.remove("game-id-redesign-active");
 
  document
  .getElementById("detailModal")
@@ -9593,8 +9765,12 @@ function openPayment(id){
    const detailModal=document.getElementById("detailModal");
    if(detailModal) detailModal.classList.remove("show");
 
-   // Show the confirmation dialog from the supplied example first.
-   showLoginRequiredDialog();
+   // ເດັ້ງໄປໜ້າ Login / Register ທັນທີ
+   openLogin();
+   showAuthNotice(
+     "ກະລຸນາເຂົ້າສູ່ລະບົບ ຫຼື ສະໝັກສະມາຊິກກ່ອນສັ່ງຊື້",
+     "warning"
+   );
    return;
  }
 
@@ -9624,7 +9800,8 @@ function sendWhatsApp(id){
  if(!purchaseUser || !purchaseUser.token || !["user","admin"].includes(String(purchaseUser.role || "user").toLowerCase())){
   sessionStorage.setItem("laogaming_pending_product",String(id));
   sessionStorage.setItem("laogaming_pending_quantity",String(window.currentPurchaseQty||window.detailSelectedQty||1));
-  showLoginRequiredDialog();
+  openLogin();
+  showAuthNotice("ກະລຸນາເຂົ້າສູ່ລະບົບ ຫຼື ສະໝັກສະມາຊິກກ່ອນສັ່ງຊື້","warning");
   return;
  }
 const checkbox=
@@ -10575,6 +10752,23 @@ function safeOrdersForLocalCache(orders){
   });
 }
 
+function openGameIdProductFromLink(){
+  try{
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("productId");
+    if(!productId) return;
+    const product = products.find(item => String(item.id) === String(productId));
+    if(!product) return;
+    const type = String(product.productType || "").trim().toLowerCase().replace(/[\s-]+/g, "_");
+    const category = String(product.category || "").trim().toLowerCase();
+    const game = String(product.gameName || "").trim().toLowerCase();
+    const isGameId = ["game_id","gameid","game_account","game_account_id"].includes(type) ||
+      /game[\s_-]*id|ໄອດີເກມ/.test(category) || /free[\s_-]*fire/.test(game);
+    if(isGameId) openDetail(product.id);
+  }catch(error){ console.warn("Game ID product link could not be opened:", error); }
+}
+window.addEventListener("hashchange", openGameIdProductFromLink);
+
 async function loadProductsFromAPI(){
   try{
     const result = await apiRequest("getProducts", {}, "GET");
@@ -10621,6 +10815,7 @@ async function loadProductsFromAPI(){
     });
     renderProducts();
     loadPublicCategories();
+    openGameIdProductFromLink();
   }catch(error){
     console.error("Load products API error:", error);
     products = [];
@@ -10655,29 +10850,6 @@ startLiveStockRefresh();
 document.addEventListener("visibilitychange", function(){
   if(document.visibilityState === "visible") loadProductsFromAPI();
 });
-
-function showLoginRequiredDialog(){
-  const existing=document.getElementById("x3dLoginRequiredDialog");
-  if(existing) existing.remove();
-  const overlay=document.createElement("div");
-  overlay.id="x3dLoginRequiredDialog";
-  overlay.style.cssText="position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:14px;background:rgba(0,0,0,.48);backdrop-filter:blur(2px)";
-  overlay.innerHTML=`<div role="alertdialog" aria-modal="true" aria-labelledby="x3dLoginRequiredTitle" style="width:min(480px,100%);min-height:315px;padding:36px 24px 24px;border-radius:5px;background:#fff;text-align:center;box-shadow:0 12px 42px rgba(0,0,0,.2);font-family:inherit"><div aria-hidden="true" style="width:80px;height:80px;margin:0 auto 28px;border:3px solid #f2c18f;border-radius:50%;display:grid;place-items:center;color:#f2b77f;font-size:54px;font-weight:300;line-height:1">!</div><h2 id="x3dLoginRequiredTitle" style="margin:0 0 14px;color:#222;font-size:25px;font-weight:800">Please log in</h2><p style="margin:0 0 28px;color:#777;font-size:15px;line-height:1.7">You need to log in before you can purchase this product.</p><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button type="button" data-login-required-action="login" style="min-width:96px;padding:12px 18px;border:0;border-radius:5px;background:#7161d9;color:#fff;font-weight:700;cursor:pointer">Log in</button><button type="button" data-login-required-action="cancel" style="min-width:96px;padding:12px 18px;border:0;border-radius:5px;background:#737b83;color:#fff;font-weight:700;cursor:pointer">Cancel</button></div></div>`;
-  document.body.appendChild(overlay);
-  overlay.addEventListener("click",function(event){
-    const action=event.target&&event.target.getAttribute("data-login-required-action");
-    if(action==="login"){
-      overlay.remove();
-      openLogin();
-    }else if(action==="cancel" || event.target===overlay){
-      sessionStorage.removeItem("laogaming_pending_product");
-      sessionStorage.removeItem("laogaming_pending_quantity");
-      overlay.remove();
-    }
-  });
-  const cancel=overlay.querySelector('[data-login-required-action="cancel"]');
-  if(cancel) cancel.focus();
-}
 
 function openLogin(){
   const login = document.getElementById("loginModal");
@@ -10738,9 +10910,17 @@ function setAuthBusy(formId, busy, label){
 }
 
 function showAuthNotice(message,type){
- // All authentication notices use the same centered dialog and icon style.
- // Only an explicit success response may display the green checkmark.
- showAuthResultDialog(message, type === "success" ? "success" : "error");
+ const box=document.getElementById("authNotice");
+ const text=document.getElementById("authNoticeText");
+ const icon=document.getElementById("authNoticeIcon");
+ if(!box || !text) return;
+ clearTimeout(window.__authNoticeTimer);
+ box.classList.remove("success","error","warning");
+ box.classList.add(type==="success" ? "success" : (type==="warning" ? "warning" : "error"));
+ if(icon) icon.textContent=type==="success" ? "✓" : (type==="warning" ? "⚠" : "!");
+ text.textContent=message;
+ box.classList.add("show");
+ window.__authNoticeTimer=setTimeout(function(){box.classList.remove("show");},3200);
 }
 
 
@@ -10759,33 +10939,16 @@ function setResetBusy(button,busy,label){
 async function requestPasswordResetCode(){
  const email=document.getElementById("resetEmail").value.trim().toLowerCase();
  const button=document.getElementById("requestResetCodeButton");
- const codeFields=document.getElementById("resetCodeFields");
- if(codeFields) codeFields.hidden=true;
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-   showAuthResultDialog("ກະລຸນາໃສ່ Email ໃຫ້ຖືກຕ້ອງ","error");
-   return;
- }
- setResetBusy(button,true,"ກຳລັງກວດສອບ...");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAuthNotice("ກະລຸນາໃສ່ Email ໃຫ້ຖືກຕ້ອງ","warning");return;}
+ setResetBusy(button,true,"ກຳລັງສົ່ງ...");
  try{
-   const result=await authRequest("requestPasswordReset",{email:email});
-   // apiRequest/authRequest may return an error object. Never infer success.
-   if(!result || result.success !== true || result.code !== "OTP_SENT"){
-     const code=String(result && result.code || "");
-     const fallback=code==="ACCOUNT_NOT_FOUND"
-       ? "ບໍ່ພົບບັນຊີ Email ນີ້ໃນລະບົບເວັບ. ກະລຸນາກວດສອບ Email ຫຼື ສະໝັກບັນຊີໃໝ່"
-       : "ບໍ່ສາມາດສົ່ງລະຫັດຢືນຢັນໄດ້. ກະລຸນາກວດສອບ Email ແລະລອງໃໝ່";
-     showAuthResultDialog((result && result.message) || fallback,"error");
-     return;
-   }
-   if(codeFields) codeFields.hidden=false;
-   showAuthResultDialog("ກວດພົບບັນຊີ Email ນີ້ໃນລະບົບແລ້ວ. ລະຫັດຢືນຢັນ 6 ຕົວໄດ້ຖືກສົ່ງໄປທາງ Email ຂອງທ່ານແລ້ວ. ກະລຸນາກວດ Inbox ແລະ Spam ແລ້ວນຳລະຫັດມາປ້ອນ","success");
- }catch(e){
-   showAuthResultDialog(e.message || "ບໍ່ສາມາດສົ່ງລະຫັດຢືນຢັນໄດ້. ກະລຸນາລອງໃໝ່","error");
- }finally{
-   setResetBusy(button,false);
- }
+  const result=await authRequest("requestPasswordReset",{email});
+  if(!result||!result.success)throw new Error(result&&result.message||"ບໍ່ສາມາດສົ່ງລະຫັດໄດ້");
+  document.getElementById("resetCodeFields").hidden=false;
+  showAuthNotice("ຖ້າ Email ນີ້ມີບັນຊີ ລະຫັດຢືນຢັນຈະຖືກສົ່ງໄປແລ້ວ. ກວດ Inbox ແລະ Spam.","success");
+ }catch(e){showAuthNotice(e.message||"ສົ່ງລະຫັດບໍ່ສຳເລັດ","warning");}
+ finally{setResetBusy(button,false);}
 }
-
 async function confirmPasswordReset(){
  const email=document.getElementById("resetEmail").value.trim().toLowerCase();
  const code=document.getElementById("resetOtp").value.trim();
@@ -10809,45 +10972,16 @@ async function confirmPasswordReset(){
 }
 
 
-function showAuthResultDialog(message, type){
- const isSuccess = type === "success";
- const old=document.getElementById("x3dAuthResultDialog");
- if(old) old.remove();
-
- const overlay=document.createElement("div");
- overlay.id="x3dAuthResultDialog";
- overlay.style.cssText="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:22px;background:rgba(8,35,64,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)";
-
- const card=document.createElement("div");
- card.setAttribute("role","alertdialog");
- card.setAttribute("aria-modal","true");
- card.setAttribute("aria-labelledby","x3dAuthDialogTitle");
- card.style.cssText="box-sizing:border-box;width:min(460px,100%);min-height:280px;padding:32px 26px 25px;border:1px solid rgba(255,255,255,.8);border-radius:25px;background:rgba(255,255,255,.97);text-align:center;box-shadow:0 22px 65px rgba(0,35,75,.25);display:flex;flex-direction:column;align-items:center;justify-content:center";
-
- const icon=document.createElement("div");
- icon.textContent=isSuccess?"✓":"×";
- icon.style.cssText="width:80px;height:80px;box-sizing:border-box;margin:0 auto 20px;border:3px solid "+(isSuccess?"#20b77a":"#e9434d")+";border-radius:50%;display:grid;place-items:center;color:"+(isSuccess?"#20b77a":"#e9434d")+";font-size:54px;font-weight:400;line-height:1;background:"+(isSuccess?"#f0fff7":"#fff5f5")+";box-shadow:0 5px 18px "+(isSuccess?"rgba(32,183,122,.10)":"rgba(233,67,77,.10)");
-
- const title=document.createElement("h2");
- title.id="x3dAuthDialogTitle";
- title.textContent=isSuccess?"ສຳເລັດ":"ກວດສອບບໍ່ຜ່ານ";
- title.style.cssText="margin:0 0 12px;color:#176a98;font-size:22px;font-weight:800;line-height:1.35";
-
- const desc=document.createElement("p");
- desc.textContent=String(message|| (isSuccess?"ເຂົ້າສູ່ລະບົບສຳເລັດ":"ກະລຸນາກວດສອບຂໍ້ມູນແລ້ວລອງໃໝ່"));
- desc.style.cssText="margin:0 0 22px;max-width:100%;color:#687b8c;font-size:14px;font-weight:600;line-height:1.8;overflow-wrap:anywhere";
-
- const button=document.createElement("button");
- button.type="button";
- button.textContent="ຕົກລົງ";
- button.style.cssText="min-width:112px;padding:12px 28px;border:0;border-radius:13px;background:linear-gradient(110deg,#1599ee,#35b9f4);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 5px 15px rgba(24,157,235,.22)";
- const close=()=>overlay.remove();
- button.addEventListener("click",close);
- overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
- card.append(icon,title,desc,button);
- overlay.appendChild(card);
+function showAuthResultDialog(message){
+ const old=document.getElementById("x3dAuthResultDialog");if(old)old.remove();
+ const overlay=document.createElement("div");overlay.id="x3dAuthResultDialog";
+ overlay.style.cssText="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:18px;background:rgba(10,30,55,.42);backdrop-filter:blur(5px)";
+ overlay.innerHTML=`<div role="alertdialog" aria-modal="true" style="width:min(360px,100%);padding:25px 22px;border-radius:22px;background:#fff;text-align:center;box-shadow:0 20px 60px rgba(0,50,100,.2)"><div style="width:62px;height:62px;margin:0 auto 13px;display:grid;place-items:center;border-radius:50%;background:#e9f9ef;color:#16a34a;font-size:35px;font-weight:900">✓</div><h3 style="margin:0;color:#1e3d59;font-size:18px">Success</h3><p style="margin:10px 0 20px;color:#718399;font-size:13px;line-height:1.7">${String(message||"Completed successfully.")}</p><button type="button" style="min-width:112px;padding:11px 22px;border:0;border-radius:12px;background:linear-gradient(100deg,#087cff,#20a9ff);color:white;font-weight:900;cursor:pointer">OK</button></div>`;
  document.body.appendChild(overlay);
- button.focus();
+ const close=()=>overlay.remove();
+ overlay.querySelector("button").addEventListener("click",close);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+ overlay.querySelector("button").focus();
 }
 
 async function registerAccount(){
@@ -11020,7 +11154,7 @@ async function registerAccount(){
       }
 
       if(lower.includes("timeout") || msg === "TIMEOUT"){
-        showAuthResultDialog("ລະບົບຕອບຊ້າ ກະລຸນາລອງໃໝ່ອີກຄັ້ງ","error");
+        showAuthNotice("ລະບົບຕອບຊ້າ — ກະລຸນາລອງໃໝ່", "error");
         return;
       }
 
@@ -11054,9 +11188,7 @@ async function loginAccount(){
   const identifier = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
   if(!identifier || !password){
-    showAuthResultDialog("ກະລຸນາໃສ່ "+(!identifier ? "Email ຫຼື Username" : "Password")+" ໃຫ້ຄົບກ່ອນເຂົ້າສູ່ລະບົບ","error");
-    if(!identifier) document.getElementById("loginEmail").focus();
-    else document.getElementById("loginPassword").focus();
+    showAuthNotice("ກະລຸນາໃສ່ Username ຫຼື Email ແລະ Password","warning");
     return;
   }
 
@@ -11071,14 +11203,14 @@ async function loginAccount(){
       password:password
     });
 
-    if(result && result.success && result.token && result.user){
+    if(result.success){
 
       localStorage.setItem(
         "laogaming_user",
         JSON.stringify(Object.assign({}, result.user, {token:result.token || ""}))
       );
 
-      showAuthResultDialog("ທ່ານໄດ້ເຂົ້າສູ່ລະບົບສຳເລັດແລ້ວ","success");
+      showAuthResultDialog("You have signed in successfully.");
 
       closeLogin();
 
@@ -11125,33 +11257,34 @@ async function loginAccount(){
 
     }else{
 
-      const loginError=String((result && (result.message||result.error)) || "LOGIN_FAILED");
-      const loginMessages={
-        LOGIN_IDENTIFIER_REQUIRED:"ກະລຸນາໃສ່ອີເມວ ຫຼືຊື່ຜູ້ໃຊ້",
-        LOGIN_PASSWORD_REQUIRED:"ກະລຸນາໃສ່ລະຫັດຜ່ານ",
-        EMAIL_NOT_FOUND:"ບໍ່ພົບບັນຊີທີ່ໃຊ້ອີເມວນີ້ໃນລະບົບ. ກະລຸນາກວດອີເມວ ຫຼືສະໝັກສະມາຊິກກ່ອນ",
-        USERNAME_NOT_FOUND:"ບໍ່ພົບຊື່ຜູ້ໃຊ້ນີ້ໃນລະບົບ",
-        LOGIN_PASSWORD_INCORRECT:"ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ. ກະລຸນາກວດສອບແລ້ວລອງໃໝ່",
-        ACCOUNT_INACTIVE:"ບັນຊີນີ້ຖືກປິດໃຊ້ງານ. ກະລຸນາຕິດຕໍ່ຜູ້ດູແລລະບົບ"
-      };
-      if(loginMessages[loginError]){
-        showAuthResultDialog(loginMessages[loginError],"error");
-        if(loginError.includes("EMAIL") || loginError.includes("IDENTIFIER") || loginError.includes("USERNAME")){
-          document.getElementById("loginEmail").focus();
-        }else if(loginError.includes("PASSWORD")){
-          document.getElementById("loginPassword").focus();
-        }
+      // ຜິດ Gmail / Password ໃຫ້ສະແດງຂໍ້ຄວາມ Login ຕາມປົກກະຕິ
+      if(result.message !== "TIMEOUT" &&
+         result.message !== "NETWORK_ERROR" &&
+         result.message !== "HTTP_ERROR" &&
+         result.message !== "EMPTY_RESPONSE" &&
+         result.message !== "INVALID_JSON"){
+
+        showAuthNotice(
+          result.message || "Email ຫຼື Password ບໍ່ຖືກຕ້ອງ",
+          "warning"
+        );
+
         return;
       }
-      if(loginError === "TIMEOUT"){
-        showAuthResultDialog("ລະບົບຕອບຊ້າ ກະລຸນາລອງໃໝ່ອີກຄັ້ງ","error");
+
+      if(result.message === "TIMEOUT"){
+        showAuthNotice(
+          "ລະບົບຕອບຊ້າ — ກະລຸນາລອງໃໝ່",
+          "error"
+        );
         return;
       }
-      if(["NETWORK_ERROR","HTTP_ERROR","EMPTY_RESPONSE","INVALID_JSON"].includes(loginError)){
-        showAuthResultDialog("ບໍ່ສາມາດເຊື່ອມຕໍ່ Server ໄດ້ ກະລຸນາລອງໃໝ່","error");
-        return;
-      }
-      showAuthResultDialog(loginError || "ເຂົ້າສູ່ລະບົບບໍ່ສຳເລັດ","error");
+
+      // ບໍ່ສະແດງວ່າ API ລົ້ມເຫຼວແບບຮຸນແຮງ
+      showAuthNotice(
+        "ການເຊື່ອມຕໍ່ຊ້າ — ກະລຸນາລອງ Login ໃໝ່",
+        "error"
+      );
 
     }
 
@@ -11159,7 +11292,10 @@ async function loginAccount(){
 
     console.error("Login error:", error);
 
-    showAuthResultDialog("ບໍ່ສາມາດເຂົ້າສູ່ລະບົບໄດ້ ກະລຸນາກວດສອບ Email ແລະ Password ແລ້ວລອງໃໝ່","error");
+    showAuthNotice(
+      "ກະລຸນາລອງ Login ໃໝ່ອີກຄັ້ງ",
+      "error"
+    );
 
   }finally{
     setAuthBusy("loginForm", false);
@@ -22744,5 +22880,256 @@ html, body {
 @media(prefers-reduced-motion:reduce){
  #paymentModal .x3d-account-qr:before{animation:none!important;display:none!important}
  #paymentModal .x3d-account-qr .x3d-qr-scan-line{animation:none!important;top:50%!important}
+}
+</style>
+
+
+<style id="game-id-page-complete-rebuild">
+/* Complete standalone redesign for Game ID detail page only. */
+#detailModal.game-id-redesign-active{padding:18px!important;align-items:center!important;justify-content:center!important;background:rgba(12,22,38,.62)!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important;z-index:9999!important}
+#detailModal.game-id-redesign-active .modal-box{width:min(calc(100vw - 60px),1500px)!important;max-width:1500px!important;height:min(96vh,1100px)!important;max-height:96vh!important;border-radius:26px!important;background:#f7f9fc!important;overflow:hidden!important;box-shadow:0 24px 90px rgba(4,19,40,.30)!important;display:flex!important;flex-direction:column!important}
+#detailModal.game-id-redesign-active .modal-header{height:62px!important;min-height:62px!important;flex:0 0 62px!important;padding:0 22px!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;background:#fff!important;border-bottom:1px solid #e9eef4!important}
+#detailModal.game-id-redesign-active .modal-header h3{display:none!important}
+#detailModal.game-id-redesign-active .close-modal{width:38px!important;height:38px!important;border-radius:11px!important;background:#f1f4f8!important;color:#536477!important;font-size:24px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#detailModal.game-id-redesign-active .modal-body{padding:30px 24px!important;overflow-y:auto!important;flex:1 1 auto!important;background:linear-gradient(180deg,#f8fafc,#f4f7fb)!important}
+#detailModal.game-id-redesign-active .gid-page{width:100%;max-width:1420px;margin:0 auto;color:#172638;font-family:inherit}
+#detailModal.game-id-redesign-active .gid-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+#detailModal.game-id-redesign-active .gid-left,#detailModal.game-id-redesign-active .gid-right{min-width:0}
+#detailModal.game-id-redesign-active .gid-gallery-card,#detailModal.game-id-redesign-active .gid-info-card{background:#fff;border:1px solid #e5ebf2;border-radius:19px;box-shadow:0 5px 18px rgba(18,48,78,.045)}
+#detailModal.game-id-redesign-active .gid-gallery-card{padding:13px}
+#detailModal.game-id-redesign-active .gid-breadcrumb{display:flex;align-items:center;gap:11px;min-height:28px;margin:0 4px 12px;font-size:11px;color:#8491a0;white-space:nowrap;overflow:hidden}
+#detailModal.game-id-redesign-active .gid-breadcrumb a{color:#1686dc;text-decoration:none;font-weight:700}
+#detailModal.game-id-redesign-active .gid-breadcrumb strong{color:#5e6c7c;font-weight:700}
+#detailModal.game-id-redesign-active .gid-main-image{height:clamp(300px,49vh,560px);position:relative;overflow:hidden;border-radius:14px;background:#101827;border:1px solid #dfe7ef}
+#detailModal.game-id-redesign-active .gid-main-image img{display:block;width:100%;height:100%;object-fit:contain!important;background:#101827}
+#detailModal.game-id-redesign-active .gid-image-arrow{position:absolute;top:50%;transform:translateY(-50%);width:39px;height:39px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(13,25,40,.64);color:white;font-size:30px;line-height:1;cursor:pointer}
+#detailModal.game-id-redesign-active .gid-image-arrow.prev{left:12px}
+#detailModal.game-id-redesign-active .gid-image-arrow.next{right:12px}
+#detailModal.game-id-redesign-active .gid-image-count{position:absolute;right:12px;bottom:11px;padding:5px 9px;border-radius:20px;background:rgba(0,0,0,.58);color:#fff;font-size:11px}
+#detailModal.game-id-redesign-active .gid-thumbnails{display:flex!important;gap:9px;overflow-x:auto;margin-top:12px;padding:1px 0 4px;scrollbar-width:thin}
+#detailModal.game-id-redesign-active .gid-thumb{display:block!important;flex:0 0 82px;width:82px;height:75px;padding:3px;border:1px solid #e1e7ef;border-radius:12px;background:#fff;overflow:hidden;cursor:pointer}
+#detailModal.game-id-redesign-active .gid-thumb.active{border:2px solid #168fe5;box-shadow:0 0 0 2px rgba(22,143,229,.10)}
+#detailModal.game-id-redesign-active .gid-thumb img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:8px}
+#detailModal.game-id-redesign-active .gid-info-card{margin-top:16px;padding:17px 20px}
+#detailModal.game-id-redesign-active .gid-info-card h3{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:14px;font-weight:900;color:#1e2a38}
+#detailModal.game-id-redesign-active .gid-info-icon{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;border-radius:50%;background:#f0f3f6;color:#526477;font-size:16px}
+#detailModal.game-id-redesign-active .gid-info-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #edf0f4;font-size:12px;color:#788494}
+#detailModal.game-id-redesign-active .gid-info-row:last-child{border-bottom:0;padding-bottom:0}
+#detailModal.game-id-redesign-active .gid-info-row strong{color:#1d2937;font-size:12px;text-align:right}
+#detailModal.game-id-redesign-active .gid-info-row strong.available{color:#15945b}
+#detailModal.game-id-redesign-active .gid-info-row strong.sold{color:#d44a4a}
+#detailModal.game-id-redesign-active .gid-info-row strong i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#20b66e;box-shadow:0 0 0 3px #dff8eb}
+#detailModal.game-id-redesign-active .gid-product-title{margin:0 0 14px;color:#172638;font-size:clamp(22px,2.1vw,31px);line-height:1.35;font-weight:950;overflow-wrap:anywhere}
+#detailModal.game-id-redesign-active .gid-description-card{padding:17px;border:1px solid #e5ebf2;border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(18,48,78,.045)}
+#detailModal.game-id-redesign-active .gid-product-code{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 13px;border:1px solid #edf0f4;border-radius:11px;background:#fff;color:#85909d;font-size:12px}
+#detailModal.game-id-redesign-active .gid-code-icon{font-size:17px;color:#8995a4}
+#detailModal.game-id-redesign-active .gid-product-code strong{color:#263446;font-size:14px}
+#detailModal.game-id-redesign-active .gid-product-code button{border:0;border-radius:7px;padding:5px 8px;background:#edf7ff;color:#1786d6;font-size:11px;font-weight:800;cursor:pointer}
+#detailModal.game-id-redesign-active .gid-stock-banner{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;border:1px solid #d6f0e1;border-radius:11px;background:#f0fbf5;color:#177d4b;font-size:13px}
+#detailModal.game-id-redesign-active .gid-stock-banner.is-sold{border-color:#f4d9d9;background:#fff5f5;color:#bd4141}
+#detailModal.game-id-redesign-active .gid-check{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:#19a65f;color:white;font-size:17px;font-weight:900}
+#detailModal.game-id-redesign-active .gid-stock-banner.is-sold .gid-check{background:#d65b5b}
+#detailModal.game-id-redesign-active .gid-description-list{margin-top:13px;padding:14px;border:1px solid #e9edf2;border-radius:13px;background:#fff}
+#detailModal.game-id-redesign-active .gid-description-heading{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #edf0f4}
+#detailModal.game-id-redesign-active .gid-description-check{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:#eef6ff;color:#2776d2;font-weight:900}
+#detailModal.game-id-redesign-active .gid-description-heading b{display:block;color:#283749;font-size:13px}
+#detailModal.game-id-redesign-active .gid-description-heading small{display:block;margin-top:3px;color:#9aa4b1;font-size:10px}
+#detailModal.game-id-redesign-active .gid-description-row{display:flex;align-items:center;gap:10px;padding:11px 3px 2px;color:#3d4b5d;font-size:12px;line-height:1.65}
+#detailModal.game-id-redesign-active .gid-description-plus{display:inline-flex;flex:0 0 24px;width:24px;height:24px;align-items:center;justify-content:center;border-radius:8px;background:#f1f7ff;color:#2879d1;font-weight:900}
+#detailModal.game-id-redesign-active .gid-trust-card{display:flex;align-items:center;gap:11px;margin-top:13px;padding:13px;border:1px solid #e5ebf2;border-radius:14px;background:#fff}
+#detailModal.game-id-redesign-active .gid-trust-card>span{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#e1f8ea;color:#19985a;font-size:18px;font-weight:900}
+#detailModal.game-id-redesign-active .gid-trust-card b{display:block;color:#344254;font-size:12px}
+#detailModal.game-id-redesign-active .gid-trust-card small{display:block;margin-top:3px;color:#9aa4b1;font-size:10px}
+#detailModal.game-id-redesign-active .gid-quantity-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;padding:12px 13px;border:1px solid #e7ecf2;border-radius:13px;background:#fff;color:#667487;font-size:12px}
+#detailModal.game-id-redesign-active .gid-stepper{display:flex;align-items:center;overflow:hidden;border:1px solid #e8edf3;border-radius:10px;background:#f7f9fc}
+#detailModal.game-id-redesign-active .gid-stepper button{width:43px;height:39px;border:0;background:#f0f4f8;color:#53657a;font-size:21px;cursor:pointer}
+#detailModal.game-id-redesign-active .gid-stepper button:disabled{opacity:.4;cursor:not-allowed}
+#detailModal.game-id-redesign-active .gid-stepper output{min-width:48px;text-align:center;color:#263446;font-size:14px;font-weight:900}
+#detailModal.game-id-redesign-active .gid-price-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 3px;color:#7d8998;font-size:12px}
+#detailModal.game-id-redesign-active .gid-price-line strong{color:#172638;font-size:20px;font-weight:950}
+#detailModal.game-id-redesign-active .gid-total-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:1px;padding:16px;border:1px solid #e3e9f0;border-radius:15px;background:#f0f3f7;color:#69788a;font-size:13px}
+#detailModal.game-id-redesign-active .gid-total-line strong{color:#101c2a;font-size:21px;font-weight:950}
+#detailModal.game-id-redesign-active .gid-buy-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:49px;margin-top:14px;border:0;border-radius:14px;background:#17191d;color:#fff;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 7px 17px rgba(0,0,0,.14)}
+#detailModal.game-id-redesign-active .gid-buy-button:disabled{opacity:.5;cursor:not-allowed}
+#detailModal.game-id-redesign-active .gid-buy-button span{font-size:18px}
+#detailModal.game-id-redesign-active .gid-share-area{margin-top:16px;padding-top:14px;border-top:1px solid #e8edf2}
+#detailModal.game-id-redesign-active .gid-share-area>span{display:block;margin-bottom:11px;color:#7b8795;font-size:11px}
+#detailModal.game-id-redesign-active .gid-share-buttons{display:flex;flex-wrap:wrap;gap:8px}
+#detailModal.game-id-redesign-active .gid-share-buttons button{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;color:white;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 2px 5px rgba(20,40,60,.10)}
+#detailModal.game-id-redesign-active .gid-share-buttons button svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#detailModal.game-id-redesign-active .gid-share-buttons .line{background:#12bd68;font-size:9px}
+#detailModal.game-id-redesign-active .gid-share-buttons .facebook{background:#1877e8}
+#detailModal.game-id-redesign-active .gid-share-buttons .messenger{background:#087cf0}
+#detailModal.game-id-redesign-active .gid-share-buttons .discord{background:#5865f2}
+#detailModal.game-id-redesign-active .gid-share-buttons .x{background:#08090b}
+#detailModal.game-id-redesign-active .gid-share-buttons .telegram{background:#269bd1}
+#detailModal.game-id-redesign-active .gid-share-buttons .whatsapp{background:#20c56b}
+#detailModal.game-id-redesign-active .gid-share-buttons .copy{background:#e9edf2;color:#647386}
+@media(max-width:900px){
+ #detailModal.game-id-redesign-active .modal-box{width:calc(100vw - 28px)!important;height:94vh!important;max-height:94vh!important}
+ #detailModal.game-id-redesign-active .modal-body{padding:20px 16px!important}
+ #detailModal.game-id-redesign-active .gid-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+ #detailModal.game-id-redesign-active .gid-main-image{height:clamp(270px,42vh,430px)}
+ #detailModal.game-id-redesign-active .gid-description-card{padding:13px}
+}
+@media(max-width:680px){
+ #detailModal.game-id-redesign-active{padding:7px!important}
+ #detailModal.game-id-redesign-active .modal-box{width:calc(100vw - 14px)!important;height:96vh!important;max-height:96vh!important;border-radius:18px!important}
+ #detailModal.game-id-redesign-active .modal-header{height:49px!important;min-height:49px!important;flex-basis:49px!important;padding:0 12px!important}
+ #detailModal.game-id-redesign-active .modal-body{padding:12px 10px!important}
+ #detailModal.game-id-redesign-active .gid-layout{grid-template-columns:1fr;gap:13px}
+ #detailModal.game-id-redesign-active .gid-main-image{height:auto;aspect-ratio:1.08/1;max-height:64vw}
+ #detailModal.game-id-redesign-active .gid-thumb{flex-basis:68px;width:68px;height:64px}
+ #detailModal.game-id-redesign-active .gid-info-card{padding:14px}
+ #detailModal.game-id-redesign-active .gid-product-title{font-size:22px;margin-bottom:11px}
+ #detailModal.game-id-redesign-active .gid-description-card{padding:11px;border-radius:14px}
+ #detailModal.game-id-redesign-active .gid-total-line strong{font-size:19px}
+}
+@media(max-width:380px){
+ #detailModal.game-id-redesign-active .gid-product-title{font-size:19px}
+ #detailModal.game-id-redesign-active .gid-share-buttons{gap:6px}
+ #detailModal.game-id-redesign-active .gid-share-buttons button{width:34px;height:34px}
+}
+</style>
+
+<style id="game-id-detail-functional-polish">
+@property --gid-edge-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes gid-edge-rotate { to { --gid-edge-angle: 360deg; } }
+#detailModal.game-id-redesign-active .gid-gallery-card,
+#detailModal.game-id-redesign-active .gid-info-card,
+#detailModal.game-id-redesign-active .gid-description-card {
+  position:relative!important;
+  isolation:isolate;
+  border:1px solid transparent!important;
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    conic-gradient(from var(--gid-edge-angle),#dceeff 0deg,#dceeff 205deg,#59baff 255deg,#d4f2ff 285deg,#dceeff 360deg) border-box!important;
+  animation:gid-edge-rotate 5s linear infinite;
+  box-shadow:0 7px 22px rgba(21,126,205,.07)!important;
+}
+#detailModal.game-id-redesign-active .gid-share-buttons button{
+  position:relative;display:inline-flex!important;align-items:center;justify-content:center;
+  cursor:pointer!important;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#detailModal.game-id-redesign-active .gid-share-buttons button:hover{
+  transform:translateY(-3px) scale(1.06);filter:brightness(1.06);
+  box-shadow:0 7px 16px rgba(18,90,160,.22)!important;
+}
+#detailModal.game-id-redesign-active .gid-share-buttons button:active{transform:scale(.94)}
+#detailModal.game-id-redesign-active .gid-share-buttons button:focus-visible{
+  outline:3px solid rgba(38,151,242,.35);outline-offset:3px;
+}
+#detailModal.game-id-redesign-active .gid-share-buttons button b{font-size:inherit;color:#fff!important}
+#detailModal.game-id-redesign-active .gid-share-buttons .line b{font-size:8px!important}
+#detailModal.game-id-redesign-active .gid-share-buttons .copy{font-size:19px}
+@media(prefers-reduced-motion:reduce){
+ #detailModal.game-id-redesign-active .gid-gallery-card,
+ #detailModal.game-id-redesign-active .gid-info-card,
+ #detailModal.game-id-redesign-active .gid-description-card{animation:none!important}
+}
+</style>
+
+<style id="game-id-mobile-reference-layout">
+@media (max-width:680px) {
+  /* Flatten only the Game ID detail columns so the information panel can sit last. */
+  #detailModal.game-id-redesign-active .gid-layout {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+    align-items:start!important;
+  }
+  #detailModal.game-id-redesign-active .gid-left,
+  #detailModal.game-id-redesign-active .gid-right {
+    display:contents!important;
+  }
+  #detailModal.game-id-redesign-active .gid-gallery-card {grid-row:1!important;}
+  #detailModal.game-id-redesign-active .gid-product-title {grid-row:2!important;margin:4px 2px 0!important;font-size:22px!important;line-height:1.3!important;}
+  #detailModal.game-id-redesign-active .gid-description-card {grid-row:3!important;}
+  #detailModal.game-id-redesign-active .gid-trust-card {grid-row:4!important;}
+  #detailModal.game-id-redesign-active .gid-quantity-row {grid-row:5!important;}
+  #detailModal.game-id-redesign-active .gid-price-line {grid-row:6!important;}
+  #detailModal.game-id-redesign-active .gid-total-line {grid-row:7!important;}
+  #detailModal.game-id-redesign-active .gid-buy-button {grid-row:8!important;}
+  #detailModal.game-id-redesign-active .gid-share-area {grid-row:9!important;}
+  #detailModal.game-id-redesign-active .gid-info-card {grid-row:10!important;margin:0 0 8px!important;}
+
+  #detailModal.game-id-redesign-active .gid-description-card {
+    padding:12px!important;border-radius:15px!important;
+  }
+  #detailModal.game-id-redesign-active .gid-product-code {
+    min-height:43px!important;padding:9px 11px!important;
+  }
+  #detailModal.game-id-redesign-active .gid-stock-banner {
+    margin-top:9px!important;padding:10px!important;
+  }
+  #detailModal.game-id-redesign-active .gid-description-list {
+    margin-top:9px!important;padding:12px!important;
+  }
+  #detailModal.game-id-redesign-active .gid-trust-card {margin-top:0!important;}
+  #detailModal.game-id-redesign-active .gid-quantity-row {
+    min-height:58px!important;margin-top:0!important;padding:9px 1px!important;
+    border:0!important;border-bottom:1px solid #e2e5e9!important;border-radius:0!important;
+    background:transparent!important;
+  }
+  #detailModal.game-id-redesign-active .gid-price-line {
+    min-height:53px!important;padding:8px 1px!important;
+    border-bottom:1px solid #e2e5e9!important;
+  }
+  #detailModal.game-id-redesign-active .gid-price-line strong {
+    font-size:21px!important;color:#080b10!important;
+  }
+  #detailModal.game-id-redesign-active .gid-total-line {
+    min-height:55px!important;margin-top:0!important;padding:12px 15px!important;
+    border:1px solid #e5e7eb!important;border-radius:16px!important;
+    background:#f0f1f2!important;color:#7a8088!important;
+  }
+  #detailModal.game-id-redesign-active .gid-total-line strong {
+    font-size:19px!important;color:#080b10!important;
+  }
+  #detailModal.game-id-redesign-active .gid-buy-button {
+    min-height:47px!important;margin-top:0!important;border-radius:16px!important;
+    background:#171717!important;box-shadow:0 7px 17px rgba(0,0,0,.13)!important;
+    font-size:13px!important;
+  }
+  #detailModal.game-id-redesign-active .gid-share-area {
+    margin-top:0!important;padding:13px 0 15px!important;
+    border-top:1px solid #e3e5e8!important;border-bottom:1px solid #e3e5e8!important;
+  }
+  #detailModal.game-id-redesign-active .gid-share-area>span {
+    margin-bottom:10px!important;font-size:11px!important;color:#818891!important;
+  }
+  #detailModal.game-id-redesign-active .gid-share-buttons {gap:8px!important;}
+  #detailModal.game-id-redesign-active .gid-share-buttons button {
+    width:37px!important;height:37px!important;flex:0 0 37px!important;
+  }
+  #detailModal.game-id-redesign-active .gid-info-card {
+    padding:15px 17px!important;border-radius:18px!important;
+  }
+  #detailModal.game-id-redesign-active .gid-info-card h3 {
+    font-size:14px!important;margin-bottom:8px!important;
+  }
+  #detailModal.game-id-redesign-active .gid-info-row {
+    min-height:39px!important;padding:9px 0!important;font-size:12px!important;
+  }
+  #detailModal.game-id-redesign-active .gid-info-row strong {font-size:12px!important;}
+}
+@media (max-width:390px) {
+  #detailModal.game-id-redesign-active .gid-product-title {font-size:20px!important;}
+  #detailModal.game-id-redesign-active .gid-share-buttons {gap:6px!important;}
+  #detailModal.game-id-redesign-active .gid-share-buttons button {
+    width:35px!important;height:35px!important;flex-basis:35px!important;
+  }
+}
+</style>
+
+<style id="game-id-requested-final-adjustments">
+#detailModal.game-id-redesign-active .gid-product-title{display:none!important}
+#detailModal.game-id-redesign-active .gid-buy-button{display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important}
+#detailModal.game-id-redesign-active .gid-buy-button .gid-action-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#detailModal.game-id-redesign-active .gid-buy-button .gid-buy-label{display:inline}
+@media(max-width:680px){
+ #detailModal.game-id-redesign-active .gid-price-line{grid-row:5!important}
+ #detailModal.game-id-redesign-active .gid-quantity-row{grid-row:6!important}
 }
 </style>
