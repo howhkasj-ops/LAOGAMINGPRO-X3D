@@ -6935,6 +6935,48 @@ body{top:0!important}
 .goog-tooltip,.goog-tooltip:hover{display:none!important}
 </style>
 
+
+<style id="x3d-all-categories-page-style">
+.x3d-all-categories-page{background:#fff!important;color:#15191f!important;min-height:70vh}
+.x3d-all-categories-shell{width:min(1160px,100%);margin:0 auto;padding:22px 20px 48px}
+.x3d-all-categories-breadcrumb{display:flex;align-items:center;gap:10px;color:#858b94;font-size:13px;margin:0 0 24px}
+.x3d-all-categories-breadcrumb button{border:0;background:transparent;color:#6b7280;font-size:19px;cursor:pointer;padding:0}
+.x3d-all-categories-breadcrumb strong{color:#20252c;font-weight:800}
+.x3d-all-categories-heading{margin:0 0 24px}
+.x3d-all-categories-heading>span{display:block;color:#77808b;font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+.x3d-all-categories-heading h1{font-size:clamp(23px,3vw,32px);line-height:1.25;font-weight:950;color:#15191f;margin:0}
+.x3d-all-categories-heading p{font-size:13px;color:#8a9099;margin:7px 0 0}
+.x3d-all-categories-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.x3d-all-category-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 12px;width:100%;min-width:0;padding:12px;text-align:left;border:1px solid #d8dadd;border-radius:23px;background:#f7f7f8;color:#15191f;box-shadow:0 5px 18px rgba(0,0,0,.06);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.x3d-all-category-card:hover{transform:translateY(-3px);border-color:#b9dafa;box-shadow:0 12px 28px rgba(30,90,150,.12)}
+.x3d-all-category-visual{position:relative;grid-column:1/-1;width:100%;aspect-ratio:3.35/1;min-height:105px;overflow:hidden;border-radius:17px;background:linear-gradient(120deg,#e8f1fa,#dce9f7 55%,#eef2f8)}
+.x3d-all-category-visual img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.x3d-all-category-visual:not(.is-placeholder) .x3d-category-placeholder-title{display:none}
+.x3d-category-placeholder-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:#24476d;font-size:clamp(16px,2.5vw,27px);font-weight:950;text-shadow:0 1px 0 #fff}
+.x3d-all-category-info{min-width:0;align-self:center}
+.x3d-all-category-info h3{margin:0;color:#171b20;font-size:16px;font-weight:950;line-height:1.35;overflow-wrap:anywhere}
+.x3d-all-category-info p{margin:3px 0 0;color:#858b94;font-size:11px;font-weight:650}
+.x3d-all-category-price{align-self:center;justify-self:end;max-width:100%;padding:7px 10px;border-radius:18px;background:#ededee;color:#343941;font-size:10px;font-weight:850;white-space:nowrap}
+.x3d-all-categories-empty{grid-column:1/-1;padding:35px 16px;text-align:center;color:#77808b;border:1px dashed #cbd5e1;border-radius:18px}
+.x3d-category-all-page{background:#fff!important;color:#15191f!important;min-height:70vh}
+.x3d-category-all-shell{width:min(1160px,100%);margin:0 auto;padding:22px 20px 48px}
+.x3d-category-all-back{border:1px solid #d8e5f0!important;background:#fff!important;color:#2878bd!important;border-radius:12px!important;padding:10px 15px!important;font-weight:800!important;box-shadow:0 3px 10px rgba(20,80,130,.07)!important}
+.x3d-category-all-heading h2{font-size:25px!important;font-weight:950!important;color:#171b20!important}
+.x3d-category-all-heading p{color:#858b94!important}
+@media(max-width:650px){
+ .x3d-all-categories-shell,.x3d-category-all-shell{padding:16px 12px 32px}
+ .x3d-all-categories-breadcrumb{margin-bottom:18px;font-size:12px}
+ .x3d-all-categories-heading{margin-bottom:17px}
+ .x3d-all-categories-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .x3d-all-category-card{padding:8px;border-radius:17px;gap:7px 5px}
+ .x3d-all-category-visual{aspect-ratio:2.25/1;min-height:76px;border-radius:12px}
+ .x3d-all-category-info h3{font-size:12px;line-height:1.3}
+ .x3d-all-category-info p{font-size:9px}
+ .x3d-all-category-price{font-size:8px;padding:5px 6px;white-space:normal;text-align:center;line-height:1.3}
+}
+@media(max-width:360px){.x3d-all-category-card{grid-template-columns:1fr}.x3d-all-category-price{justify-self:start}.x3d-all-category-visual{aspect-ratio:2/1}}
+</style>
+
 </head>
 
 <body>
@@ -7009,7 +7051,7 @@ alt="LAO GAMING PRO X3D">
     <div class="shop-drawer-section-label">ເມນູຫຼັກ</div>
     <nav class="shop-drawer-nav" aria-label="Main navigation">
       <button class="shop-menu-item" type="button" onclick="shopMenuGo('home')"><span class="shop-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span>ໜ້າຫຼັກ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
-      <button class="shop-menu-item" type="button" onclick="shopMenuGo('shop')"><span class="shop-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5m8-5v5"/></svg></span><span>ລາຍການສິນຄ້າ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="shop-menu-item" type="button" onclick="shopMenuGo('shop')"><span class="shop-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5m8-5v5"/></svg></span><span>ໝວດໝູ່ສິນຄ້າທັງໝົດ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
       <button id="menuHistoryItem" class="shop-menu-item history-menu" type="button" onclick="shopMenuHistory()"><span class="shop-menu-icon history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span>ປະຫວັດສັ່ງຊື້</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
 
       <button id="menuRegisterItem" class="shop-menu-item register-menu" type="button" onclick="shopMenuRegister()"><span class="shop-menu-icon register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c.8-4 3.5-6 7-6s6.2 2 7 6M19 8v6m-3-3h6"/></svg></span><span>ສະໝັກສະມາຊິກ</span><svg class="shop-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -7071,7 +7113,7 @@ stroke-linejoin="round">
 
 <button
 id="shopNav"
-onclick="showPage('shop')">
+onclick="showAllCategoriesPage()">
 
 <span class="nav-icon-box">
 
@@ -7091,7 +7133,7 @@ stroke-linejoin="round">
 
 </span>
 
-<span>ລາຍການສິນຄ້າ</span>
+<span>ໝວດໝູ່ສິນຄ້າທັງໝົດ</span>
 
 </button>
 
@@ -9096,8 +9138,8 @@ function openDetail(id){
               <nav class="gid-breadcrumb" aria-label="breadcrumb">
                 <a href="#home" onclick="closeDetail();showPage('home');return false;">ໜ້າຫຼັກ</a>
                 <span>›</span>
-                <a href="#homeProducts" onclick="closeDetail();showPage('home');document.getElementById('homeProducts')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">ລາຍການສິນຄ້າ</a>
-                <span>›</span><strong>ລາຍລະອຽດ</strong>
+                <a href="#homeProducts" onclick="closeDetail();showPage('home');document.getElementById('homeProducts')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">ໝວດໝູ່ສິນຄ້າທັງໝົດ</a>
+                <span>›</span><span class="gid-category-badge">${escapeHtml(String(product.category || product.gameName || "Free Fire"))}</span><span>›</span><strong>ລາຍລະອຽດ</strong>
               </nav>
               <div class="gid-main-image">
                 <img id="detailMainImage" src="${product.image || ""}" alt="${escapeHtml(gameIdShareTitle)}">
@@ -9149,14 +9191,13 @@ function openDetail(id){
             <div class="gid-share-area">
               <span>ແຊຣ໌ສິນຄ້ານີ້</span>
               <div class="gid-share-buttons" id="gidShareButtons">
-                <button class="line" type="button" data-share="line" title="LINE" aria-label="ແຊຣ໌ LINE"><b>LINE</b></button>
-                <button class="facebook" type="button" data-share="facebook" title="Facebook" aria-label="ແຊຣ໌ Facebook"><b>f</b></button>
-                <button class="messenger" type="button" data-share="messenger" title="Messenger" aria-label="ແຊຣ໌ Messenger"><b>ϟ</b></button>
-                <button class="discord" type="button" data-share="discord" title="Discord" aria-label="ແຊຣ໌ Discord"><b>◉</b></button>
-                <button class="x" type="button" data-share="x" title="X" aria-label="ແຊຣ໌ X"><b>𝕏</b></button>
-                <button class="telegram" type="button" data-share="telegram" title="Telegram" aria-label="ແຊຣ໌ Telegram"><b>➤</b></button>
-                <button class="whatsapp" type="button" data-share="whatsapp" title="WhatsApp" aria-label="ແຊຣ໌ WhatsApp"><b>◔</b></button>
-                <button class="copy" type="button" data-share="copy" title="ຄັດລອກລິ້ງ" aria-label="ຄັດລອກລິ້ງ">▢</button>
+                <button class="line" type="button" data-share="line" title="LINE" aria-label="ແຊຣ໌ LINE"><img src="https://cdn.simpleicons.org/line/FFFFFF" alt="LINE"></button>
+                <button class="facebook" type="button" data-share="facebook" title="Facebook" aria-label="ແຊຣ໌ Facebook"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="Facebook"></button>
+                <button class="messenger" type="button" data-share="messenger" title="Messenger" aria-label="ແຊຣ໌ Messenger"><img src="https://cdn.simpleicons.org/messenger/FFFFFF" alt="Messenger"></button>
+                <button class="discord" type="button" data-share="discord" title="Discord" aria-label="ແຊຣ໌ Discord"><img src="https://cdn.simpleicons.org/discord/FFFFFF" alt="Discord"></button>
+                <button class="x" type="button" data-share="x" title="X" aria-label="ແຊຣ໌ X"><img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X"></button>
+                <button class="telegram" type="button" data-share="telegram" title="Telegram" aria-label="ແຊຣ໌ Telegram"><img src="https://cdn.simpleicons.org/telegram/FFFFFF" alt="Telegram"></button>
+                <button class="whatsapp" type="button" data-share="whatsapp" title="WhatsApp" aria-label="ແຊຣ໌ WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="WhatsApp"></button>
               </div>
             </div>
           </div>
@@ -9239,7 +9280,7 @@ function openDetail(id){
       <div class="detail-layout">
         <div class="detail-media">
           <nav class="detail-breadcrumb detail-breadcrumb-above-image" aria-label="breadcrumb">
-            <a href="#home" onclick="closeDetail();showPage('home');return false;">ໜ້າຫຼັກ</a><b>›</b><a href="#homeProducts" onclick="closeDetail();showPage('home');document.getElementById('homeProducts')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">ລາຍການສິນຄ້າ</a><b>›</b><strong>ລາຍລະອຽດ</strong>
+            <a href="#home" onclick="closeDetail();showPage('home');return false;">ໜ້າຫຼັກ</a><b>›</b><a href="#homeProducts" onclick="closeDetail();showPage('home');document.getElementById('homeProducts')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">ໝວດໝູ່ສິນຄ້າທັງໝົດ</a><b>›</b><span class="gid-category-badge">${escapeHtml(String(product.category || product.gameName || "ສິນຄ້າ"))}</span><b>›</b><strong>ລາຍລະອຽດ</strong>
           </nav>
           <div class="detail-main-image gallery-stage">
             <img id="detailMainImage" src="${product.image}" alt="${product.name}">
@@ -11692,7 +11733,7 @@ function toggleShopMenu(event){
   if(panel) panel.classList.toggle('show');
   updateShopMenuAuth();
 }
-function shopMenuGo(page){ closeShopMenu(); showPage(page); }
+function shopMenuGo(page){ closeShopMenu(); if(page==='shop')showAllCategoriesPage(); else showPage(page); }
 function shopMenuContact(){ closeShopMenu(); openContact(); }
 function shopMenuHistory(){ closeShopMenu(); openHistory(); }
 function shopMenuRegister(){ closeShopMenu(); openLogin(); setTimeout(function(){ if(typeof showRegister==='function') showRegister(); },30); }
@@ -14732,6 +14773,57 @@ function renderCategoryShowcase(){
   section.append(banner,head,track);root.appendChild(section);
  });
 }
+async function showAllCategoriesPage(){
+ // Ensure category records and their banners are loaded before drawing the landing page.
+ if(!Array.isArray(x3dPublicCategories)||!x3dPublicCategories.length){
+  await loadPublicCategories();
+ }
+ let page=document.getElementById("x3dAllCategoriesPage");
+ if(!page){
+  page=document.createElement("section");page.id="x3dAllCategoriesPage";page.className="page x3d-all-categories-page";
+  const home=document.getElementById("home");
+  (home&&home.parentNode?home.parentNode:document.body).appendChild(page);
+ }
+ page.replaceChildren();
+ const shell=document.createElement("div");shell.className="x3d-all-categories-shell";
+ const breadcrumb=document.createElement("div");breadcrumb.className="x3d-all-categories-breadcrumb";
+ breadcrumb.innerHTML='<button type="button" aria-label="ໜ້າຫຼັກ">⌂</button><span>›</span><strong>ໝວດໝູ່ທັງໝົດ</strong>';
+ breadcrumb.querySelector('button').onclick=()=>showPage('home');
+ const heading=document.createElement("header");heading.className="x3d-all-categories-heading";
+ const eyebrow=document.createElement("span");eyebrow.textContent="SELECT CATEGORY";
+ const title=document.createElement("h1");title.textContent="ເລືອກໝວດໝູ່ທີ່ທ່ານສົນໃຈ";
+ const subtitle=document.createElement("p");
+ const cats=(Array.isArray(x3dPublicCategories)?x3dPublicCategories:[]).filter(c=>c&&c.active!==false);
+ subtitle.textContent="ທັງໝົດ "+cats.length+" ໝວດໝູ່";
+ heading.append(eyebrow,title,subtitle);
+ const grid=document.createElement("div");grid.className="x3d-all-categories-grid";
+ const money=n=>Number(n||0).toLocaleString('en-US')+' ກີບ';
+ cats.forEach(cat=>{
+  const items=x3dCategoryProducts(cat);
+  const prices=items.map(item=>Number(String(item.price??0).replace(/[^0-9.]/g,''))).filter(n=>Number.isFinite(n)&&n>0).sort((a,b)=>a-b);
+  const card=document.createElement("button");card.type="button";card.className="x3d-all-category-card";
+  card.setAttribute('aria-label','ເປີດໝວດ '+String(cat.name||''));
+  const visual=document.createElement("div");visual.className="x3d-all-category-visual";
+  const bannerValue=cat.bannerUrl||cat.bannerURL||cat.bannerImageUrl||cat.bannerImage||cat.banner||cat.imageUrl||cat.coverUrl||cat.coverURL||'';
+  const bannerUrl=typeof bannerValue==='string'?bannerValue.trim():'';
+  if(bannerUrl){const img=document.createElement('img');img.src=bannerUrl;img.alt=String(cat.name||'');img.loading='lazy';img.decoding='async';img.onerror=()=>{img.remove();visual.classList.add('is-placeholder');};visual.appendChild(img);}
+  else visual.classList.add('is-placeholder');
+  const placeholder=document.createElement('span');placeholder.className='x3d-category-placeholder-title';placeholder.textContent=String(cat.name||'ໝວດໝູ່');visual.appendChild(placeholder);
+  const info=document.createElement('div');info.className='x3d-all-category-info';
+  const name=document.createElement('h3');name.textContent=String(cat.name||'ໝວດໝູ່');
+  const count=document.createElement('p');count.textContent='ສິນຄ້າທັງໝົດ '+items.length+' ລາຍການ';
+  const price=document.createElement('span');price.className='x3d-all-category-price';
+  price.textContent=prices.length?(prices[0]===prices[prices.length-1]?money(prices[0]):money(prices[0])+' – '+money(prices[prices.length-1])):'ບໍ່ມີສິນຄ້າ';
+  info.append(name,count);card.append(visual,info,price);
+  card.onclick=()=>openCategoryAll(cat.categoryId,cat.name);
+  grid.appendChild(card);
+ });
+ if(!cats.length){const empty=document.createElement('div');empty.className='x3d-all-categories-empty';empty.textContent='ຍັງບໍ່ມີໝວດໝູ່ສິນຄ້າ';grid.appendChild(empty);}
+ shell.append(breadcrumb,heading,grid);page.appendChild(shell);
+ showPage('x3dAllCategoriesPage');
+ document.getElementById('shopNav')?.classList.add('active');
+}
+
 function openCategoryAll(categoryId,name){
  const cat=(Array.isArray(x3dPublicCategories)?x3dPublicCategories:[]).find(c=>String(c.categoryId)===String(categoryId));
  const items=cat?x3dCategoryProducts(cat):[];
@@ -14743,7 +14835,7 @@ function openCategoryAll(categoryId,name){
  }
  page.replaceChildren();
  const shell=document.createElement("div");shell.className="x3d-category-all-shell";
- const back=document.createElement("button");back.type="button";back.className="x3d-category-all-back";back.textContent="← ກັບໜ້າຫຼັກ";back.onclick=()=>showPage("home");
+ const back=document.createElement("button");back.type="button";back.className="x3d-category-all-back";back.textContent="← ກັບໝວດໝູ່";back.onclick=()=>showAllCategoriesPage();
  const heading=document.createElement("div");heading.className="x3d-category-all-heading";
  const h=document.createElement("h2");h.textContent=name||"ໝວດໝູ່";
  const p=document.createElement("p");p.textContent="ສິນຄ້າທັງໝົດໃນໝວດນີ້ · "+items.length+" ລາຍການ";
@@ -17301,6 +17393,32 @@ function stopX3DOrderPolling(){
 @media (max-width:420px){
   #loginModal .x3d-forgot-link {margin:6px 0 10px!important;}
   #loginModal .x3d-forgot-link button {font-size:12px!important;}
+}
+</style>
+
+
+<style id="game-id-gallery-share-category-fix">
+#detailModal.game-id-redesign-active .gid-breadcrumb{flex-wrap:wrap!important;white-space:normal!important;row-gap:6px!important}
+#detailModal.game-id-redesign-active .gid-category-badge,#detailModal:not(.game-id-redesign-active) .gid-category-badge{
+ display:inline-flex;align-items:center;max-width:100%;padding:5px 9px;border:1px solid #cfe8ff;border-radius:999px;background:#edf7ff;color:#087cff;font-size:10px;font-weight:900;line-height:1.3;overflow-wrap:anywhere
+}
+#detailModal.game-id-redesign-active .gid-share-buttons button{width:42px!important;height:42px!important;flex:0 0 42px!important}
+#detailModal.game-id-redesign-active .gid-share-buttons button img{display:block!important;width:21px!important;height:21px!important;object-fit:contain!important}
+@media(max-width:680px){
+ #detailModal.game-id-redesign-active .gid-main-image{width:100%!important;height:auto!important;aspect-ratio:16/9!important;max-height:none!important;min-height:0!important}
+ #detailModal.game-id-redesign-active .gid-main-image img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+ #detailModal.game-id-redesign-active .gid-gallery-card{padding:10px!important}
+ #detailModal.game-id-redesign-active .gid-breadcrumb{gap:7px!important;margin:0 2px 10px!important}
+ #detailModal.game-id-redesign-active .gid-category-badge{font-size:9px!important;padding:4px 7px!important}
+ #detailModal.game-id-redesign-active .gid-thumbnails{gap:7px!important}
+ #detailModal.game-id-redesign-active .gid-thumb{flex:0 0 70px!important;width:70px!important;height:64px!important}
+ #detailModal.game-id-redesign-active .gid-share-buttons{gap:9px!important}
+ #detailModal.game-id-redesign-active .gid-share-buttons button{width:39px!important;height:39px!important;flex-basis:39px!important}
+ #detailModal.game-id-redesign-active .gid-share-buttons button img{width:20px!important;height:20px!important}
+}
+@media(max-width:380px){
+ #detailModal.game-id-redesign-active .gid-share-buttons{gap:7px!important}
+ #detailModal.game-id-redesign-active .gid-share-buttons button{width:36px!important;height:36px!important;flex-basis:36px!important}
 }
 </style>
 
@@ -23131,5 +23249,74 @@ html, body {
 @media(max-width:680px){
  #detailModal.game-id-redesign-active .gid-price-line{grid-row:5!important}
  #detailModal.game-id-redesign-active .gid-quantity-row{grid-row:6!important}
+}
+</style>
+
+<style id="x3d-mobile-product-image-full-frame-final">
+/* Mobile product detail: give the product gallery the full available width
+   and a square stage like the supplied reference, without cropping images. */
+@media (max-width: 680px) {
+  #detailModal.game-id-redesign-active .modal-box {
+    width: calc(100vw - 12px) !important;
+    max-width: none !important;
+  }
+  #detailModal.game-id-redesign-active .modal-body {
+    padding: 9px 8px !important;
+  }
+  #detailModal.game-id-redesign-active .gid-gallery-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 8px !important;
+  }
+  #detailModal.game-id-redesign-active .gid-main-image {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 1 / 1 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    background: #101827 !important;
+  }
+  #detailModal.game-id-redesign-active .gid-main-image > img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+  #detailModal.game-id-redesign-active .gid-thumbnails {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
+  }
+
+  /* Standard product detail gallery, if the item uses the non-Game-ID layout. */
+  #detailModal:not(.game-id-redesign-active) .detail-main-image {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    box-sizing: border-box !important;
+  }
+  #detailModal:not(.game-id-redesign-active) .detail-main-image > img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+}
+@media (max-width: 390px) {
+  #detailModal.game-id-redesign-active .modal-body {
+    padding: 7px 6px !important;
+  }
+  #detailModal.game-id-redesign-active .gid-gallery-card {
+    padding: 7px !important;
+  }
 }
 </style>
