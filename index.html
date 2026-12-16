@@ -7769,80 +7769,56 @@ onclick="closeContact()">
 
 </div>
 
-<div class="modal-body">
+<div class="modal-body x3d-contact-body">
 
 <div class="contact-title">
-ຕິດຕໍ່ LAO GAMING PRO X3D
+ຕິດຕໍ່ແອັດມິນ
 </div>
 
-<div class="contact-subtitle">
-ເລືອກຊ່ອງທາງການຕິດຕໍ່ແອັດມິນ
+<div class="x3d-contact-notice">
+  <div class="x3d-contact-notice-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 13a8 8 0 0 1 16 0"/>
+      <path d="M4 13v4a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 1Z"/>
+      <path d="M20 13v4a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 1Z"/>
+      <path d="M9 21h6"/>
+    </svg>
+  </div>
+  <div class="x3d-contact-notice-copy">
+    <strong>ມີບັນຫາ? ກົດຕິດຕໍ່ໄດ້ເລີຍ</strong>
+    <p>ແອດມິນຕອບກັບໄວ ທຸກວັນ 10:30 - 23:00</p>
+    <p class="x3d-contact-receipt-note">ຖ້າຊື້ສິນຄ້າແລ້ວລໍຖ້າດົນ ກະລຸນາສົ່ງບິນໂອນເງິນໃຫ້ແອັດມິນເພື່ອກວດສອບ.</p>
+  </div>
 </div>
 
-<div class="contact-options" id="contactChannelList">
-<a
-class="contact-option"
-href="javascript:void(0)" onclick="showContactChannel('Facebook')"
-target="_blank"
-rel="noopener noreferrer">
-
-<div class="contact-option-icon contact-facebook">
-
-<img
-src="https://cdn.simpleicons.org/facebook/1877F2"
-alt="Facebook">
-
+<div class="contact-subtitle x3d-contact-subtitle">
+ເລືອກຊ່ອງທາງຕິດຕໍ່
 </div>
 
-<div class="contact-option-text">
+<div class="contact-options x3d-contact-options" id="contactChannelList">
+  <a class="contact-option x3d-contact-option" href="https://www.facebook.com/share/18x82jMTpz/" target="_blank" rel="noopener noreferrer" aria-label="ຕິດຕໍ່ຜ່ານ Facebook">
+    <div class="contact-option-icon contact-facebook">
+      <img src="https://cdn.simpleicons.org/facebook/1877F2" alt="Facebook logo">
+    </div>
+    <div class="contact-option-text">
+      <strong>Facebook</strong>
+      <span>ສົ່ງຂໍ້ຄວາມຫາແອັດມິນຜ່ານ Facebook</span>
+    </div>
+    <span class="x3d-contact-action">ຕິດຕໍ່</span>
+  </a>
 
-<strong>Facebook</strong>
-
-<span>
-ກົດເພື່ອຕິດຕໍ່ຜ່ານ Facebook
-</span>
-
+  <a class="contact-option x3d-contact-option" href="https://wa.me/8562092978004" target="_blank" rel="noopener noreferrer" aria-label="ຕິດຕໍ່ຜ່ານ WhatsApp">
+    <div class="contact-option-icon contact-whatsapp">
+      <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp logo">
+    </div>
+    <div class="contact-option-text">
+      <strong>WhatsApp</strong>
+      <span>ຕິດຕໍ່ແອັດມິນຜ່ານ WhatsApp</span>
+    </div>
+    <span class="x3d-contact-action">ຕິດຕໍ່</span>
+  </a>
 </div>
 
-</a>
-
-<a
-class="contact-option"
-href="javascript:void(0)" onclick="showContactChannel('WhatsApp')"
-target="_blank"
-rel="noopener noreferrer">
-
-<div class="contact-option-icon contact-whatsapp">
-
-<img
-src="https://cdn.simpleicons.org/whatsapp/25D366"
-alt="WhatsApp">
-
-</div>
-
-<div class="contact-option-text">
-
-<strong>WhatsApp</strong>
-
-<span>
-ກົດເພື່ອຕິດຕໍ່ຜ່ານ WhatsApp
-</span>
-
-</div>
-
-</a>
-
-</div>
-<div id="contactChannelDetail" class="contact-channel-detail" hidden>
- <button type="button" class="contact-detail-back" onclick="backContactChannels()">← Back to channels</button>
- <div id="contactChannelHero" class="contact-channel-hero"></div>
- <div class="contact-channel-heading">
-  <h3 id="contactChannelTitle"></h3>
-  <p id="contactChannelDescription"></p>
- </div>
- <div class="contact-channel-info"><strong>Contact information</strong><p>Use the button below to open the official contact channel and message the store admin.</p></div>
- <a id="contactChannelOpen" href="#" target="_blank" rel="noopener noreferrer" class="contact-channel-cta">Contact Admin <span aria-hidden="true">→</span></a>
-</div>
 </div>
 
 </div>
@@ -8858,11 +8834,8 @@ function showPage(page){
 }
 
 function openContact(){
- backContactChannels();
- document
- .getElementById("contactModal")
- .classList.add("show");
-
+ const modal=document.getElementById("contactModal");
+ if(modal) modal.classList.add("show");
 }
 
 function showContactChannel(channel){
@@ -8884,7 +8857,12 @@ function showContactChannel(channel){
  open.setAttribute("aria-label","Contact Admin on "+channel);
  open.innerHTML='Contact Admin <span aria-hidden="true">→</span>';
 }
-function backContactChannels(){document.getElementById("contactChannelDetail").hidden=true;document.getElementById("contactChannelList").hidden=false;}
+function backContactChannels(){
+ const detail=document.getElementById("contactChannelDetail");
+ const list=document.getElementById("contactChannelList");
+ if(detail) detail.hidden=true;
+ if(list) list.hidden=false;
+}
 
 function closeContact(){
 
@@ -17435,6 +17413,103 @@ function stopX3DOrderPolling(){
 @media(max-width:380px){
  #detailModal.game-id-redesign-active .gid-share-buttons{gap:7px!important}
  #detailModal.game-id-redesign-active .gid-share-buttons button{width:36px!important;height:36px!important;flex-basis:36px!important}
+}
+</style>
+
+
+
+<style id="x3d-contact-admin-redesign">
+#contactModal .contact-modal-box{
+  width:min(620px,calc(100vw - 24px));
+  max-width:620px;
+}
+#contactModal .x3d-contact-body{padding:20px}
+#contactModal .contact-title{
+  margin:0 0 15px;
+  text-align:left;
+  font-size:21px;
+  font-weight:950;
+  color:var(--text,#174b78);
+}
+#contactModal .x3d-contact-notice{
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  padding:16px;
+  border:1px solid rgba(8,124,255,.22);
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(8,124,255,.12),rgba(8,124,255,.045));
+  color:var(--text,#174b78);
+}
+#contactModal .x3d-contact-notice-icon{
+  flex:0 0 46px;
+  width:46px;height:46px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:14px;
+  background:#087cff;color:#fff;
+  box-shadow:0 5px 14px rgba(8,124,255,.2);
+}
+#contactModal .x3d-contact-notice-icon svg{width:25px;height:25px}
+#contactModal .x3d-contact-notice-copy{min-width:0}
+#contactModal .x3d-contact-notice-copy strong{
+  display:block;margin:1px 0 5px;
+  font-size:14px;font-weight:950;color:var(--text,#174b78)
+}
+#contactModal .x3d-contact-notice-copy p{
+  margin:0;font-size:12px;line-height:1.75;
+  color:var(--muted,#66819a)
+}
+#contactModal .x3d-contact-notice-copy .x3d-contact-receipt-note{
+  margin-top:5px;font-size:11px;line-height:1.6;
+  color:var(--muted,#66819a)
+}
+#contactModal .x3d-contact-subtitle{
+  margin:19px 0 10px;text-align:left;
+  font-size:12px;font-weight:850;color:var(--muted,#66819a)
+}
+#contactModal .x3d-contact-options{margin:0;gap:10px}
+#contactModal .x3d-contact-option{
+  min-height:76px;padding:12px 13px;
+  border:1px solid var(--border,#d9efff);
+  border-radius:15px;background:var(--card,#fff);
+  box-shadow:0 3px 10px rgba(10,70,130,.06);
+  gap:12px;
+}
+#contactModal .x3d-contact-option:hover{
+  transform:translateY(-1px);
+  border-color:rgba(8,124,255,.4);
+  background:var(--card,#fff)
+}
+#contactModal .x3d-contact-option .contact-option-icon{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px
+}
+#contactModal .x3d-contact-option .contact-option-icon img{
+  width:27px;height:27px;object-fit:contain
+}
+#contactModal .x3d-contact-option .contact-option-text{min-width:0}
+#contactModal .x3d-contact-option .contact-option-text strong{
+  color:var(--text,#174b78);font-size:14px
+}
+#contactModal .x3d-contact-option .contact-option-text span{
+  font-size:11px;line-height:1.5;overflow-wrap:anywhere
+}
+#contactModal .x3d-contact-action{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  min-width:66px;min-height:36px;padding:0 12px;
+  border-radius:999px;background:#087cff;color:#fff;
+  font-size:11px;font-weight:900;white-space:nowrap
+}
+#contactModal .x3d-contact-option:has(.contact-whatsapp) .x3d-contact-action{
+  background:#20b96b
+}
+@media(max-width:480px){
+  #contactModal .x3d-contact-body{padding:15px}
+  #contactModal .x3d-contact-notice{padding:13px;gap:10px}
+  #contactModal .x3d-contact-notice-icon{width:42px;height:42px;flex-basis:42px}
+  #contactModal .x3d-contact-option{padding:10px;gap:9px}
+  #contactModal .x3d-contact-option .contact-option-icon{width:42px;height:42px;flex-basis:42px}
+  #contactModal .x3d-contact-option .contact-option-text span{font-size:10px}
+  #contactModal .x3d-contact-action{min-width:58px;padding:0 9px}
 }
 </style>
 
