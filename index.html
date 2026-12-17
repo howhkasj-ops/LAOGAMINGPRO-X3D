@@ -8318,14 +8318,14 @@ const PAYMENT_QR = {
 const PAYMENT_ICON = {
 
  IBCOOL:
- "https://i.ibb.co/RXFzRyg/f2d469ac-d381-4058-817c-5bc94d2c34f2.jpg",
+ "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzU0MjE4ZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI4MTA1ZCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiByeD0iNDgiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNNDUgNTZoMTY2IiBzdHJva2U9IiNmNWM4NGMiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuOSIvPjx0ZXh0IHg9IjEyOCIgeT0iMTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1OCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmZiI+SUI8L3RleHQ+PHRleHQgeD0iMTI4IiB5PSIxNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ3IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZjVjODRjIj5Db29sPC90ZXh0PjxwYXRoIGQ9Ik03MCAyMDJoMTE2IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNjUiLz48L3N2Zz4=",
 
  UMONEY:
  "https://i.ibb.co/k2mVSCjD/79184134-4e26-4e71-8729-523478e32831.jpg"
 
 };
 
-let selectedPayment="BCELONE";
+let selectedPayment="UMONEY";
 
 /* =========================
    20-MINUTE QR PAYMENT SESSION
@@ -9587,67 +9587,57 @@ function renderPayment(id,preserveSelected=false){
  if(!product)return;
  currentPaymentProductId=id;
  resetPaymentGate();
- if(!preserveSelected)selectedPayment="IBCOOL";
+ if(!preserveSelected)selectedPayment="UMONEY";
  const purchaseQty=Math.max(1,Math.floor(Number(window.currentPurchaseQty||1)));
  const unitPrice=Number(window.currentPurchaseUnitPrice ?? product.price)||0;
  const totalPrice=unitPrice*purchaseQty;
- const productId=JSON.stringify(String(product.id)).replace(/'/g,"\\u0027");
- const banks={
-   IBCOOL:{name:"IB COOL",full:"Indochina Bank",logo:"https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/33/68/c6/3368c63c-8195-d265-29bd-05966353a899/AppIcon-0-0-1x_U007emarketing-0-10-0-0-85-220.png/512x512bb.webp"},
-   BCELONE:{name:"BCEL ONE",full:"Banque Pour Le Commerce Exterieur Lao Public",logo:"https://www.bcel.com.la/bcel/resources/imgs/bcelone.png"}
- };
  const content=document.getElementById("paymentContent");
  if(!content)return;
  content.innerHTML=`
   <div class="payment-box x3d-qr-payment x3d-bank-picker">
    <div class="x3d-qr-heading"><h3>ເລືອກທະນາຄານຊຳລະເງິນ</h3><p>ກະລຸນາເລືອກບັນຊີທີ່ຕ້ອງການຊຳລະ</p></div>
    <div class="x3d-bank-choice-grid">
-    <button type="button" class="x3d-bank-choice active" data-bank="IBCOOL" data-bank-select="1" aria-pressed="true">
-      <img src="${banks.IBCOOL.logo}" alt="IB Cool logo"><span><b>IB COOL</b><small>Indochina Bank</small></span><i>✓</i>
+    <button type="button" class="x3d-bank-choice ${selectedPayment==='IBCOOL'?'active':''}" data-bank="IBCOOL" data-bank-select="1" aria-pressed="${selectedPayment==='IBCOOL'?'true':'false'}">
+      <img src="${PAYMENT_ICON.IBCOOL}" alt="IB Cool logo"><span><b>IB COOL</b><small>Indochina Bank</small></span><i>✓</i>
     </button>
-    <button type="button" class="x3d-bank-choice" data-bank="BCELONE" data-bank-select="1" aria-pressed="false">
-      <img src="${banks.BCELONE.logo}" alt="BCEL ONE logo"><span><b>BCEL ONE</b><small>${banks.BCELONE.full}</small></span><i>✓</i>
+    <button type="button" class="x3d-bank-choice ${selectedPayment==='UMONEY'?'active':''}" data-bank="UMONEY" data-bank-select="1" aria-pressed="${selectedPayment==='UMONEY'?'true':'false'}">
+      <img src="${PAYMENT_ICON.UMONEY}" alt="U-MONEY logo"><span><b>U-MONEY</b><small>U-MONEY</small></span><i>✓</i>
     </button>
    </div>
    <div class="x3d-payment-total"><span>ຍອດທີ່ຕ້ອງຊຳລະ</span><strong>${formatPrice(totalPrice)}</strong></div>
    <button type="button" class="x3d-payment-submit x3d-bank-continue" data-bank-continue="1" data-product-id="${String(product.id).replace(/&/g,"&amp;").replace(/\"/g,"&quot;")}">ສືບຕໍ່ໄປໜ້າຊຳລະເງິນ</button>
   </div>`;
- // One delegated click handler keeps selection and Continue reliable for mouse,
- // touch screens, and clicks on the logo/text inside each bank card.
+ content.dataset.selectedBank=selectedPayment;
  content.onclick=function(event){
    const bankButton=event.target.closest("button[data-bank-select]");
    if(bankButton && content.contains(bankButton)){
      event.preventDefault();
      event.stopPropagation();
-     selectStorePayment(bankButton.dataset.bank, id);
-     content.querySelectorAll(".x3d-bank-choice").forEach(btn=>{
-       const active=btn.dataset.bank===selectedPayment;
-       btn.classList.toggle("active",active);
-       btn.setAttribute("aria-pressed",active?"true":"false");
-     });
+     // ແຕະເພື່ອເລືອກທະນາຄານເທົ່ານັ້ນ; ຕ້ອງກົດປຸ່ມສືບຕໍ່ຈຶ່ງເຂົ້າໜ້າຊຳລະ
+     selectStorePayment(bankButton.dataset.bank,id);
      return;
    }
    const backButton=event.target.closest("button[data-bank-back]");
    if(backButton && content.contains(backButton)){
      event.preventDefault();
      event.stopPropagation();
-     const backProductId=backButton.getAttribute("data-product-id") || id;
-     renderPayment(backProductId,true);
+     renderPayment(backButton.getAttribute("data-product-id") || id,true);
      return;
    }
    const continueButton=event.target.closest("button[data-bank-continue]");
    if(continueButton && content.contains(continueButton)){
      event.preventDefault();
      event.stopPropagation();
-     const productId=continueButton.getAttribute("data-product-id") || id;
-     openSelectedBankPayment(productId);
+     const chosenBank=content.dataset.selectedBank==="IBCOOL"?"IBCOOL":"UMONEY";
+     openSelectedBankPayment(continueButton.getAttribute("data-product-id") || id,chosenBank);
    }
  };
 }
 function selectStorePayment(type,id){
- selectedPayment=(type==="BCELONE")?"BCELONE":"IBCOOL";
+ selectedPayment=(type==="IBCOOL")?"IBCOOL":"UMONEY";
  const content=document.getElementById("paymentContent");
  if(content){
+   content.dataset.selectedBank=selectedPayment;
    content.querySelectorAll(".x3d-bank-choice").forEach(btn=>{
      const active=btn.dataset.bank===selectedPayment;
      btn.classList.toggle("active",active);
@@ -9655,7 +9645,8 @@ function selectStorePayment(type,id){
    });
  }
 }
-function openSelectedBankPayment(id){
+function openSelectedBankPayment(id,paymentType=selectedPayment){
+ selectedPayment=paymentType==="IBCOOL"?"IBCOOL":"UMONEY";
  const product=products.find(p=>String(p.id)===String(id));
  if(!product)return;
  const purchaseQty=Math.max(1,Math.floor(Number(window.currentPurchaseQty||1)));
@@ -9663,24 +9654,21 @@ function openSelectedBankPayment(id){
  const totalPrice=unitPrice*purchaseQty;
  const productId=JSON.stringify(String(product.id)).replace(/'/g,"\\u0027");
  const isIB=selectedPayment==="IBCOOL";
- const bankName=isIB?"IB COOL":"BCEL ONE";
- const logo=isIB
-  ?"https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/33/68/c6/3368c63c-8195-d265-29bd-05966353a899/AppIcon-0-0-1x_U007emarketing-0-10-0-0-85-220.png/512x512bb.webp"
-  :"https://www.bcel.com.la/bcel/resources/imgs/bcelone.png";
- const accountHolderIB="MISS NITNAPHA VONGKHAMPHIEW";
- const accountHolderBcel="ນາງນິດນະພາ ວົງຄໍາຜິວ";
+ const bankName=isIB?"IB COOL":"U-MONEY";
+ const logo=isIB?PAYMENT_ICON.IBCOOL:PAYMENT_ICON.UMONEY;
  const paymentDetails=isIB
-  ? `<div class="x3d-account-display x3d-ib-account"><div class="x3d-account-brand"><img src="${logo}" alt="Indochina Bank logo"><div><strong>IB COOL</strong><span>Indochina Bank</span></div></div><div class="x3d-qr-frame x3d-account-qr"><div class="qr-box x3d-qr-box"><img src="${PAYMENT_QR.IBCOOL}" alt="Indochina Bank payment QR" onerror="this.closest('.x3d-qr-frame').classList.add('qr-load-error')"></div><span class="x3d-qr-scan-line" aria-hidden="true"></span></div><div class="x3d-account-holder"><span>ຊື່ບັນຊີ</span><strong>${accountHolderIB}</strong></div><div class="x3d-payment-total x3d-payment-total-inline"><span>ຍອດທີ່ຕ້ອງຊຳລະ</span><strong>${formatPrice(totalPrice)}</strong></div></div>`
-  : `<div class="x3d-account-display x3d-bcel-account"><div class="x3d-account-brand"><img src="${logo}" alt="BCEL ONE logo"><div><strong>BCEL ONE</strong><span>Banque Pour Le Commerce Exterieur Lao</span></div></div><div class="x3d-account-number"><span>ເລກບັນຊີ</span><strong>8888888015898983</strong><button type="button" onclick="copyPaymentAccount('8888888015898983',this)" aria-label="ຄັດລອກເລກບັນຊີ">ຄັດລອກ</button></div><div class="x3d-account-holder"><span>ຊື່ບັນຊີ</span><strong>${accountHolderBcel}</strong></div><div class="x3d-payment-total x3d-payment-total-inline"><span>ຍອດທີ່ຕ້ອງຊຳລະ</span><strong>${formatPrice(totalPrice)}</strong></div></div>`;
+  ? `<div class="x3d-account-display x3d-ib-account"><div class="x3d-account-brand"><img src="${logo}" alt="IB COOL logo"><div><strong>IB COOL</strong><span>Indochina Bank</span></div></div><div class="x3d-qr-frame x3d-account-qr"><div class="qr-box x3d-qr-box"><img src="${PAYMENT_QR.IBCOOL}" alt="Indochina Bank payment QR" onerror="this.closest('.x3d-qr-frame').classList.add('qr-load-error')"></div><span class="x3d-qr-scan-line" aria-hidden="true"></span></div><div class="x3d-payment-total x3d-payment-total-inline"><span>ຍອດທີ່ຕ້ອງຊຳລະ</span><strong>${formatPrice(totalPrice)}</strong></div></div>`
+  : `<div class="x3d-account-display x3d-umoney-account"><div class="x3d-account-brand"><img src="${logo}" alt="U-MONEY logo"><div><strong>U-MONEY</strong><span>U-MONEY</span></div></div><div class="x3d-qr-frame x3d-account-qr"><div class="qr-box x3d-qr-box"><img src="https://i.postimg.cc/Gh0BQTN6/Whats-App-Image-2026-12-17-at-22-15-05.jpg" alt="U-MONEY payment QR" onerror="this.closest('.x3d-qr-frame').classList.add('qr-load-error')"></div><span class="x3d-qr-scan-line" aria-hidden="true"></span></div><div class="x3d-account-number"><span>ເບີໂທລະສັບ U-MONEY</span><strong>02055638909</strong><button type="button" onclick="copyPaymentAccount('02055638909',this)" aria-label="ຄັດລອກເບີ U-MONEY">ຄັດລອກ</button></div><div class="x3d-payment-total x3d-payment-total-inline"><span>ຍອດທີ່ຕ້ອງຊຳລະ</span><strong>${formatPrice(totalPrice)}</strong></div></div>`;
  const content=document.getElementById("paymentContent");
+ if(!content)return;
  content.innerHTML=`
   <div class="payment-box x3d-qr-payment x3d-bank-payment-page">
    <div class="x3d-payment-bank-head">
-    <button type="button" class="x3d-bank-back" data-bank-back="1" data-product-id="${String(product.id).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" aria-label="ກັບໄປເລືອກທະນາຄານ">←</button>
+    <button type="button" class="x3d-bank-back" data-bank-back="1" data-product-id="${String(product.id).replace(/&/g,"&amp;").replace(/\"/g,"&quot;")}" aria-label="ກັບໄປເລືອກທະນາຄານ">←</button>
     <img src="${logo}" alt="${bankName} logo">
     <div class="x3d-qr-heading">
      <h3>ໂອນຜ່ານ ${bankName}</h3>
-     <p>${isIB?"Indochina Bank":"Banque Pour Le Commerce Exterieur Lao Public"}</p>
+     <p>${isIB?"Indochina Bank":"U-MONEY"}</p>
     </div>
    </div>
    <div class="x3d-selected-bank-panel">${paymentDetails}</div>
@@ -9884,8 +9872,8 @@ const checkbox=
 
  }
 
- const bankName=selectedPayment==="IBCOOL"?"IB COOL":(selectedPayment==="UMONEY"?"U-MONEY":"BCEL ONE");
- const bankFullName=selectedPayment==="UMONEY"?"U-MONEY":"BCEL Bank";
+ const bankName=selectedPayment==="IBCOOL"?"IB COOL":"U-MONEY";
+ const bankFullName=selectedPayment==="IBCOOL"?"Indochina Bank":"U-MONEY";
 
  const message=`ສະບາຍດີ LAO GAMING PRO X3D
 
@@ -9969,7 +9957,7 @@ if(!checkbox || !checkbox.checked){
 
  try{
   const slipBase64=await fileToDataURL(file);
-  const bankName=selectedPayment==="IBCOOL"?"IB COOL":(selectedPayment==="UMONEY"?"U-MONEY":"BCEL ONE");
+  const bankName=selectedPayment==="IBCOOL"?"IB COOL":"U-MONEY";
 
   const result = await apiRequest("createOrder",{
    token:String(user.token || ""),
