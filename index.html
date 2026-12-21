@@ -7467,7 +7467,7 @@ onclick="openVideo('game')">
 
 <section id="x3dLatestOrders" class="x3d-latest-orders" aria-label="ຄຳສັ່ງຊື້ລ່າສຸດ">
  <div class="x3d-latest-orders-heading">
-  <div class="x3d-latest-orders-clock" aria-hidden="true">◷</div>
+  <div class="x3d-latest-orders-clock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
   <div><h2>ຄຳສັ່ງຊື້ລ່າສຸດ</h2><p>Latest order list</p></div>
   <span class="x3d-latest-live-dot" aria-label="Live"></span>
  </div>
@@ -7478,26 +7478,18 @@ onclick="openVideo('game')">
 
 <h2>
 
-<span class="icon">
+<span class="icon" style="color:#087cff;width:27px;height:27px">
 
-<svg viewBox="0 0 24 24"
-fill="none"
-stroke="currentColor"
-stroke-width="2">
-
-<circle cx="9" cy="20" r="1"/>
-<circle cx="18" cy="20" r="1"/>
-<path d="M3 4h2l2.5 11h11L21 7H6"/>
-
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 7h12l1 14H5L6 7Z"/>
+<path d="M9 7a3 3 0 0 1 6 0"/>
 </svg>
 
 </span>
 
-ສິນຄ້າແນະນໍາ
+<span class="x3d-all-products-title-text" style="color:#087cff !important;-webkit-text-fill-color:#087cff !important;">ສິນຄ້າທັງໝົດ</span>
 
 </h2>
-
-<p>ເລືອກສິນຄ້າທີຕ້ອງການສັ່ງຊື້</p>
 
 </div>
 
@@ -7505,7 +7497,7 @@ stroke-width="2">
 ສິນຄ້າທີ່ຍັງວ່າງ
 </div>
 <section id="categoryShowcase" class="x3d-category-showcase" aria-label="ໝວດໝູ່ສິນຄ້າ">
- <div class="x3d-showcase-heading"><span>LAO GAMING MARKETPLACE</span><h2>ເລືອກໝວດໝູ່ເກມ</h2><p>ສິນຄ້າຈິງຈາກຮ້ານ · ອັບເດດຈາກລະບົບຫຼັກ</p></div>
+ <div class="x3d-showcase-heading"><span class="x3d-marketplace-mark" aria-label="LAO GAMING MARKETPLACE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-2-6H5l-2 6Z"/><path d="M5 10v10h14V10M9 20v-6h6v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg><b>LAO GAMING MARKETPLACE</b></span><h2>ເລືອກໝວດໝູ່ເກມ</h2><p>ສິນຄ້າຈິງຈາກຮ້ານ · ອັບເດດຈາກລະບົບຫຼັກ</p></div>
  <div id="x3dCategorySections" class="x3d-category-sections"><div class="x3d-category-loading">ກຳລັງໂຫຼດໝວດໝູ່...</div></div>
 </section>
 <div id="homeProducts" class="products"></div>
@@ -9137,6 +9129,7 @@ function openDetail(id){
   const firstAvailablePackage=helperProduct ? product.packageOptions.findIndex(x=>Math.max(0,Number(x.stockQty!=null?x.stockQty:x.stock)||0)>0) : -1;
   window.activeHelperPackageIndex=firstAvailablePackage;
   const initialHelperPackage=firstAvailablePackage>=0?product.packageOptions[firstAvailablePackage]:null;
+  const summaryHelperPackage=initialHelperPackage||product.packageOptions[0];
   window.activeHelperPackageName=initialHelperPackage ? String(initialHelperPackage.name||"") : "";
   window.activeHelperPackagePrice=initialHelperPackage ? Number(initialHelperPackage.price)||0 : null;
   window.activeHelperPackageId=initialHelperPackage ? String(initialHelperPackage.packageId||"") : "";
@@ -9452,7 +9445,7 @@ function openDetail(id){
               : `<strong class="detail-price detail-price-sold" id="detailTotalPrice">${product.price!=null ? formatPrice(product.price) : "ສິນຄ້າຂາຍແລ້ວ"}</strong>`}
           </div>`}
 
-          ${helperProduct ? `<section class="helper-total-panel" aria-live="polite"><div class="helper-total-label">ຍອດທີ່ຕ້ອງຊຳລະ</div><div class="helper-total-price" id="detailTotalPrice">${formatPrice((Number(product.packageOptions[0].price)||0)*Math.max(1,window.detailSelectedQty||1))}</div><div class="helper-total-divider"></div><div class="helper-total-row"><span>ແພັກເກັດ</span><b id="helperSummaryPackage">${escapeHtml(product.packageOptions[0].name||"")}</b></div><div class="helper-total-row"><span>ລາຄາຕໍ່ຊິ້ນ</span><b id="helperSummaryUnitPrice">${formatPrice(product.packageOptions[0].price)}</b></div><div class="helper-total-row"><span>ຈຳນວນ</span><b id="helperSummaryQty">${available ? 1 : 0}</b></div><div class="helper-total-row helper-total-grand"><span>ຍອດລວມ</span><b id="helperSummaryTotal">${formatPrice((Number(product.packageOptions[0].price)||0)*Math.max(1,window.detailSelectedQty||1))}</b></div></section>` : ""}
+          ${helperProduct ? `<section class="helper-total-panel" aria-live="polite"><div class="helper-total-label">ຍອດທີ່ຕ້ອງຊຳລະ</div><div class="helper-total-price" id="detailTotalPrice">${formatPrice((Number(summaryHelperPackage.price)||0)*Math.max(1,window.detailSelectedQty||1))}</div><div class="helper-total-divider"></div><div class="helper-total-row"><span>ແພັກເກັດ</span><b id="helperSummaryPackage">${escapeHtml(summaryHelperPackage.name||"")}</b></div><div class="helper-total-row"><span>ລາຄາຕໍ່ຊິ້ນ</span><b id="helperSummaryUnitPrice">${formatPrice(summaryHelperPackage.price)}</b></div><div class="helper-total-row"><span>ຈຳນວນ</span><b id="helperSummaryQty">${available ? 1 : 0}</b></div><div class="helper-total-row helper-total-grand"><span>ຍອດລວມ</span><b id="helperSummaryTotal">${formatPrice((Number(summaryHelperPackage.price)||0)*Math.max(1,window.detailSelectedQty||1))}</b></div></section>` : ""}
 
           <div class="detail-actions">
             <button class="buy-button ${available && !installmentOnly?"":"disabled"}"
@@ -14719,7 +14712,7 @@ function x2OpenTopup(){
     <label class="admin-wide" id="adminPackageOptionsWrap" hidden><span class="admin-field-title">① ກຳນົດແພັກເກັດ / ຊົ່ວໂມງ ແລະລາຄາ</span><textarea id="adminPackageOptions" rows="5" oninput="refreshAdminCodePackageSelect();renderAdminPackageStockSummary()" placeholder="1 ຊົ່ວໂມງ|10000|0
 3 ຊົ່ວໂມງ|15000|0
 6 ຊົ່ວໂມງ|20000|0
-30 ວັນ|50000|0"></textarea><small>ແຕ່ລະແຖວແມ່ນ 1 ແພັກເກັດ: ຊື່ໄລຍະເວລາ|ລາຄາ|0. ແກ້ຊື່ ຫຼື ເພີ່ມແພັກເກັດໃໝ່ໄດ້; ລະບົບຈະຈື່ ID ແພັກເກັດເກົ່າເພື່ອຮັກສາໂຄ້ດທີ່ຜູກໄວ້. ລາຄາໜ້າສິນຄ້າໃຊ້ລາຄາຕ່ຳສຸດອັດຕະໂນມັດ. ເວລາປິດຂາຍ ໃຫ້ປ່ຽນສະຖານະເປັນ “ປິດອັບເດດສິນຄ້າ”; ລາຄາ, ໄລຍະເວລາ ແລະ ໂຄ້ດຈະບໍ່ຖືກລຶບ. ເມື່ອເປີດຂາຍຄືນ ເລືອກ “ພ້ອມຂາຍ”.</small><div id="adminPackageStockSummary" class="admin-package-stock-summary" aria-live="polite"></div></label>
+30 ວັນ|50000|0"></textarea><small>ແຕ່ລະແຖວແມ່ນ 1 ແພັກເກັດ: ຊື່|ລາຄາ|0|ໄລຍະເວລາ (ຕົວຢ່າງ 12 ຊົ່ວໂມງ). ສາມາດໃສ່ 12 ເປັນຊ່ອງທີ 3 ໄດ້ເຊັ່ນກັນ; ລະບົບຈະຈື່ ID ແພັກເກັດເກົ່າເພື່ອຮັກສາໂຄ້ດທີ່ຜູກໄວ້. ລາຄາໜ້າສິນຄ້າໃຊ້ລາຄາຕ່ຳສຸດອັດຕະໂນມັດ. ເວລາປິດຂາຍ ໃຫ້ປ່ຽນສະຖານະເປັນ “ປິດອັບເດດສິນຄ້າ”; ລາຄາ, ໄລຍະເວລາ ແລະ ໂຄ້ດຈະບໍ່ຖືກລຶບ. ເມື່ອເປີດຂາຍຄືນ ເລືອກ “ພ້ອມຂາຍ”.</small><div id="adminPackageStockSummary" class="admin-package-stock-summary" aria-live="polite"></div></label>
     <label class="admin-wide">ຮູບປົກສິນຄ້າ<input id="productImageCoverFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>ເລືອກຮູບຈາກໂທລະສັບ, iPad ຫຼືຄອມພິວເຕີ · ບໍ່ເກີນ 5 MB</small><img id="adminCoverPreview" class="admin-image-preview" alt="ຕົວຢ່າງຮູບປົກ" hidden></label>
     <label class="admin-wide">ຮູບເພີ່ມເຕີມ (ເລືອກຫຼາຍຮູບ ຫຼື ເພີ່ມຊ້ຳໄດ້)<input id="productImageGalleryFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><small>ເລືອກຫຼາຍຮູບພ້ອມກັນໄດ້ໃນຄັ້ງດຽວ · ສູງສຸດ 20 ຮູບລວມຮູບເກົ່າ</small><div id="adminGalleryPreview" class="admin-gallery-preview"></div></label>
    </div>
@@ -15175,17 +15168,23 @@ function toggleAdminPackageOptions(){const helper=isHelperCodeProduct(document.g
 function parseAdminPackageOptions(){
  const oldProduct=productImageAdminProducts.find(p=>String(p.productId||p.id)===String(document.getElementById("adminProductId").value||""));
  const oldItems=Array.isArray(oldProduct&&oldProduct.packageOptions)?oldProduct.packageOptions:[];
- // Format: package name|unit price|legacy stock placeholder|optional duration. Real stock is counted from CodeStock.
+ const usedIds=new Set();
+ const durationKey=value=>{const v=String(value||"").trim().toLowerCase();const m=v.match(/(\d+(?:\.\d+)?)\s*(h|hr|hrs|hour|hours|ຊົ່ວໂມງ|d|day|days|ວັນ|month|months|ເດືອນ)/i);return m?(m[1]+( /^(h|hr|hrs|hour|hours|ຊົ່ວໂມງ)$/i.test(m[2])?"h":/^(d|day|days|ວັນ)$/i.test(m[2])?"d":"m")):"";};
+ const makePackageId=()=>"PKG-"+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+ // Format: package name|unit price|legacy stock placeholder|optional duration.
+ // A positive numeric third field is also accepted as a duration in hours; 0 remains the old stock placeholder.
  return document.getElementById("adminPackageOptions").value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map((line,index)=>{
   const parts=line.split("|"),name=(parts[0]||"").trim(),price=Number(String(parts[1]||"").replace(/,/g,""));
-  // Keep the package identity when its display name is edited, so its existing codes stay linked.
   const third=String(parts[2]||"").trim();
-  const explicitDuration=String(parts[3]||(third&&!/^\d+(?:\.\d+)?$/.test(third)?third:"")).trim();
-  const prior=oldItems.find(x=>String(x.name||"").trim()===name)
-    || (explicitDuration ? oldItems.find(x=>String(x.duration||"").trim()===explicitDuration) : null)
-    || oldItems[index];
-  const duration=explicitDuration||String((prior&&prior.duration)||"").trim();
-  return {packageId:String(prior&&prior.packageId||("PKG-"+index)),name,price,stock:0,stockQty:0,duration};
+  const explicitDuration=String(parts[3]||(third&&!/^0(?:\.0+)?$/.test(third)?(/^\d+(?:\.\d+)?$/.test(third)?third+" ຊົ່ວໂມງ":third):"")).trim();
+  const wantedDuration=durationKey(explicitDuration)||durationKey(name);
+  const prior=oldItems.find(x=>String(x.name||"").trim()===name&&!usedIds.has(String(x.packageId||"")))
+    || (wantedDuration?oldItems.find(x=>(durationKey(x.duration)||durationKey(x.name))===wantedDuration&&!usedIds.has(String(x.packageId||""))):null)
+    || null;
+  const packageId=String(prior&&prior.packageId||makePackageId());
+  if(packageId)usedIds.add(packageId);
+  const duration=explicitDuration||String((prior&&prior.duration)||"").trim()||((durationKey(name))?name:"");
+  return {packageId,name,price,stock:0,stockQty:0,duration};
  }).filter(x=>x.name&&Number.isFinite(x.price)&&x.price>=0);
 }
 function formatAdminPackageOptions(items){return (Array.isArray(items)?items:[]).map(x=>`${x.name}|${x.price}|0${x.duration?"|"+x.duration:""}`).join("\n");}
@@ -15371,7 +15370,7 @@ async function addAdminInventory(stockType){
   if(type==="code"){
    const codes=document.getElementById("adminStockCode").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
    if(!codes.length)throw new Error("ກະລຸນາໃສ່ໂຄ້ດຢ່າງໜ້ອຍ 1 ລາຍການ");
-   const helper=isHelperCodeProduct(document.getElementById("adminGameName").value,type);const packageId=helper?document.getElementById("adminCodePackageSelect").value:"";if(helper&&!packageId)throw new Error("ກະລຸນາເລືອກແພັກເກັດກ່ອນເພີ່ມໂຄ້ດ");for(const code of codes) await apiRequest("adminAddCode",{token:productImageAdminToken,productId,code,packageId});
+   const helper=isHelperCodeProduct(document.getElementById("adminGameName").value,selectedType)||currentAdminCodeKind()==="helper";const packageSelect=document.getElementById("adminCodePackageSelect");const packageId=helper&&packageSelect?String(packageSelect.value||"").trim():"";if(helper&&!packageId)throw new Error("ກະລຸນາເລືອກແພັກເກັດກ່ອນເພີ່ມໂຄ້ດ");for(const code of codes) await apiRequest("adminAddCode",{token:productImageAdminToken,productId,code,packageId});
    document.getElementById("adminStockCode").value="";
    productImageAdminMessage("ບັນທຶກໂຄ້ດ "+codes.length+" ລາຍການລົງ CodeStock ສຳເລັດ",false);
   }else{
@@ -17688,6 +17687,50 @@ function stopX3DOrderPolling(){
 }
 </style>
 
+
+<style id="requested-marketplace-heading-polish">
+.section-title h2{color:#087cff}
+.section-title h2>.icon{color:#087cff!important}
+.x3d-showcase-heading{
+ background:linear-gradient(135deg,#f2faff 0%,#e4f4ff 52%,#f8fcff 100%)!important;
+ border:1px solid #a9dcff!important;
+ box-shadow:0 12px 30px rgba(0,126,255,.12)!important;
+}
+.x3d-showcase-heading>span.x3d-marketplace-mark{
+ display:inline-flex;align-items:center;gap:7px;
+ color:#087cff!important;font-size:11px;font-weight:950;letter-spacing:1.1px;
+}
+.x3d-marketplace-mark svg{width:19px;height:19px;flex:0 0 19px;color:#087cff}
+.x3d-marketplace-mark b{font:inherit}
+.x3d-showcase-heading h2{color:#087cff!important}
+.x3d-showcase-heading p{color:#3986bd!important}
+.x3d-latest-orders-clock{
+ color:#087cff!important;background:#eaf6ff!important;
+ border:1px solid #b9e1ff!important;
+}
+.x3d-latest-orders-clock svg{width:22px;height:22px;display:block}
+.x3d-latest-orders-heading h2{color:#087cff!important}
+.x3d-latest-orders-heading p{color:#3986bd!important}
+@media(max-width:680px){
+ .section-title h2{font-size:22px}
+ .x3d-showcase-heading{padding:13px 14px}
+ .x3d-showcase-heading h2{font-size:20px}
+}
+</style>
+
+
+<style id="x3d-force-all-products-title-blue">
+/* Force the ALL PRODUCTS heading to stay blue in both light and dark themes. */
+#shop .section-title h2,
+#shop .section-title h2 .icon,
+#shop .section-title h2 .icon svg,
+#shop .section-title h2 svg {
+  color: #087cff !important;
+  stroke: #087cff !important;
+}
+body:not(.dark-mode) #shop .section-title h2,
+body.dark-mode #shop .section-title h2 { color: #087cff !important; }
+</style>
 </body>
 
 <style id="receipt-logo-compact-update">
@@ -23644,4 +23687,23 @@ html, body {
 .x3d-admin-tabs button>svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .x3d-admin-tabs button.active>svg{color:#087cff}
 @media(max-width:620px){.x3d-admin-tabs button{flex:1 1 calc(50% - 8px)!important;gap:7px!important}.x3d-admin-tabs button>svg{width:16px;height:16px;flex-basis:16px}}
+
+/* Requested: make the ALL PRODUCTS heading blue */
+.section-title h2{color:#087cff!important;}
+.section-title h2 .section-title-icon,
+.section-title h2 .icon,
+.section-title h2 svg{color:#087cff!important;stroke:#087cff!important;}
+
+/* Final targeted fix: make the complete "ສິນຄ້າທັງໝົດ" heading blue. */
+.section-title h2,
+.section-title h2 > span:not(.icon) {
+  color: #087cff !important;
+}
+.section-title h2 .icon,
+.section-title h2 .icon svg {
+  color: #087cff !important;
+  stroke: #087cff !important;
+}
 </style>
+
+<style id="x3d-all-products-heading-text-final-fix">#homeProducts .section-title h2 .x3d-all-products-title-text{color:#087cff!important;-webkit-text-fill-color:#087cff!important;}</style>
