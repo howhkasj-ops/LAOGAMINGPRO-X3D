@@ -6977,6 +6977,93 @@ body{top:0!important}
 @media(max-width:360px){.x3d-all-category-card{grid-template-columns:1fr}.x3d-all-category-price{justify-self:start}.x3d-all-category-visual{aspect-ratio:2/1}}
 </style>
 
+
+<style id="x3d-latest-orders-style">
+.x3d-latest-orders{margin:20px 0 26px;padding:0;width:100%;overflow:hidden}
+.x3d-latest-orders-heading{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.x3d-latest-orders-clock{width:42px;height:42px;display:grid;place-items:center;border:1px solid #e3e8ee;border-radius:50%;background:#f8fafc;color:#263648;font-size:25px}
+.x3d-latest-orders-heading h2{font-size:17px;font-weight:950;color:#172033}
+.x3d-latest-orders-heading p{margin-top:2px;font-size:11px;color:#8b96a5}
+.x3d-latest-orders-heading:after{content:"";height:1px;flex:1;background:#e8edf2}
+.x3d-latest-live-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#e9d56c;box-shadow:0 0 0 4px #fbf7df}
+.x3d-latest-orders-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(235px,1fr);gap:11px;overflow-x:auto;padding:0 1px 5px;scrollbar-width:none}
+.x3d-latest-orders-track::-webkit-scrollbar{display:none}
+.x3d-latest-order-card{min-width:0;display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid #e7e9ed;border-radius:18px;background:#f7f7f8}
+.x3d-latest-order-card img{width:38px;height:43px;flex:0 0 38px;object-fit:cover;border-radius:8px;background:#e6edf5}
+.x3d-latest-order-info{min-width:0;flex:1}
+.x3d-latest-order-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#202b3a}
+.x3d-latest-order-info span{display:block;margin-top:3px;font-size:11px;color:#667386}
+.x3d-latest-order-info small{display:block;margin-top:3px;font-size:10px;color:#8b96a5}
+@media(max-width:600px){.x3d-latest-orders-track{grid-auto-columns:minmax(225px,82vw)}.x3d-latest-orders{margin:16px 0 22px}}
+</style>
+
+
+<style id="x3d-latest-orders-visible-fix">
+.x3d-latest-orders{display:block!important;visibility:visible!important;width:100%;margin:18px 0 24px;overflow:hidden}
+.x3d-latest-orders[hidden]{display:block!important}
+.x3d-latest-orders-heading{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.x3d-latest-orders-heading h2{margin:0;font-size:17px;font-weight:900;color:#171b23}
+.x3d-latest-orders-heading p{margin:2px 0 0;font-size:11px;color:#8a929d}
+.x3d-latest-orders-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(235px,1fr);gap:11px;width:100%;overflow-x:auto;padding:0 1px 5px;scrollbar-width:none}
+.x3d-latest-orders-track::-webkit-scrollbar{display:none}
+.x3d-latest-order-card{box-sizing:border-box;min-width:0;display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:17px;background:#f6f6f7}
+.x3d-latest-order-card img{display:block;width:39px;height:45px;flex:0 0 39px;object-fit:cover;border-radius:8px;background:#e8edf3}
+.x3d-latest-order-info{min-width:0;flex:1}
+.x3d-latest-order-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:900;color:#222833}
+.x3d-latest-order-info span{display:block;margin-top:3px;font-size:11px;color:#596474}
+.x3d-latest-order-info small{display:block;margin-top:3px;font-size:10px;color:#89919c}
+.x3d-latest-orders-message{display:flex;align-items:center;min-height:56px;padding:10px 14px;border:1px dashed #d9dfe7;border-radius:14px;color:#758092;font-size:12px;background:#fafbfc}
+@media(max-width:600px){.x3d-latest-orders-track{grid-auto-columns:minmax(225px,82vw)}.x3d-latest-orders{margin:14px 0 20px}}
+</style>
+
+
+<style id="x3d-latest-orders-marquee-style">
+/* Continuous auto-scrolling latest orders, with a seamless duplicated track. */
+.x3d-latest-orders-track{
+ display:block!important;
+ position:relative;
+ width:100%;
+ overflow:hidden!important;
+ padding:0 0 5px!important;
+}
+.x3d-latest-orders-marquee{
+ display:flex;
+ width:max-content;
+ align-items:stretch;
+ gap:11px;
+ will-change:transform;
+ animation:x3dLatestOrdersScroll 42s linear infinite;
+}
+.x3d-latest-orders-set{
+ display:flex;
+ flex:0 0 auto;
+ align-items:stretch;
+ gap:11px;
+ padding-right:11px;
+}
+.x3d-latest-order-card{
+ width:clamp(235px,27vw,290px);
+ min-width:235px;
+ flex:0 0 auto;
+}
+.x3d-latest-orders:hover .x3d-latest-orders-marquee,
+.x3d-latest-orders:focus-within .x3d-latest-orders-marquee{
+ animation-play-state:paused;
+}
+@keyframes x3dLatestOrdersScroll{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+@media(max-width:600px){
+ .x3d-latest-orders-marquee{animation-duration:34s}
+ .x3d-latest-order-card{width:78vw;min-width:225px}
+}
+@media(prefers-reduced-motion:reduce){
+ .x3d-latest-orders-track{overflow-x:auto!important}
+ .x3d-latest-orders-marquee{animation:none}
+}
+</style>
+
 </head>
 
 <body>
@@ -7041,7 +7128,7 @@ alt="LAO GAMING PRO X3D">
       <span class="shop-drawer-account-copy"><strong id="shopDrawerName">ຍິນດີຕ້ອນຮັບ</strong><small id="shopDrawerStatus">ONLINE GAME SHOP</small></span>
     </div>
     <div class="shop-language-row">
-      <label for="siteLanguageSelect">🌐 ປ່ຽນພາສາ / Language</label>
+      <label for="siteLanguageSelect"><svg class="shop-language-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.4 2.5 3.5 5.6 3.5 9.2s-1.1 6.7-3.5 9.2c-2.4-2.5-3.5-5.6-3.5-9.2s1.1-6.7 3.5-9.2Z"/></svg><span>ປ່ຽນພາສາ / Language</span></label>
       <select id="siteLanguageSelect" aria-label="ເລືອກພາສາ">
         <option value="lo">ລາວ</option>
         <option value="th">ไทย</option>
@@ -7376,6 +7463,16 @@ onclick="openVideo('game')">
 </section>
 
 <section class="topup-feature" aria-label="ບໍລິການເກມໃນອະນາຄົດ"><div class="topup-heading"><div><h2>ບໍລິການໃນອະນາຄົດ</h2><p>ໂລໂກ້ເກມທີ່ອາດເປີດໃຫ້ບໍລິການໃນອະນາຄົດ</p></div></div><div id="topupFeatured" class="topup-grid"></div></section>
+
+
+<section id="x3dLatestOrders" class="x3d-latest-orders" aria-label="ຄຳສັ່ງຊື້ລ່າສຸດ">
+ <div class="x3d-latest-orders-heading">
+  <div class="x3d-latest-orders-clock" aria-hidden="true">◷</div>
+  <div><h2>ຄຳສັ່ງຊື້ລ່າສຸດ</h2><p>Latest order list</p></div>
+  <span class="x3d-latest-live-dot" aria-label="Live"></span>
+ </div>
+ <div id="x3dLatestOrdersTrack" class="x3d-latest-orders-track"><div class="x3d-latest-orders-message">ກຳລັງໂຫຼດຄຳສັ່ງຊື້...</div></div>
+</section>
 
 <div class="section-title">
 
@@ -8552,7 +8649,7 @@ function createCard(product){
   const pausedMode=productStatus==="paused" || productStatus==="editing";
   const available=product.stock===true && qty>0 && productStatus==="available";
   const comingSoon=product.comingSoon===true;
-  const blockedLabel=installmentMode ? "Installment" : pausedMode ? "Under Maintenance & Update" : "Out of Stock";
+  const blockedLabel=installmentMode ? "ຕິດຜ່ອນ" : pausedMode ? "ປິດອັບເດດສິນຄ້າ" : "SOLD";
   const idText=String(product.id).padStart(4,"0");
   const codePackages=product.productType==="code" && Array.isArray(product.packageOptions) ? product.packageOptions.filter(x=>Number.isFinite(Number(x.price)) && Number(x.price)>=0) : [];
   const startingPrice=codePackages.length ? Math.min(...codePackages.map(x=>Number(x.price))) : product.price;
@@ -8573,7 +8670,7 @@ function createCard(product){
         ? `
           <div class="reference-available-badge blue-available-badge" style="background:#f59e0b;color:#fff">
             <span>⌛</span>
-            <span>Coming Soon · ກຳລັງກຽມຈຳໜ່າຍ</span>
+            <span>ກຳລັງກຽມຈຳໜ່າຍ</span>
           </div>
         `
         : !available && !installmentMode
@@ -8602,7 +8699,7 @@ function createCard(product){
           : installmentMode
             ? `<span class="blue-inline-status installment">${escapeHtml(blockedLabel)}</span>`
             : available
-              ? `<span class="blue-inline-status available"><span class="blue-inline-check">✓</span>Ready for Sale</span>`
+              ? `<span class="blue-inline-status available"><span class="blue-inline-check">✓</span>ພ້ອມຂາຍ</span>`
               : `<span class="blue-inline-status sold"><span class="blue-inline-sold-dot"></span>${escapeHtml(blockedLabel)}</span>`
         }
       </div>
@@ -8634,13 +8731,13 @@ function createCard(product){
           comingSoon
           ? `
             <button class="btn-detail sold premium-detail-button reference-detail-button blue-detail-button" style="background:#fff3d6;color:#a16207;cursor:not-allowed" disabled>
-              <span>ຍັງບໍ່ເປີດຂາຍ</span>
+              <span>ປິດອັບເດດສິນຄ້າ</span>
             </button>
           `
           : installmentMode
           ? `
             <button class="btn-detail sold premium-detail-button reference-detail-button blue-detail-button" disabled aria-disabled="true" title="ສິນຄ້າຕິດຜ່ອນ: ປິດການສັ່ງຊື້">
-              <span>ຕິດຜ່ອນຢູ່ · ບໍ່ເປີດຊື້</span>
+              <span>ຕິດຜ່ອນ</span>
             </button>
           `
           : available
@@ -10784,6 +10881,70 @@ function openGameIdProductFromLink(){
 }
 window.addEventListener("hashchange", openGameIdProductFromLink);
 
+
+async function loadX3DLatestOrders(){
+ const section=document.getElementById("x3dLatestOrders");
+ const track=document.getElementById("x3dLatestOrdersTrack");
+ if(!section||!track)return;
+ section.hidden=false;
+ try{
+  const result=await apiRequest("getLatestOrders",{limit:9},"GET");
+  const orders=Array.isArray(result.orders)?result.orders:[];
+  track.replaceChildren();
+  if(!orders.length){
+   const empty=document.createElement("div");
+   empty.className="x3d-latest-orders-message";
+   empty.textContent="ຍັງບໍ່ມີຄຳສັ່ງຊື້ທີ່ສຳເລັດ";
+   track.appendChild(empty);
+   return;
+  }
+  const money=v=>(Number(v)||0).toLocaleString("en-US")+" ກີບ";
+  orders.slice(0,9).forEach(order=>{
+   const card=document.createElement("article");
+   card.className="x3d-latest-order-card";
+   const image=document.createElement("img");
+   const imageUrl=String(order.imageUrl||order.productImage||order.coverImage||"").trim();
+   if(imageUrl){image.src=imageUrl;image.alt=String(order.productName||"Product");}
+   else{image.src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23e8edf3'/%3E%3Cpath d='M12 34l9-10 6 6 5-5 5 9' fill='none' stroke='%2392a0b1' stroke-width='2'/%3E%3Ccircle cx='18' cy='16' r='4' fill='%2392a0b1'/%3E%3C/svg%3E";image.alt="Product";}
+   image.loading="lazy";
+   image.onerror=()=>{image.style.opacity=".35";};
+   const info=document.createElement("div");info.className="x3d-latest-order-info";
+   const name=document.createElement("b");name.textContent=String(order.productName||order.name||"Game ID");
+   const price=document.createElement("span");price.textContent="ລາຄາ "+money(order.price);
+   const date=new Date(order.completedAt||order.updatedAt||order.createdAt||order.orderDate||Date.now());
+   const when=document.createElement("small");
+   const dateText=Number.isNaN(date.getTime())?"":date.toLocaleString("lo-LA",{timeZone:"Asia/Vientiane",day:"numeric",month:"short"});
+   when.textContent=dateText;
+   info.append(name,price,when);card.append(image,info);track.appendChild(card);
+  });
+  // Duplicate the cards to create a seamless continuous leftward loop.
+  const cards=Array.from(track.children);
+  if(cards.length){
+   const marquee=document.createElement("div");
+   marquee.className="x3d-latest-orders-marquee";
+   const firstSet=document.createElement("div");
+   firstSet.className="x3d-latest-orders-set";
+   const secondSet=document.createElement("div");
+   secondSet.className="x3d-latest-orders-set";
+   cards.forEach(card=>firstSet.appendChild(card));
+   cards.forEach(card=>{
+    const clone=card.cloneNode(true);
+    clone.setAttribute("aria-hidden","true");
+    secondSet.appendChild(clone);
+   });
+   marquee.append(firstSet,secondSet);
+   track.replaceChildren(marquee);
+  }
+ }catch(error){
+  console.error("Latest completed orders could not be loaded:",error);
+  track.replaceChildren();
+  const message=document.createElement("div");
+  message.className="x3d-latest-orders-message";
+  message.textContent="ບໍ່ສາມາດໂຫຼດຄຳສັ່ງຊື້ໄດ້ — ກະລຸນາກວດ API ຫຼື Deploy Code.gs ໃໝ່";
+  track.appendChild(message);
+ }
+}
+
 async function loadProductsFromAPI(){
   try{
     const result = await apiRequest("getProducts", {}, "GET");
@@ -10809,6 +10970,7 @@ async function loadProductsFromAPI(){
         packageOptions:Array.isArray(item.packageOptions)?item.packageOptions:[],
         status:String(item.status || "available"),
         installmentLabel:String(item.installmentLabel || ""),
+        durationHours:Math.max(0,Number(item.durationHours??item.hours??0)||0),
         // Accept both current and legacy API price field names.
         price:(function(){
           const raw=item.price ?? item.Price ?? item.amount ?? item.Amount ?? item.unitPrice ?? item.ລາຄາ;
@@ -10847,6 +11009,9 @@ async function loadProductsFromAPI(){
 
 // Load the live product catalog only after API_URL has been initialized.
 loadProductsFromAPI();
+loadX3DLatestOrders();
+setInterval(function(){if(document.visibilityState==="visible")loadX3DLatestOrders();},30000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")loadX3DLatestOrders();});
 loadHomepageStats();
 setInterval(function(){if(document.visibilityState === "visible") loadHomepageStats();},60000);
 
@@ -14502,12 +14667,12 @@ function x2OpenTopup(){
 <div id="productImageAdminModal" class="product-image-admin-overlay" aria-hidden="true">
  <div class="product-image-admin-card" role="dialog" aria-modal="true" aria-labelledby="productImageAdminTitle">
   <button type="button" class="product-image-admin-close" onclick="closeProductImageAdmin()" aria-label="Close">×</button>
-  <div class="admin-panel-heading"><span class="admin-panel-mark">⚙</span><div><h2 id="productImageAdminTitle">ຈັດການສິນຄ້າ</h2><p>LAO GAMING PRO X3D · PRODUCT MANAGEMENT</p></div></div>
+  <div class="admin-panel-heading"><span class="admin-panel-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 14 4l2.3-.2 1.1 2 2 1.1-.2 2.3 1.2 2-1.2 2 .2 2.3-2 1.1-1.1 2-2.3-.2-2 1.2-2-1.2-2.3.2-1.1-2-2-1.1.2-2.3-1.2-2 1.2-2-.2-2.3 2-1.1 1.1-2 2.3.2L12 2.8Z"/><circle cx="12" cy="12" r="3.2"/></svg></span><div><h2 id="productImageAdminTitle">ຈັດການສິນຄ້າ</h2><p>LAO GAMING PRO X3D · PRODUCT MANAGEMENT</p></div></div>
   <nav class="x3d-admin-tabs" aria-label="Admin sections">
-   <button type="button" class="active" data-admin-tab="dashboard" onclick="switchX3DAdminTab('dashboard',this)">ສະຖິຕິຮ້ານ</button>
-   <button type="button" data-admin-tab="products" onclick="switchX3DAdminTab('products',this)">ຈັດການສິນຄ້າ</button>
-   <button type="button" data-admin-tab="categories" onclick="switchX3DAdminTab('categories',this)">ຈັດການໝວດໝູ່</button>
-   <button type="button" data-admin-tab="orders" onclick="switchX3DAdminTab('orders',this)">ຄຳສັ່ງຊື້ <span id="x3dAdminPendingCount">0</span></button>
+   <button type="button" class="active" data-admin-tab="dashboard" onclick="switchX3DAdminTab('dashboard',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/></svg><span>ສະຖິຕິຮ້ານ</span></button>
+   <button type="button" data-admin-tab="products" onclick="switchX3DAdminTab('products',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12.1V21"/></svg><span>ຈັດການສິນຄ້າ</span></button>
+   <button type="button" data-admin-tab="categories" onclick="switchX3DAdminTab('categories',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8l2 2h8v12H3z"/><path d="M3 9h18"/></svg><span>ຈັດການໝວດໝູ່</span></button>
+   <button type="button" data-admin-tab="orders" onclick="switchX3DAdminTab('orders',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/></svg><span>ຄຳສັ່ງຊື້ <span id="x3dAdminPendingCount">0</span></span></button>
   </nav>
   <section id="x3dAdminDashboardSection">
    <div class="x3d-admin-orders-head">
@@ -14547,13 +14712,14 @@ function x2OpenTopup(){
     <input id="adminGameName" type="hidden" value="Free Fire">
     <label class="admin-wide">ຊື່ສິນຄ້າ<input id="adminProductName" type="text" maxlength="120" placeholder="ຕົວຢ່າງ: ໂຄ້ດເຕີມເກມ / ID Free Fire"></label>
     <label>ລາຄາໜ້າສິນຄ້າ / ລາຄາເລີ່ມຕົ້ນ (ກີບ)<input id="adminProductPrice" type="number" min="0" step="1000" inputmode="numeric" placeholder="199000" required></label>
-    <label>ສະຖານະສິນຄ້າ<select id="adminProductStatus"><option value="available">Ready for Sale</option><option value="paused">Under Maintenance &amp; Update</option><option value="sold">Out of Stock</option><option value="installment">Installment</option></select></label>
+    <input id="adminProductDurationHours" type="hidden" value="0">
+    <label>ສະຖານະສິນຄ້າ<select id="adminProductStatus"><option value="available">ພ້ອມຂາຍ</option><option value="paused">ປິດອັບເດດສິນຄ້າ</option><option value="installment">ຕິດຜ່ອນ</option><option value="sold">SOLD</option></select></label>
     <label class="admin-wide">ຂໍ້ຄວາມປ້າຍສິນຄ້າຜ່ອນໄດ້<input id="adminInstallmentLabel" type="text" maxlength="80" placeholder="ຕົວຢ່າງ: ຜ່ອນໄດ້ / ຈ່າຍກ່ອນ 50%"></label>
     <label class="admin-wide">ລາຍລະອຽດສິນຄ້າ<textarea id="adminProductDescription" rows="4" maxlength="1000" placeholder="ໃສ່ລາຍລະອຽດສິນຄ້າ..."></textarea></label>
     <label class="admin-wide" id="adminPackageOptionsWrap" hidden><span class="admin-field-title">① ກຳນົດແພັກເກັດ / ຊົ່ວໂມງ ແລະລາຄາ</span><textarea id="adminPackageOptions" rows="5" oninput="refreshAdminCodePackageSelect();renderAdminPackageStockSummary()" placeholder="1 ຊົ່ວໂມງ|10000|0
 3 ຊົ່ວໂມງ|15000|0
 6 ຊົ່ວໂມງ|20000|0
-30 ວັນ|50000|0"></textarea><small>1 ແຖວ = 1 ແພັກເກັດ. ຮູບແບບ: ຊື່ໄລຍະເວລາ|ລາຄາ|0. ລາຄາໜ້າສິນຄ້າຈະໃຊ້ລາຄາຕ່ຳສຸດຂອງແພັກເກັດອັດຕະໂນມັດ. ພິມຊື່ເວລາເອງໄດ້ຕາມຕ້ອງການ (ເຊັ່ນ 30 ນາທີ, 2 ຊົ່ວໂມງ, 1 ມື້). ຕົວເລກ 0 ແມ່ນຄ່າເກົ່າ ບໍ່ແມ່ນສະຕັອກຈິງ. ຈຳນວນພ້ອມຂາຍຈະນັບຈາກໂຄ້ດທີ່ຜູກກັບແພັກເກັດ.</small><div id="adminPackageStockSummary" class="admin-package-stock-summary" aria-live="polite"></div></label>
+30 ວັນ|50000|0"></textarea><small>ແຕ່ລະແຖວແມ່ນ 1 ແພັກເກັດ: ຊື່ໄລຍະເວລາ|ລາຄາ|0. ແກ້ຊື່ ຫຼື ເພີ່ມແພັກເກັດໃໝ່ໄດ້; ລະບົບຈະຈື່ ID ແພັກເກັດເກົ່າເພື່ອຮັກສາໂຄ້ດທີ່ຜູກໄວ້. ລາຄາໜ້າສິນຄ້າໃຊ້ລາຄາຕ່ຳສຸດອັດຕະໂນມັດ. ເວລາປິດຂາຍ ໃຫ້ປ່ຽນສະຖານະເປັນ “ປິດອັບເດດສິນຄ້າ”; ລາຄາ, ໄລຍະເວລາ ແລະ ໂຄ້ດຈະບໍ່ຖືກລຶບ. ເມື່ອເປີດຂາຍຄືນ ເລືອກ “ພ້ອມຂາຍ”.</small><div id="adminPackageStockSummary" class="admin-package-stock-summary" aria-live="polite"></div></label>
     <label class="admin-wide">ຮູບປົກສິນຄ້າ<input id="productImageCoverFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>ເລືອກຮູບຈາກໂທລະສັບ, iPad ຫຼືຄອມພິວເຕີ · ບໍ່ເກີນ 5 MB</small><img id="adminCoverPreview" class="admin-image-preview" alt="ຕົວຢ່າງຮູບປົກ" hidden></label>
     <label class="admin-wide">ຮູບເພີ່ມເຕີມ (ເລືອກຫຼາຍຮູບ ຫຼື ເພີ່ມຊ້ຳໄດ້)<input id="productImageGalleryFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><small>ເລືອກຫຼາຍຮູບພ້ອມກັນໄດ້ໃນຄັ້ງດຽວ · ສູງສຸດ 20 ຮູບລວມຮູບເກົ່າ</small><div id="adminGalleryPreview" class="admin-gallery-preview"></div></label>
    </div>
@@ -14574,14 +14740,15 @@ function x2OpenTopup(){
     <div id="adminCodeStockFields" class="admin-stock-grid" hidden>
      <div class="admin-code-step admin-wide"><strong>② ເລືອກວ່າໂຄ້ດທີ່ຈະເພີ່ມເປັນຂອງແພັກເກັດໃດ</strong><label id="adminCodePackageSelectWrap" hidden>ເລືອກແພັກເກັດ<select id="adminCodePackageSelect" onchange="renderAdminPackageStockSummary()"><option value="">ເລືອກແພັກເກັດ</option></select><small>ເລືອກແພັກເກັດໃຫ້ຖືກກ່ອນໃສ່ໂຄ້ດ. ໂຄ້ດຈະຖືກນັບເຂົ້າຄັງຂອງແພັກເກັດນີ້ເທົ່ານັ້ນ.</small></label></div>
      <label class="admin-wide">③ ໃສ່ໂຄ້ດຈິງ (1 ໂຄ້ດຕໍ່ 1 ແຖວ)<textarea id="adminStockCode" rows="5" placeholder="CODE-001&#10;CODE-002&#10;CODE-003"></textarea><small>ຈຳນວນທີ່ໃສ່ຈະກາຍເປັນຈຳນວນພ້ອມຂາຍຂອງແພັກເກັດທີ່ເລືອກ. ບໍ່ໄດ້ໃຊ້ຈຳນວນທີ່ພິມໃນຊ່ອງລາຄາ.</small></label>
+     <button type="button" id="adminAddCodeStockButton" class="product-image-admin-secondary admin-add-stock" onclick="addAdminInventory('code')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ເພີ່ມສະຕັອກໂຄ້ດ</button>
     </div>
     <div id="adminGameStockFields" class="admin-stock-grid" hidden>
      <label>ເມວລັອກອິນ<input id="adminStockEmail" type="text" autocomplete="off" placeholder="account@gmail.com"></label>
      <label>Email Key / Recovery Key<input id="adminStockEmailKey" type="text" autocomplete="off" placeholder="Email Key"></label>
      <label>ລະຫັດຜ່ານຫຼັກ<input id="adminStockPassword" type="password" autocomplete="new-password" placeholder="ລະຫັດຜ່ານ ID"></label>
      <label class="admin-wide">ລະຫັດສຳຮອງ (Backup Codes)<textarea id="adminStockBackupCodes" rows="5" placeholder="3100 2247&#10;4206 0659&#10;1361 0029"></textarea><small>ໃສ່ 1 ລະຫັດຕໍ່ 1 ແຖວ · ແຕ່ລະລະຫັດມີ 8 ຕົວເລກ · ຈະໃສ່ຫຼາຍ, ໜ້ອຍ ຫຼືປະໄວ້ວ່າງກໍໄດ້</small></label>
+     <button type="button" id="adminAddGameStockButton" class="product-image-admin-secondary admin-add-stock" onclick="addAdminInventory('game_id')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ເພີ່ມສະຕັອກ Game ID</button>
     </div>
-    <button type="button" id="adminAddStockButton" class="product-image-admin-secondary admin-add-stock" onclick="addAdminInventory()">＋ ເພີ່ມສະຕັອກໃຫ້ສິນຄ້ານີ້</button>
     <p class="product-image-admin-hint">ສິນຄ້າຈະເປີດຂາຍທັນທີເມື່ອສະຖານະເປັນ “ພ້ອມຂາຍ” ແລະມີສະຕັອກວ່າງ.</p>
    </section>
    <div class="admin-current-images" id="adminCurrentImages"></div><p class="product-image-admin-hint">ຮູບເກົ່າສາມາດກົດ × ເພື່ອລຶບອອກໄດ້. ການແກ້ໄຂຂໍ້ມູນ ແລະ ຮູບທັງໝົດຈະບັນທຶກຜ່ານໜ້າ Admin ນີ້.</p>
@@ -14633,7 +14800,7 @@ function x2OpenTopup(){
 .admin-panel-heading{display:flex;align-items:center;gap:13px;margin:0 45px 20px 0}.admin-panel-mark{width:49px;height:49px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#087cff,#62c8ff);color:white;font-size:24px}.admin-panel-heading h2{font-size:22px;font-weight:950;margin:0 0 4px}.admin-panel-heading p{font-size:9px;letter-spacing:1.5px;color:#6d8bab;margin:0;font-weight:800}
 .product-image-admin-close{position:absolute;right:15px;top:14px;width:38px;height:38px;border:0;border-radius:12px;background:#eaf5ff;color:#24517e;font-size:25px;cursor:pointer}
 .product-image-admin-card label{display:block;margin:0;font-size:12px;font-weight:850;color:#344b65}.product-image-admin-card input,.product-image-admin-card select,.product-image-admin-card textarea{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #d5e6f5;border-radius:11px;background:#fff;color:#1d3148;font:inherit;font-size:13px;box-sizing:border-box;min-width:0}.product-image-admin-card input:focus,.product-image-admin-card select:focus,.product-image-admin-card textarea:focus{outline:0;border-color:#168dff;box-shadow:0 0 0 3px #168dff18}.product-image-admin-card input[type=file]{padding:10px;background:#f7fbff}.product-image-admin-card label small{display:block;margin-top:6px;color:#7b91a8;font-size:10px;font-weight:500;line-height:1.5}
-.admin-panel-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-bottom:18px}.admin-panel-toolbar .product-image-admin-secondary{width:auto;white-space:nowrap;margin:0}.admin-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.admin-wide{grid-column:1/-1}.admin-image-preview{display:block;max-width:170px;max-height:150px;object-fit:contain;border-radius:12px;border:1px solid #d8eaff;margin-top:10px}.admin-gallery-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.admin-gallery-preview img{width:70px;height:70px;object-fit:cover;border-radius:10px;border:1px solid #d8eaff}.admin-current-images{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.admin-current-images .admin-image-chip{position:relative;width:76px;height:76px}.admin-current-images img{width:76px;height:76px;object-fit:cover;border-radius:9px;border:1px solid #d8eaff}.admin-image-remove{position:absolute;right:-5px;top:-5px;width:23px;height:23px;border:0;border-radius:50%;background:#dc2626;color:#fff;font-weight:900;cursor:pointer;line-height:1}.admin-stock-entry{margin-top:18px;padding:16px;border:1px solid #cfe7ff;border-radius:16px;background:#eef7ff}.admin-stock-entry-heading{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;color:#17416b}.admin-stock-entry-heading small{font-size:10px;color:#6d87a2}.admin-stock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-add-stock{margin-top:12px;width:100%;min-height:44px}.admin-panel-actions{display:flex;gap:10px;margin-top:18px}.product-image-admin-primary,.product-image-admin-secondary{border:0;border-radius:12px;padding:13px 17px;font-weight:900;cursor:pointer}.product-image-admin-primary{flex:1;background:linear-gradient(110deg,#087cff,#20aaff);color:#fff}.product-image-admin-primary:disabled{opacity:.55;cursor:wait}.product-image-admin-secondary{background:#eaf4ff;color:#24517e}.product-image-admin-hint{font-size:10px;line-height:1.7;color:#718399;margin:12px 0 0}.product-image-admin-card #productImageAdminStatus{font-size:12px;font-weight:800;line-height:1.6;margin:12px 0 0;color:#087cff;overflow-wrap:anywhere}
+.admin-panel-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-bottom:18px}.admin-panel-toolbar .product-image-admin-secondary{width:auto;white-space:nowrap;margin:0}.admin-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.admin-wide{grid-column:1/-1}.admin-image-preview{display:block;max-width:170px;max-height:150px;object-fit:contain;border-radius:12px;border:1px solid #d8eaff;margin-top:10px}.admin-gallery-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.admin-gallery-preview img{width:70px;height:70px;object-fit:cover;border-radius:10px;border:1px solid #d8eaff}.admin-current-images{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.admin-current-images .admin-image-chip{position:relative;width:76px;height:76px}.admin-current-images img{width:76px;height:76px;object-fit:cover;border-radius:9px;border:1px solid #d8eaff}.admin-image-remove{position:absolute;right:-5px;top:-5px;width:23px;height:23px;border:0;border-radius:50%;background:#dc2626;color:#fff;font-weight:900;cursor:pointer;line-height:1}.admin-stock-entry{margin-top:18px;padding:16px;border:1px solid #cfe7ff;border-radius:16px;background:#eef7ff}.admin-stock-entry-heading{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;color:#17416b}.admin-stock-entry-heading small{font-size:10px;color:#6d87a2}.admin-stock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-add-stock{margin-top:12px;width:100%;min-height:44px}.admin-add-stock{display:flex;align-items:center;justify-content:center;gap:9px}.admin-add-stock svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.admin-panel-actions{display:flex;gap:10px;margin-top:18px}.product-image-admin-primary,.product-image-admin-secondary{border:0;border-radius:12px;padding:13px 17px;font-weight:900;cursor:pointer}.product-image-admin-primary{flex:1;background:linear-gradient(110deg,#087cff,#20aaff);color:#fff}.product-image-admin-primary:disabled{opacity:.55;cursor:wait}.product-image-admin-secondary{background:#eaf4ff;color:#24517e}.product-image-admin-hint{font-size:10px;line-height:1.7;color:#718399;margin:12px 0 0}.product-image-admin-card #productImageAdminStatus{font-size:12px;font-weight:800;line-height:1.6;margin:12px 0 0;color:#087cff;overflow-wrap:anywhere}
 @media(max-width:600px){.product-image-admin-overlay{padding:8px;align-items:flex-start}.product-image-admin-card{margin:auto 0;padding:19px 14px;border-radius:18px;max-height:96vh}.admin-product-grid{grid-template-columns:1fr}.admin-wide{grid-column:auto}.admin-stock-grid{grid-template-columns:1fr}.admin-panel-toolbar{grid-template-columns:1fr}.admin-panel-toolbar .product-image-admin-secondary{width:100%}.admin-panel-actions{flex-direction:column}.admin-panel-heading h2{font-size:19px}}
 /* Admin panel visual refresh — preserves existing fields and JavaScript actions */
 .product-image-admin-overlay{background:rgba(5,22,45,.68);backdrop-filter:blur(13px);padding:24px}
@@ -14959,9 +15126,15 @@ async function refreshAdminProducts(){
  try{const result=await apiRequest("adminGetProducts",{token:productImageAdminToken});productImageAdminProducts=Array.isArray(result.products)?result.products:[];const sel=document.getElementById("productImageAdminProduct");const keep=sel.value;sel.innerHTML='<option value="__new__">＋ ເພີ່ມສິນຄ້າໃໝ່</option>';productImageAdminProducts.forEach(p=>{const o=document.createElement("option");o.value=String(p.productId||p.id);o.textContent=(p.name||p.id)+" · "+(Number(p.price||0).toLocaleString("en-US"))+" ກີບ";sel.appendChild(o)});if(keep&&Array.from(sel.options).some(o=>o.value===keep))sel.value=keep;loadSelectedProductImageFields();productImageAdminMessage("ໂຫຼດສິນຄ້າ "+productImageAdminProducts.length+" ລາຍການສຳເລັດ",false);}
  catch(e){productImageAdminMessage(e.message||"ບໍ່ສາມາດໂຫຼດສິນຄ້າໄດ້",true);}
 }
-function toggleAdminStockFields(){const rawType=document.getElementById("adminProductType").value;const type=rawType==="helper_code"||rawType==="game_code"?"code":rawType;document.getElementById("adminCodeStockFields").hidden=type!=="code";document.getElementById("adminGameStockFields").hidden=type!=="game_id";const isNew=document.getElementById("productImageAdminProduct").value==="__new__";document.getElementById("adminStockEntryPanel").hidden=false;const stockBtn=document.getElementById("adminAddStockButton");if(stockBtn)stockBtn.hidden=isNew;const hint=document.querySelector("#adminStockEntryPanel .admin-product-stock-hint");}
-function resetAdminProductForm(){adminExistingGalleryUrls=[];adminNewGalleryFiles=[];const ids=["adminProductId","adminProductName","adminProductPrice","adminProductDescription","adminInstallmentLabel","adminStockCode","adminStockEmail","adminStockEmailKey","adminStockPassword","adminStockBackupCodes"];ids.forEach(id=>{const e=document.getElementById(id);if(e)e.value=""});document.getElementById("adminProductType").value="game_id";document.getElementById("adminGameName").value="Free Fire";if(document.getElementById("adminProductCategory")){const ff=x3dAdminCategories.find(c=>/free\\s*fire/i.test(c.name||""))||x3dAdminCategories.find(c=>c.active!==false);document.getElementById("adminProductCategory").value=ff?String(ff.categoryId):"";syncAdminProductCategory();}toggleAdminPackageOptions();document.getElementById("adminProductStatus").value="available";document.getElementById("adminInstallmentLabel").value="";document.getElementById("adminPackageOptions").value="";toggleAdminPackageOptions();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminCoverPreview").hidden=true;document.getElementById("adminGalleryPreview").replaceChildren();document.getElementById("adminCurrentImages").replaceChildren();document.getElementById("adminProductId").readOnly=false;document.getElementById("productImageAdminSave").textContent="＋ ບັນທຶກສິນຄ້າ";document.getElementById("adminStockEntryPanel").hidden=true;toggleAdminStockFields();}
-function loadSelectedProductImageFields(){const id=document.getElementById("productImageAdminProduct").value;if(id==="__new__"||!id){resetAdminProductForm();return;}const p=productImageAdminProducts.find(x=>String(x.productId||x.id)===String(id));if(!p)return;document.getElementById("adminProductId").value=p.productId||p.id;document.getElementById("adminProductId").readOnly=true;document.getElementById("adminProductType").value=p.productType!=="code"?"game_id":(p.codeKind==="helper"?"helper_code":"game_code");document.getElementById("adminGameName").value=(/phantom/i.test(String(p.name||p.productName||""))?"ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ":(p.gameName||"Free Fire"));if(document.getElementById("adminProductCategory")){const c=x3dAdminCategories.find(x=>String(x.categoryId)===String(p.categoryId||""))||x3dAdminCategories.find(x=>String(x.name||"").trim()===String(p.gameName||"").trim());document.getElementById("adminProductCategory").value=c?String(c.categoryId):"";}document.getElementById("adminProductName").value=p.name||"";document.getElementById("adminProductPrice").value=Number(p.price??p.Price??p.amount??p.Amount??p.unitPrice??0);document.getElementById("adminProductDescription").value=Array.isArray(p.description)?p.description.join("\n"):p.description||"";document.getElementById("adminProductStatus").value=p.status||"available";document.getElementById("adminInstallmentLabel").value=p.installmentLabel||"";document.getElementById("adminPackageOptions").value=formatAdminPackageOptions(p.packageOptions);toggleAdminPackageOptions();refreshAdminCodePackageSelect();renderAdminPackageStockSummary();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminStockCode").value="";document.getElementById("adminStockEmail").value="";document.getElementById("adminStockEmailKey").value="";document.getElementById("adminStockPassword").value="";document.getElementById("adminStockBackupCodes").value="";renderExistingGameAccounts(p);const cover=document.getElementById("adminCoverPreview");if(p.imageUrl){cover.src=p.imageUrl;cover.hidden=false;}else cover.hidden=true;adminExistingGalleryUrls=Array.isArray(p.galleryUrls)?p.galleryUrls.slice(0,20):[];adminNewGalleryFiles=[];renderAdminExistingGallery();renderAdminNewGalleryFiles();document.getElementById("productImageAdminSave").textContent="✓ ບັນທຶກການແກ້ໄຂ";document.getElementById("adminStockEntryPanel").hidden=false;toggleAdminStockFields();}
+function toggleAdminStockFields(){const rawType=document.getElementById("adminProductType").value;const type=rawType==="helper_code"||rawType==="game_code"?"code":rawType;document.getElementById("adminCodeStockFields").hidden=type!=="code";document.getElementById("adminGameStockFields").hidden=type!=="game_id";const isNew=document.getElementById("productImageAdminProduct").value==="__new__";document.getElementById("adminStockEntryPanel").hidden=false;["adminAddCodeStockButton","adminAddGameStockButton"].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=isNew;});}
+function adjustAdminDuration(delta){
+ const input=document.getElementById("adminProductDurationHours");
+ if(!input)return;
+ const current=Math.max(0,Math.floor(Number(input.value)||0));
+ input.value=String(Math.max(0,current+Number(delta||0)));
+}
+function resetAdminProductForm(){adminExistingGalleryUrls=[];adminNewGalleryFiles=[];const ids=["adminProductId","adminProductName","adminProductPrice","adminProductDurationHours","adminProductDescription","adminInstallmentLabel","adminStockCode","adminStockEmail","adminStockEmailKey","adminStockPassword","adminStockBackupCodes"];ids.forEach(id=>{const e=document.getElementById(id);if(e)e.value=""});document.getElementById("adminProductType").value="game_id";document.getElementById("adminGameName").value="Free Fire";if(document.getElementById("adminProductCategory")){const ff=x3dAdminCategories.find(c=>/free\\s*fire/i.test(c.name||""))||x3dAdminCategories.find(c=>c.active!==false);document.getElementById("adminProductCategory").value=ff?String(ff.categoryId):"";syncAdminProductCategory();}toggleAdminPackageOptions();document.getElementById("adminProductStatus").value="available";document.getElementById("adminInstallmentLabel").value="";document.getElementById("adminPackageOptions").value="";toggleAdminPackageOptions();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminCoverPreview").hidden=true;document.getElementById("adminGalleryPreview").replaceChildren();document.getElementById("adminCurrentImages").replaceChildren();document.getElementById("adminProductId").readOnly=false;document.getElementById("productImageAdminSave").textContent="＋ ບັນທຶກສິນຄ້າ";document.getElementById("adminStockEntryPanel").hidden=true;toggleAdminStockFields();}
+function loadSelectedProductImageFields(){const id=document.getElementById("productImageAdminProduct").value;if(id==="__new__"||!id){resetAdminProductForm();return;}const p=productImageAdminProducts.find(x=>String(x.productId||x.id)===String(id));if(!p)return;document.getElementById("adminProductId").value=p.productId||p.id;document.getElementById("adminProductId").readOnly=true;document.getElementById("adminProductType").value=p.productType!=="code"?"game_id":(p.codeKind==="helper"?"helper_code":"game_code");document.getElementById("adminGameName").value=(/phantom/i.test(String(p.name||p.productName||""))?"ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ":(p.gameName||"Free Fire"));if(document.getElementById("adminProductCategory")){const c=x3dAdminCategories.find(x=>String(x.categoryId)===String(p.categoryId||""))||x3dAdminCategories.find(x=>String(x.name||"").trim()===String(p.gameName||"").trim());document.getElementById("adminProductCategory").value=c?String(c.categoryId):"";}document.getElementById("adminProductName").value=p.name||"";document.getElementById("adminProductPrice").value=Number(p.price??p.Price??p.amount??p.Amount??p.unitPrice??0);document.getElementById("adminProductDurationHours").value=Math.max(0,Number(p.durationHours??p.hours??0)||0);document.getElementById("adminProductDescription").value=Array.isArray(p.description)?p.description.join("\n"):p.description||"";document.getElementById("adminProductStatus").value=p.status||"available";document.getElementById("adminInstallmentLabel").value=p.installmentLabel||"";document.getElementById("adminPackageOptions").value=formatAdminPackageOptions(p.packageOptions);toggleAdminPackageOptions();refreshAdminCodePackageSelect();renderAdminPackageStockSummary();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminStockCode").value="";document.getElementById("adminStockEmail").value="";document.getElementById("adminStockEmailKey").value="";document.getElementById("adminStockPassword").value="";document.getElementById("adminStockBackupCodes").value="";renderExistingGameAccounts(p);const cover=document.getElementById("adminCoverPreview");if(p.imageUrl){cover.src=p.imageUrl;cover.hidden=false;}else cover.hidden=true;adminExistingGalleryUrls=Array.isArray(p.galleryUrls)?p.galleryUrls.slice(0,20):[];adminNewGalleryFiles=[];renderAdminExistingGallery();renderAdminNewGalleryFiles();document.getElementById("productImageAdminSave").textContent="✓ ບັນທຶກການແກ້ໄຂ";document.getElementById("adminStockEntryPanel").hidden=false;toggleAdminStockFields();}
 
 function renderAdminExistingGallery(){
  const wrap=document.getElementById("adminCurrentImages");if(!wrap)return;wrap.replaceChildren();
@@ -15006,9 +15179,12 @@ function parseAdminPackageOptions(){
  return document.getElementById("adminPackageOptions").value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map((line,index)=>{
   const parts=line.split("|"),name=(parts[0]||"").trim(),price=Number(String(parts[1]||"").replace(/,/g,""));
   // Keep the package identity when its display name is edited, so its existing codes stay linked.
-  const prior=oldItems.find(x=>String(x.name||"").trim()===name)||oldItems[index];
   const third=String(parts[2]||"").trim();
-  const duration=String(parts[3]||(third&&!/^\d+(?:\.\d+)?$/.test(third)?third:"")||((prior&&prior.duration)||"")).trim();
+  const explicitDuration=String(parts[3]||(third&&!/^\d+(?:\.\d+)?$/.test(third)?third:"")).trim();
+  const prior=oldItems.find(x=>String(x.name||"").trim()===name)
+    || (explicitDuration ? oldItems.find(x=>String(x.duration||"").trim()===explicitDuration) : null)
+    || oldItems[index];
+  const duration=explicitDuration||String((prior&&prior.duration)||"").trim();
   return {packageId:String(prior&&prior.packageId||("PKG-"+index)),name,price,stock:0,stockQty:0,duration};
  }).filter(x=>x.name&&Number.isFinite(x.price)&&x.price>=0);
 }
@@ -15045,6 +15221,7 @@ async function saveAdminProduct(){
  const name=document.getElementById("adminProductName").value.trim();
  const priceRaw=document.getElementById("adminProductPrice").value;
  const price=Number(priceRaw);
+ const durationHours=Math.max(0,Math.floor(Number(document.getElementById("adminProductDurationHours")?.value)||0));
  const description=document.getElementById("adminProductDescription").value.trim();
  const installmentLabel=document.getElementById("adminInstallmentLabel").value.trim();
  const selectedCategoryId=document.getElementById("adminProductCategory")?.value||"";
@@ -15080,7 +15257,7 @@ async function saveAdminProduct(){
   if(isHelperCodeProduct(gameName,document.getElementById("adminProductType").value) && !packageOptions.length) throw new Error("ກະລຸນາກຳນົດແພັກເກັດ ແລະລາຄາແຕ່ລະໄລຍະກ່ອນ");
   const displayPrice=packageOptions.length?Math.min(...packageOptions.map(x=>Number(x.price)||0)):price;
   document.getElementById("adminProductPrice").value=displayPrice;
-  const payload={token:productImageAdminToken,productId,name,price:displayPrice,description,installmentLabel,gameName,categoryId,status,productType,codeKind,packageOptions};
+  const payload={token:productImageAdminToken,productId,name,price:displayPrice,durationHours,description,installmentLabel,gameName,categoryId,status,productType,codeKind,packageOptions};
   if(editing){
    // Backend now saves product fields and image URLs in one Sheets update/API call.
    if(coverFile)payload.imageUrl=imageUrl;
@@ -15181,10 +15358,13 @@ function parseAdminBackupCodes(){
  if(new Set(codes).size!==codes.length)throw new Error("ມີ Backup Code ຊ້ຳກັນ ກະລຸນາກວດອີກຄັ້ງ");
  return codes;
 }
-async function addAdminInventory(){
+async function addAdminInventory(stockType){
  const productId=document.getElementById("adminProductId").value.trim();
- const type=document.getElementById("adminProductType").value;
- const btn=document.getElementById("adminAddStockButton");
+ const selectedType=document.getElementById("adminProductType").value;
+ const type=selectedType==="helper_code"||selectedType==="game_code"?"code":selectedType;
+ const requestedType=stockType==="code"?"code":"game_id";
+ const btn=document.getElementById(requestedType==="code"?"adminAddCodeStockButton":"adminAddGameStockButton");
+ if(type!==requestedType){productImageAdminMessage("ປະເພດປຸ່ມເພີ່ມສະຕັອກບໍ່ກົງກັບສິນຄ້າທີ່ເລືອກ",true);return;}
  if(!productId||document.getElementById("productImageAdminProduct").value==="__new__") {productImageAdminMessage("ກະລຸນາບັນທຶກສິນຄ້າກ່ອນ ແລ້ວຈຶ່ງເພີ່ມສະຕັອກ",true);return;}
  btn.disabled=true;
  try{
@@ -15281,6 +15461,13 @@ document.addEventListener("change",function(e){if(e.target&&e.target.id==="produ
  .x3d-admin-order-grid{gap:10px}
  .x3d-admin-order-actions{flex-direction:column}
 }
+
+.admin-duration-field{min-width:0;display:flex;flex-direction:column;gap:7px}
+.admin-duration-field>label{font-size:12px;font-weight:900;color:#29445f}
+.admin-duration-controls{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:7px}
+.admin-duration-controls button{height:43px;border:1px solid #cfe4f8;border-radius:10px;background:#edf7ff;color:#087cff;font-size:22px;font-weight:900;cursor:pointer}
+.admin-duration-controls input{width:100%;height:43px;min-width:0;padding:0 10px;border:1px solid #d7e6f5;border-radius:10px;font:inherit;font-weight:900;color:#173454;text-align:center}
+.admin-duration-field small{font-size:10px;line-height:1.6;color:#8194aa}
 </style>
 <script id="x3d-admin-orders-v4">
 let x3dAdminOrders = [];
@@ -23419,4 +23606,42 @@ html, body {
  body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;}
 }
 @media(max-width:360px){.x3d-mobile-bottom button{font-size:8px!important}.x3d-mobile-bottom button svg{width:20px!important;height:20px!important}}
+</style>
+
+
+<style id="x3d-admin-helper-package-refresh-polish">
+.shop-language-row label{display:flex!important;align-items:center!important;gap:9px!important}
+.shop-language-globe{width:20px;height:20px;flex:0 0 20px;color:#087cff;display:block}
+#productImageAdminEditor{color:#142b45}
+#productImageAdminEditor .admin-panel-toolbar,
+#productImageAdminEditor .admin-product-grid,
+#productImageAdminEditor .admin-stock-entry{border-radius:20px}
+#productImageAdminEditor .admin-panel-toolbar{padding:14px 16px!important;background:linear-gradient(135deg,#f3f8ff,#fff)!important;border:1px solid #dce9f8!important;box-shadow:0 8px 24px rgba(25,75,130,.06)!important}
+#productImageAdminEditor .admin-product-grid{padding:20px!important;background:#fff!important;border:1px solid #e2ebf5!important;box-shadow:0 12px 32px rgba(24,65,105,.055)!important;gap:16px!important}
+#productImageAdminEditor .admin-product-grid>label,
+#productImageAdminEditor .admin-category-quick-create{min-width:0;color:#29445f}
+#productImageAdminEditor .admin-product-grid input:not([type=file]),
+#productImageAdminEditor .admin-product-grid select,
+#productImageAdminEditor .admin-product-grid textarea{border:1px solid #d7e4f2!important;border-radius:12px!important;background:#fbfdff!important;box-shadow:inset 0 1px 2px rgba(20,50,80,.025)!important;transition:border-color .18s,box-shadow .18s!important}
+#productImageAdminEditor .admin-product-grid input:focus,
+#productImageAdminEditor .admin-product-grid select:focus,
+#productImageAdminEditor .admin-product-grid textarea:focus{outline:0!important;border-color:#3997ff!important;box-shadow:0 0 0 3px rgba(8,124,255,.11)!important}
+#adminPackageOptionsWrap{border:1px solid #cfe1f8!important;border-radius:17px!important;background:linear-gradient(145deg,#f0f7ff,#fff 75%)!important}
+#adminPackageOptions{min-height:155px!important;line-height:1.9!important;color:#173d70!important;background:#fff!important}
+#adminCodePackageSelectWrap{display:block;padding:14px!important;border-radius:14px!important;background:#edf5ff!important;border:1px solid #d3e4fa!important}
+#adminCodePackageSelectWrap select{width:100%;margin-top:8px}
+#adminPackageStockSummary{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+#adminPackageStockSummary .admin-package-stock-chip{flex:1 1 135px;border:1px solid #d9e7f6!important;border-radius:12px!important;background:#fff!important;padding:11px!important}
+#productImageAdminEditor .product-image-admin-primary{background:linear-gradient(120deg,#0868e9,#20a8ff)!important;box-shadow:0 8px 20px rgba(8,104,233,.16)!important}
+#productImageAdminEditor .product-image-admin-secondary{border:1px solid #d6e5f5!important;background:#f4f8fd!important;color:#31516f!important}
+@media(max-width:680px){#productImageAdminEditor .admin-product-grid{padding:13px!important;gap:12px!important}#productImageAdminEditor .admin-panel-toolbar{padding:11px!important}}
+</style>
+
+<style id="x3d-admin-svg-navigation-icons">
+.admin-panel-mark{display:grid!important;place-items:center!important;background:linear-gradient(145deg,#087cff,#064fcb)!important;color:#fff!important;box-shadow:0 9px 22px rgba(8,124,255,.24)!important}
+.admin-panel-mark svg{width:27px;height:27px;display:block}
+.x3d-admin-tabs button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important}
+.x3d-admin-tabs button>svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.x3d-admin-tabs button.active>svg{color:#087cff}
+@media(max-width:620px){.x3d-admin-tabs button{flex:1 1 calc(50% - 8px)!important;gap:7px!important}.x3d-admin-tabs button>svg{width:16px;height:16px;flex-basis:16px}}
 </style>
