@@ -1000,7 +1000,7 @@ body::after{
 }
 
 .sold-badge::before{
- content:"✓";
+ content:"";
  display:inline-flex;
  align-items:center;
  justify-content:center;
@@ -7078,7 +7078,7 @@ body{top:0!important}
 
 <div class="logo-img-wrap">
 
-<img
+<img id="storeHeaderLogo"
 src="https://i.ibb.co/NgGpwtMS/ea1a5757-892f-4b28-b551-b852343e691e.jpg"
 alt="LAO GAMING PRO X3D">
 
@@ -7086,7 +7086,7 @@ alt="LAO GAMING PRO X3D">
 
 <div>
 
-<h1>LAO GAMING PRO X3D</h1>
+<h1 id="storeHeaderName">LAO GAMING PRO X3D</h1>
 <span>ONLINE GAME SHOP</span>
 
 </div>
@@ -7244,7 +7244,7 @@ stroke-linejoin="round">
 <span id="profileNavName">ໂປຣໄຟລ໌</span>
 </button>
 
-<button id="adminManageNav" class="profile-nav-button" type="button" onclick="openProductImageAdmin()" style="display:none"><span class="nav-icon-box">⚙</span><span>ຈັດການສິນຄ້າ</span></button>
+<button id="adminManageNav" class="profile-nav-button" type="button" onclick="openProductImageAdmin()" style="display:none"><span class="nav-icon-box"></span><span>ຈັດການສິນຄ້າ</span></button>
 
 <button id="historyNav" class="profile-nav-button" onclick="openHistory()" aria-label="ເບິ່ງປະຫວັດການຊື້" title="ເບິ່ງປະຫວັດການຊື້">
 <span class="nav-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span>
@@ -7585,7 +7585,7 @@ onclick="openVideo('game')">
 
           <div class="footer-contact-item">
             ເວລາເຮັດວຽກ
-            <strong>ຮ້ານຕອບຊ້າທຸກວັນທິດ ❗️</strong>
+            <strong>ຮ້ານຕອບຊ້າທຸກວັນທິດ </strong>
           </div>
         </div>
       </div>
@@ -7754,7 +7754,7 @@ style="margin-top:25px">
       </div>
 
       <div class="gmail-warning">
-        <div class="gmail-warning-title">⚠️ ຄຳເຕືອນສຳຄັນ</div>
+        <div class="gmail-warning-title"> ຄຳເຕືອນສຳຄັນ</div>
         <div class="gmail-warning-list">
           <div>• ເມວແອັດມິນສ້າງເອງໃຊ້ IOS ສະອາດ100%</div>
           <div>• ຮັບປະກັນຫລັງຂາຍ 3-5 ວັນຖ້າມີປັນຫາປ່ຽນເມວໃຫ້</div>
@@ -7770,7 +7770,7 @@ style="margin-top:25px">
           <span id="gmailSelectedPrice">ເລືອກແພັກເກັດກ່ອນສັ່ງຊື້</span>
         </div>
         <button id="gmailOrderButton" class="gmail-order-btn" disabled onclick="openGmailPayment()">
-          🛒 ສັ່ງຊື້ Gmail
+           ສັ່ງຊື້ Gmail
         </button>
       </div>
     </div>
@@ -8050,7 +8050,7 @@ class="modal-body">
       <section class="x3d-profile-hero">
         <div class="x3d-profile-avatar-wrap">
           <div class="profile-avatar" id="profileAvatar">U</div>
-          <label class="x3d-profile-photo-edit" for="profilePhotoFile" title="Change profile photo" aria-label="Change profile photo">✎</label>
+          <label class="x3d-profile-photo-edit" for="profilePhotoFile" title="Change profile photo" aria-label="Change profile photo"></label>
         </div>
         <input id="profilePhotoFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadProfilePhoto(this.files&&this.files[0])">
         <div class="x3d-profile-identity">
@@ -8691,7 +8691,7 @@ function createCard(product){
           : installmentMode
             ? `<span class="blue-inline-status installment">${escapeHtml(blockedLabel)}</span>`
             : available
-              ? `<span class="blue-inline-status available"><span class="blue-inline-check">✓</span>ພ້ອມຂາຍ</span>`
+              ? `<span class="blue-inline-status available"><span class="blue-inline-check"></span>ພ້ອມຂາຍ</span>`
               : `<span class="blue-inline-status sold"><span class="blue-inline-sold-dot"></span>${escapeHtml(blockedLabel)}</span>`
         }
       </div>
@@ -9243,17 +9243,17 @@ function openDetail(id){
                 <button type="button" onclick='navigator.clipboard?.writeText(${JSON.stringify(String(product.id ?? ""))}).then(()=>{this.textContent="ຄັດລອກແລ້ວ";setTimeout(()=>this.textContent="ຄັດລອກ",1400)}).catch(()=>{})'>ຄັດລອກ</button>
               </div>
               <div class="gid-stock-banner ${available ? "" : "is-sold"}">
-                <span class="gid-check">${available ? "✓" : "!"}</span>
+                <span class="gid-check">${available ? "" : "!"}</span>
                 <span>${available ? `ມີສິນຄ້າພ້ອມຂາຍ <b>${qty}</b> ຊິ້ນ` : "ສິນຄ້າໝົດແລ້ວ"}</span>
               </div>
               <div class="gid-description-list">
-                <div class="gid-description-heading"><span class="gid-description-check">✓</span><div><b>ລາຍລະອຽດສິນຄ້າ</b><small>ຂໍ້ມູນສຳຄັນກ່ອນສັ່ງຊື້</small></div></div>
+                <div class="gid-description-heading"><span class="gid-description-check"></span><div><b>ລາຍລະອຽດສິນຄ້າ</b><small>ຂໍ້ມູນສຳຄັນກ່ອນສັ່ງຊື້</small></div></div>
                 ${normalizeProductDescription(product.description).map((desc,index)=>`
-                  <div class="gid-description-row"><span class="gid-description-plus">${index===0 ? "✓" : "+"}</span><span>${escapeHtml(desc)}</span></div>
-                `).join("") || `<div class="gid-description-row"><span class="gid-description-plus">✓</span><span>ກະລຸນາກວດສອບຂໍ້ມູນສິນຄ້າກ່ອນສັ່ງຊື້</span></div>`}
+                  <div class="gid-description-row"><span class="gid-description-plus">${index===0 ? "" : "+"}</span><span>${escapeHtml(desc)}</span></div>
+                `).join("") || `<div class="gid-description-row"><span class="gid-description-plus"></span><span>ກະລຸນາກວດສອບຂໍ້ມູນສິນຄ້າກ່ອນສັ່ງຊື້</span></div>`}
               </div>
             </section>
-            <section class="gid-trust-card"><span>✓</span><div><b>ຊື້ຂາຍຜ່ານລະບົບຮ້ານ</b><small>ກວດສອບລາຍລະອຽດກ່ອນຢືນຢັນການສັ່ງຊື້</small></div></section>
+            <section class="gid-trust-card"><span></span><div><b>ຊື້ຂາຍຜ່ານລະບົບຮ້ານ</b><small>ກວດສອບລາຍລະອຽດກ່ອນຢືນຢັນການສັ່ງຊື້</small></div></section>
             <div class="gid-price-line"><span>ລາຄາຕໍ່ຊິ້ນ</span><strong>${gameIdUnitPrice}</strong></div>
             <div class="gid-quantity-row"><span>ຈຳນວນສິນຄ້າ</span><div class="gid-stepper">
               <button type="button" id="detailQtyMinus" onclick="changeDetailQuantity(-1)" ${available ? "" : "disabled"} aria-label="ຫຼຸດຈຳນວນ">−</button>
@@ -9394,7 +9394,7 @@ function openDetail(id){
           </div>`}
 
           ${helperProduct ? "" : `<div class="detail-stock ${available?"":"sold"}">
-            <span class="detail-stock-symbol">${available ? "✓" : "!"}</span>
+            <span class="detail-stock-symbol">${available ? "" : "!"}</span>
             <span>${available ? `ສິນຄ້າເຫຼືອ <strong>${qty}</strong> ໂຕ` : "ສິນຄ້າຂາຍແລ້ວ"}</span>
           </div>`}
 
@@ -9417,7 +9417,7 @@ function openDetail(id){
           </section>`}
 
           ${helperProduct ? "" : `<div class="detail-trust-note">
-            <span aria-hidden="true">✓</span>
+            <span aria-hidden="true"></span>
             <div><strong>ຊື້ຂາຍຜ່ານລະບົບຮ້ານ</strong><small>ກວດສອບລາຍລະອຽດກ່ອນຢືນຢັນການສັ່ງຊື້</small></div>
           </div>`}
 
@@ -9627,7 +9627,7 @@ function showQrSaveNotice(title, message){
   overlay.setAttribute("role","dialog");
   overlay.setAttribute("aria-modal","true");
   overlay.innerHTML=`<div class="qr-save-success-card">
-    <div class="qr-save-success-icon" aria-hidden="true">✓</div>
+    <div class="qr-save-success-icon" aria-hidden="true"></div>
     <h3>${title}</h3>
     <p>${message}</p>
     <button type="button" class="qr-save-success-ok" id="qrSaveSuccessOk">OK</button>
@@ -9688,10 +9688,10 @@ function renderPayment(id,preserveSelected=false){
    <div class="x3d-qr-heading"><h3>ເລືອກທະນາຄານຊຳລະເງິນ</h3><p>ກະລຸນາເລືອກບັນຊີທີ່ຕ້ອງການຊຳລະ</p></div>
    <div class="x3d-bank-choice-grid">
     <button type="button" class="x3d-bank-choice ${selectedPayment==='IBCOOL'?'active':''}" data-bank="IBCOOL" data-bank-select="1" aria-pressed="${selectedPayment==='IBCOOL'?'true':'false'}">
-      <img src="${PAYMENT_ICON.IBCOOL}" alt="IB Cool logo"><span><b>IB COOL</b><small>Indochina Bank</small></span><i>✓</i>
+      <img src="${PAYMENT_ICON.IBCOOL}" alt="IB Cool logo"><span><b>IB COOL</b><small>Indochina Bank</small></span><i></i>
     </button>
     <button type="button" class="x3d-bank-choice ${selectedPayment==='UMONEY'?'active':''}" data-bank="UMONEY" data-bank-select="1" aria-pressed="${selectedPayment==='UMONEY'?'true':'false'}">
-      <img src="${PAYMENT_ICON.UMONEY}" alt="U-MONEY logo"><span><b>U-MONEY</b><small>U-MONEY</small></span><i>✓</i>
+      <img src="${PAYMENT_ICON.UMONEY}" alt="U-MONEY logo"><span><b>U-MONEY</b><small>U-MONEY</small></span><i></i>
     </button>
    </div>
    <div class="x3d-payment-total"><span>ຍອດທີ່ຕ້ອງຊຳລະ</span><strong>${formatPrice(totalPrice)}</strong></div>
@@ -9769,13 +9769,13 @@ function openSelectedBankPayment(id,paymentType=selectedPayment){
    </div>
    <label class="payment-confirm-row x3d-payment-confirm"><input id="paymentConfirmCheck" type="checkbox" onchange="updatePaymentSendButton()"><div class="payment-confirm-label"><b>ຂ້ອຍໄດ້ໂອນເງິນແລ້ວ ແລະຢືນຢັນສະລິບ</b><span>ກະລຸນາສົ່ງສະລິບທີ່ຖືກຕ້ອງເທົ່ານັ້ນ</span></div></label>
    <button id="paymentSendButton" class="payment-send-button x3d-payment-submit" type="button" onclick='submitOrderWithSlip(${productId})' disabled>ຢືນຢັນການຊຳລະເງິນ</button>
-   <div id="paymentViolationAlert" class="violation-alert">⚠ <span>ກະລຸນາແນບສະລິບ ແລະຢືນຢັນການຊຳລະກ່ອນ</span></div>
-   <div class="payment-warning-small">⚠ ຫ້າມອັບໂຫຼດສະລິບປອມ</div>
+   <div id="paymentViolationAlert" class="violation-alert"> <span>ກະລຸນາແນບສະລິບ ແລະຢືນຢັນການຊຳລະກ່ອນ</span></div>
+   <div class="payment-warning-small"> ຫ້າມອັບໂຫຼດສະລິບປອມ</div>
   </div>`;
 }
 async function copyPaymentAccount(account,button){
- try{await navigator.clipboard.writeText(String(account));if(button){const old=button.textContent;button.textContent="ຄັດລອກແລ້ວ ✓";setTimeout(()=>button.textContent=old,1800);} }
- catch(e){const area=document.createElement("textarea");area.value=String(account);document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();if(button)button.textContent="ຄັດລອກແລ້ວ ✓";}
+ try{await navigator.clipboard.writeText(String(account));if(button){const old=button.textContent;button.textContent="ຄັດລອກແລ້ວ ";setTimeout(()=>button.textContent=old,1800);} }
+ catch(e){const area=document.createElement("textarea");area.value=String(account);document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();if(button)button.textContent="ຄັດລອກແລ້ວ ";}
 }
 function updatePaymentSendButton(){
 
@@ -10423,7 +10423,7 @@ function buildReceiptProgress(stage){
       const marker=failed
         ? '<span aria-hidden="true">×</span>'
         : done
-          ? '<span aria-hidden="true">✓</span>'
+          ? '<span aria-hidden="true"></span>'
           : current
             ? '<svg class="receipt-progress-spinner" viewBox="0 0 40 40" role="img" aria-label="ກຳລັງລໍຖ້າ"><circle class="spinner-track" cx="20" cy="20" r="15.5"></circle><circle class="spinner-arc" cx="20" cy="20" r="15.5"></circle></svg>'
             : String(step.n);
@@ -10491,9 +10491,9 @@ function viewHistoryOrder(index){
  overlay.onclick=function(event){if(event.target===overlay)overlay.remove();};
  const progress=buildReceiptProgress(statusInfo.stage);
  const accountMarkup = codeData ?
-  `<div class="receipt-account-ready receipt-code-ready"><span class="receipt-account-state">✓ ຈັດສົ່ງ Code ແລ້ວ (${visibleCodes.length})</span>${visibleCodes.map((code,index)=>`<div class="receipt-account-field"><div><small>DIGITAL CODE ${index+1}</small><b>${escapeHtml(code)}</b></div><button type="button" class="receipt-copy-btn" data-copy-value="${escapeHtml(code)}" onclick="copyReceiptField(this)">ຄັດລອກ Code</button></div>`).join("")}</div>` :
+  `<div class="receipt-account-ready receipt-code-ready"><span class="receipt-account-state"> ຈັດສົ່ງ Code ແລ້ວ (${visibleCodes.length})</span>${visibleCodes.map((code,index)=>`<div class="receipt-account-field"><div><small>DIGITAL CODE ${index+1}</small><b>${escapeHtml(code)}</b></div><button type="button" class="receipt-copy-btn" data-copy-value="${escapeHtml(code)}" onclick="copyReceiptField(this)">ຄັດລອກ Code</button></div>`).join("")}</div>` :
   accountData ?
-  `<div class="receipt-account-ready"><span class="receipt-account-state">✓ ຈັດສົ່ງບັນຊີແລ້ວ (${visibleAccounts.length})</span>${visibleAccounts.map((account,index)=>`<div class="receipt-account-unit"><b>ບັນຊີ ${index+1}</b><div class="receipt-account-field"><div><small>EMAIL / USERNAME</small><b>${escapeHtml(account.email)}</b></div><button type="button" class="receipt-copy-btn" data-copy-value="${escapeHtml(account.email)}" onclick="copyReceiptField(this)">ຄັດລອກ</button></div><div class="receipt-account-field"><div><small>PASSWORD</small><b>${escapeHtml(account.password)}</b></div><button type="button" class="receipt-copy-btn" data-copy-value="${escapeHtml(account.password)}" onclick="copyReceiptField(this)">ຄັດລອກ</button></div>${account.emailKey?`<div class="receipt-account-field"><div><small>EMAIL KEY / RECOVERY KEY</small><b>${escapeHtml(account.emailKey)}</b></div><button type="button" class="receipt-copy-btn" data-copy-value="${escapeHtml(account.emailKey)}" onclick="copyReceiptField(this)">ຄັດລອກ</button></div>`:""}${account.backupCodes&&account.backupCodes.length?`<div class="receipt-backup-codes"><div class="receipt-backup-heading"><b>ລະຫັດສຳຮອງ (BACKUP CODES)</b><small>${account.backupCodes.length} ລະຫັດ</small></div><div class="receipt-backup-grid">${account.backupCodes.map((code,i)=>{const shown=String(code).slice(0,4)+" "+String(code).slice(4);return `<div class="receipt-backup-item"><b>${escapeHtml(shown)}</b><button type="button" class="receipt-copy-btn" data-copy-value="${escapeHtml(code)}" onclick="copyReceiptField(this)">ຄັດລອກ</button></div>`}).join("")}</div></div>`:""}</div>`).join("")}</div>` :
+  `<div class="receipt-account-ready"><span class="receipt-account-state"> ຈັດສົ່ງບັນຊີແລ້ວ (${visibleAccounts.length})</span>${visibleAccounts.map((account,index)=>`<div class="receipt-account-unit"><b>ບັນຊີ ${index+1}</b><div class="receipt-account-field"><div><small>EMAIL / USERNAME</small><b>${escapeHtml(account.email)}</b></div><button type="button" class="receipt-copy-btn" data-copy-value="${escapeHtml(account.email)}" onclick="copyReceiptField(this)">ຄັດລອກ</button></div><div class="receipt-account-field"><div><small>PASSWORD</small><b>${escapeHtml(account.password)}</b></div><button type="button" class="receipt-copy-btn" data-copy-value="${escapeHtml(account.password)}" onclick="copyReceiptField(this)">ຄັດລອກ</button></div>${account.emailKey?`<div class="receipt-account-field"><div><small>EMAIL KEY / RECOVERY KEY</small><b>${escapeHtml(account.emailKey)}</b></div><button type="button" class="receipt-copy-btn" data-copy-value="${escapeHtml(account.emailKey)}" onclick="copyReceiptField(this)">ຄັດລອກ</button></div>`:""}${account.backupCodes&&account.backupCodes.length?`<div class="receipt-backup-codes"><div class="receipt-backup-heading"><b>ລະຫັດສຳຮອງ (BACKUP CODES)</b><small>${account.backupCodes.length} ລະຫັດ</small></div><div class="receipt-backup-grid">${account.backupCodes.map((code,i)=>{const shown=String(code).slice(0,4)+" "+String(code).slice(4);return `<div class="receipt-backup-item"><b>${escapeHtml(shown)}</b><button type="button" class="receipt-copy-btn" data-copy-value="${escapeHtml(code)}" onclick="copyReceiptField(this)">ຄັດລອກ</button></div>`}).join("")}</div></div>`:""}</div>`).join("")}</div>` :
   `<div class="receipt-account-wait ${statusInfo.cls==='rejected'?'is-rejected':''}"><span class="receipt-account-wait-icon" aria-hidden="true">${statusInfo.cls==='rejected'?'×':'<svg class="receipt-wait-spinner" viewBox="0 0 48 48" role="img" aria-label="ກຳລັງລໍຖ້າ"><circle class="spinner-track" cx="24" cy="24" r="18"/><path class="spinner-arc" d="M24 6a18 18 0 0 1 18 18"/></svg>'}</span><div><b>${statusInfo.cls==='rejected'?'ຄຳສັ່ງຊື້ຖືກປະຕິເສດ':(statusInfo.stage===1?'ຂັ້ນຕອນທີ 1: ລໍຖ້າຂໍ້ມູນ':'ຂັ້ນຕອນທີ 2: ອະນຸມັດແລ້ວ • ລໍຖ້າຂໍ້ມູນ')}</b><p>${statusInfo.cls==='rejected'?'ກະລຸນາຕິດຕໍ່ຮ້ານເພື່ອສອບຖາມ ຫຼືແກ້ໄຂຄຳສັ່ງຊື້.':(statusInfo.stage===1?'ຮ້ານໄດ້ຮັບຄຳສັ່ງຊື້ແລ້ວ. ກະລຸນາລໍຖ້າ Admin ອະນຸມັດ.':'ແອັດມິນອະນຸມັດສິນຄ້າແລ້ວ ກວດເບິ່ງທາງລຸ່ມເພື່ອຮັບສິນຄ້າ')}</p></div></div>`;
  overlay.innerHTML=`
   <section class="order-receipt-box premium-receipt" role="dialog" aria-modal="true" aria-label="ສະຖານະປະຫວັດການຊື້">
@@ -10513,7 +10513,7 @@ function viewHistoryOrder(index){
     <div class="order-receipt-item"><small>ຊ່ອງທາງຊຳລະ</small><b>${escapeHtml(order.payment||'-')}</b></div>
     <div class="order-receipt-item"><small>ເວລາສັ່ງຊື້</small><b>${escapeHtml(formatReceiptTime(order.time))} ${escapeHtml(formatReceiptDate(order.date))}</b></div>
    </div>
-   <div class="receipt-account-card ${accountData?'is-ready':'is-waiting'}">${accountMarkup}<p class="receipt-account-security">🔒 ຫຼັງຈາກແອັດມິນອະນຸມັດ ສາມາດກວດເບິ່ງຂໍ້ມູນຮັບສິນຄ້າຢູ່ທາງລຸ່ມ.</p></div>
+   <div class="receipt-account-card ${accountData?'is-ready':'is-waiting'}">${accountMarkup}<p class="receipt-account-security"> ຫຼັງຈາກແອັດມິນອະນຸມັດ ສາມາດກວດເບິ່ງຂໍ້ມູນຮັບສິນຄ້າຢູ່ທາງລຸ່ມ.</p></div>
    <div class="history-ref-actions"><button class="primary" type="button" onclick="document.getElementById('orderReceiptOverlay')?.remove();showPage('home')">ກັບໜ້າຫຼັກ</button><button type="button" onclick="document.getElementById('orderReceiptOverlay')?.remove();openHistory()">ກັບປະຫວັດການຊື້</button></div>
   </section>`;
  document.body.appendChild(overlay);
@@ -11090,7 +11090,7 @@ function showAuthNotice(message,type){
  clearTimeout(window.__authNoticeTimer);
  box.classList.remove("success","error","warning");
  box.classList.add(type==="success" ? "success" : (type==="warning" ? "warning" : "error"));
- if(icon) icon.textContent=type==="success" ? "✓" : (type==="warning" ? "⚠" : "!");
+ if(icon) icon.textContent=type==="success" ? "" : (type==="warning" ? "" : "!");
  text.textContent=message;
  box.classList.add("show");
  window.__authNoticeTimer=setTimeout(function(){box.classList.remove("show");},3200);
@@ -11149,7 +11149,7 @@ function showAuthResultDialog(message){
  const old=document.getElementById("x3dAuthResultDialog");if(old)old.remove();
  const overlay=document.createElement("div");overlay.id="x3dAuthResultDialog";
  overlay.style.cssText="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:18px;background:rgba(10,30,55,.42);backdrop-filter:blur(5px)";
- overlay.innerHTML=`<div role="alertdialog" aria-modal="true" style="width:min(360px,100%);padding:25px 22px;border-radius:22px;background:#fff;text-align:center;box-shadow:0 20px 60px rgba(0,50,100,.2)"><div style="width:62px;height:62px;margin:0 auto 13px;display:grid;place-items:center;border-radius:50%;background:#e9f9ef;color:#16a34a;font-size:35px;font-weight:900">✓</div><h3 style="margin:0;color:#1e3d59;font-size:18px">Success</h3><p style="margin:10px 0 20px;color:#718399;font-size:13px;line-height:1.7">${String(message||"Completed successfully.")}</p><button type="button" style="min-width:112px;padding:11px 22px;border:0;border-radius:12px;background:linear-gradient(100deg,#087cff,#20a9ff);color:white;font-weight:900;cursor:pointer">OK</button></div>`;
+ overlay.innerHTML=`<div role="alertdialog" aria-modal="true" style="width:min(360px,100%);padding:25px 22px;border-radius:22px;background:#fff;text-align:center;box-shadow:0 20px 60px rgba(0,50,100,.2)"><div style="width:62px;height:62px;margin:0 auto 13px;display:grid;place-items:center;border-radius:50%;background:#e9f9ef;color:#16a34a;font-size:35px;font-weight:900"></div><h3 style="margin:0;color:#1e3d59;font-size:18px">Success</h3><p style="margin:10px 0 20px;color:#718399;font-size:13px;line-height:1.7">${String(message||"Completed successfully.")}</p><button type="button" style="min-width:112px;padding:11px 22px;border:0;border-radius:12px;background:linear-gradient(100deg,#087cff,#20a9ff);color:white;font-weight:900;cursor:pointer">OK</button></div>`;
  document.body.appendChild(overlay);
  const close=()=>overlay.remove();
  overlay.querySelector("button").addEventListener("click",close);
@@ -11278,7 +11278,7 @@ async function registerAccount(){
       updateShopMenuAuth();
 
       showAuthNotice(
-        "ສະໝັກສຳເລັດ ✓ ເຂົ້າໃຊ້ງານແລ້ວ",
+        "ສະໝັກສຳເລັດ  ເຂົ້າໃຊ້ງານແລ້ວ",
         "success"
       );
 
@@ -11631,7 +11631,7 @@ function logoutAccount(){
   localStorage.removeItem("laogaming_user");
   updateLoginStatus();
   updateShopMenuAuth();
-  showAuthNotice("ອອກຈາກລະບົບສຳເລັດ ✓","success");
+  showAuthNotice("ອອກຈາກລະບົບສຳເລັດ ","success");
   showPage("home");
 }
 
@@ -11670,7 +11670,7 @@ function renderGmailPackages(){
       <strong>${item.qty} ເມວ</strong>
       <div class="gmail-price">${formatPrice(item.price)}</div>
       <small>Gmail Account</small>
-      <div class="gmail-selected">✓</div>
+      <div class="gmail-selected"></div>
     </button>
   `).join("");
 }
@@ -11789,12 +11789,12 @@ function sendGmailWhatsApp(){
 
 ຂ້ອຍຕ້ອງການສັ່ງຊື້ Gmail
 
-📧 ແພັກເກັດ: ${selectedGmailPackage.qty} ເມວ
+ ແພັກເກັດ: ${selectedGmailPackage.qty} ເມວ
 ລາຄາ: ${formatPrice(selectedGmailPackage.price)}
-💳 ບັນຊີທີ່ໂອນ: ${bankName}
+ ບັນຊີທີ່ໂອນ: ${bankName}
 
-✅ ຂ້ອຍໂອນເງິນແລ້ວ
-📎 ກະລຸນາກວດສອບສະລິບ ແລະ ສົ່ງ Gmail ໃຫ້ຂ້ອຍ.
+ ຂ້ອຍໂອນເງິນແລ້ວ
+ ກະລຸນາກວດສອບສະລິບ ແລະ ສົ່ງ Gmail ໃຫ້ຂ້ອຍ.
 
 ໝາຍເຫດ: ຈະແນບສະລິບການໂອນໃນ WhatsApp.`;
 
@@ -12743,7 +12743,7 @@ body.dark-mode .nav #loginNav .nav-icon-box{color:#e5edf7!important;}
 }
 
 .available-row-title::before{
-  content:"✓";
+  content:"";
   width:24px;
   height:24px;
   display:inline-flex;
@@ -12761,7 +12761,7 @@ body.dark-mode .nav #loginNav .nav-icon-box{color:#e5edf7!important;}
 }
 
 .sold-row-title::before{
-  content:"✓";
+  content:"";
   width:24px;
   height:24px;
   display:inline-flex;
@@ -13179,7 +13179,7 @@ body.dark-mode #detailModal .gallery img{background:#111c2b!important;border-col
   animation:freeFireBadgeShine 2.4s ease-in-out infinite!important;
 }
 .free-fire-badge::after{
-  content:"🔥"!important;
+  content:""!important;
   margin-left:5px!important;
   font-size:11px!important;
   line-height:1!important;
@@ -14315,7 +14315,7 @@ function gameOf(p){const t=[p.gameName,p.game,p.category,p.name,p.productName,p.
 function draw(){if(typeof products==='undefined'||typeof createCard!=='function')return;const list=x3dSortAvailableFirst(products);for(const prefix of ['home','shop']){const a=document.getElementById(prefix+'Products'),b=document.getElementById(prefix+'SoldProducts');if(!a||!b)continue;a.replaceChildren();b.replaceChildren();list.forEach(p=>{const card=createCard(p);const status=String(p.status||'available').trim().toLowerCase();const sold=(typeof isProductSold==='function')?isProductSold(p):(status==='sold'||(status==='available'&&Number(p.stockQty||0)<=0&&p.comingSoon!==true));if(card)(sold?b:a).appendChild(card)});if(!list.length){const msg=document.createElement('div');msg.className='search-empty';msg.textContent='ຍັງບໍ່ມີສິນຄ້າໃນໝວດນີ້';a.appendChild(msg)}}document.querySelectorAll('.game-filter-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.game===active))}
 function init(){draw()}
 const oldRender=window.renderProducts;if(typeof oldRender==='function')window.renderProducts=function(){oldRender.apply(this,arguments);draw()};
-window.showAuthNotice=function(message,type){const old=document.getElementById('x3dAlert');if(old)old.remove();const overlay=document.createElement('div');overlay.id='x3dAlert';overlay.className='x3d-alert-overlay';overlay.setAttribute('role','alertdialog');overlay.setAttribute('aria-modal','true');const card=document.createElement('div');card.className='x3d-alert-card '+(type==='success'?'success':'error');const ico=document.createElement('div');ico.className='x3d-alert-icon';ico.textContent=type==='success'?'✓':'×';const title=document.createElement('h2');title.textContent=type==='success'?'ສຳເລັດ':'ເກີດຂໍ້ຜິດພາດ';const desc=document.createElement('p');desc.textContent=message;const btn=document.createElement('button');btn.textContent='ຕົກລົງ';btn.addEventListener('click',()=>overlay.remove());card.append(ico,title,desc,btn);overlay.append(card);document.body.append(overlay);btn.focus()};
+window.showAuthNotice=function(message,type){const old=document.getElementById('x3dAlert');if(old)old.remove();const overlay=document.createElement('div');overlay.id='x3dAlert';overlay.className='x3d-alert-overlay';overlay.setAttribute('role','alertdialog');overlay.setAttribute('aria-modal','true');const card=document.createElement('div');card.className='x3d-alert-card '+(type==='success'?'success':'error');const ico=document.createElement('div');ico.className='x3d-alert-icon';ico.textContent=type==='success'?'':'×';const title=document.createElement('h2');title.textContent=type==='success'?'ສຳເລັດ':'ເກີດຂໍ້ຜິດພາດ';const desc=document.createElement('p');desc.textContent=message;const btn=document.createElement('button');btn.textContent='ຕົກລົງ';btn.addEventListener('click',()=>overlay.remove());card.append(ico,title,desc,btn);overlay.append(card);document.body.append(overlay);btn.focus()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
@@ -14366,7 +14366,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   syncAuthVisibility();
 })();
 </script>
-<div id="ffPaymentOverlay" class="ff-payment-overlay" role="dialog" aria-modal="true" aria-label="Free Fire payment"><div class="ff-payment-card"><button type="button" class="ff-payment-close" onclick="closeFreeFirePayment()" aria-label="Close">×</button><h2>ຊຳລະເງິນ Free Fire</h2><p>ສະແກນ QR ທະນາຄານ IB COOL</p><img id="ffPayQr" class="ff-payment-qr" alt="IB COOL payment QR"><div class="ff-payment-detail"><div>ເກມ <b>Garena Free Fire</b></div><div>ແພັກເກດ <b id="ffPayPackage"></b></div><div>UID <b id="ffPayUid"></b></div><div>ຍອດຕ້ອງຊຳລະ <b id="ffPayPrice"></b></div></div><p class="ff-payment-warning">⚠ ກະລຸນາກວດສອບ UID ໃຫ້ຖືກຕ້ອງ. ຖ້າໃສ່ UID ຜິດ ແລະ Admin ເຕີມໄປແລ້ວ ເພັດບໍ່ເຂົ້າ ຮ້ານບໍ່ຮັບປະກັນກໍລະນີນີ້.</p><button type="button" class="ff-send-slip" onclick="sendFreeFireSlip()">ສົ່ງສະລິບໃຫ້ Admin ທາງ WhatsApp</button><small>ເປີດ WhatsApp ພ້ອມຂໍ້ຄວາມ; ກະລຸນາແນບຮູບສະລິບດ້ວຍຕົນເອງ.</small></div></div>
+<div id="ffPaymentOverlay" class="ff-payment-overlay" role="dialog" aria-modal="true" aria-label="Free Fire payment"><div class="ff-payment-card"><button type="button" class="ff-payment-close" onclick="closeFreeFirePayment()" aria-label="Close">×</button><h2>ຊຳລະເງິນ Free Fire</h2><p>ສະແກນ QR ທະນາຄານ IB COOL</p><img id="ffPayQr" class="ff-payment-qr" alt="IB COOL payment QR"><div class="ff-payment-detail"><div>ເກມ <b>Garena Free Fire</b></div><div>ແພັກເກດ <b id="ffPayPackage"></b></div><div>UID <b id="ffPayUid"></b></div><div>ຍອດຕ້ອງຊຳລະ <b id="ffPayPrice"></b></div></div><p class="ff-payment-warning"> ກະລຸນາກວດສອບ UID ໃຫ້ຖືກຕ້ອງ. ຖ້າໃສ່ UID ຜິດ ແລະ Admin ເຕີມໄປແລ້ວ ເພັດບໍ່ເຂົ້າ ຮ້ານບໍ່ຮັບປະກັນກໍລະນີນີ້.</p><button type="button" class="ff-send-slip" onclick="sendFreeFireSlip()">ສົ່ງສະລິບໃຫ້ Admin ທາງ WhatsApp</button><small>ເປີດ WhatsApp ພ້ອມຂໍ້ຄວາມ; ກະລຸນາແນບຮູບສະລິບດ້ວຍຕົນເອງ.</small></div></div>
 <style>
 .ff-payment-overlay{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:15px;overflow:auto}.ff-payment-overlay.show{display:flex}.ff-payment-card{position:relative;background:#161922;color:#fff;border:1px solid #3a3d48;border-radius:20px;padding:24px;width:min(440px,100%);max-height:94vh;overflow:auto;text-align:center}.ff-payment-card h2{font-size:22px;margin:4px 0 8px}.ff-payment-card p{line-height:1.7}.ff-payment-close{position:absolute;right:12px;top:9px;border:0;background:transparent;color:#fff;font-size:30px;cursor:pointer}.ff-payment-qr{display:block;width:min(250px,85%);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;padding:8px;margin:16px auto}.ff-payment-detail{background:#20242e;border-radius:12px;padding:10px 14px;text-align:left}.ff-payment-detail div{display:flex;justify-content:space-between;gap:15px;padding:9px 0;border-bottom:1px solid #343844;font-size:13px}.ff-payment-detail b{text-align:right;overflow-wrap:anywhere}.ff-payment-warning{background:#432b19;color:#ffdfae;padding:12px;border-radius:10px;margin:13px 0;font-size:12px;text-align:left}.ff-send-slip{width:100%;background:#25d366;color:#07150b;border:0;border-radius:12px;padding:15px;font-size:14px;font-weight:900;cursor:pointer}.ff-payment-card small{display:block;color:#b7bbc7;margin-top:10px;line-height:1.6}
 </style>
@@ -14665,6 +14665,7 @@ function x2OpenTopup(){
    <button type="button" class="active" data-admin-tab="dashboard" onclick="switchX3DAdminTab('dashboard',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/></svg><span>ສະຖິຕິຮ້ານ</span></button>
    <button type="button" data-admin-tab="products" onclick="switchX3DAdminTab('products',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12.1V21"/></svg><span>ຈັດການສິນຄ້າ</span></button>
    <button type="button" data-admin-tab="categories" onclick="switchX3DAdminTab('categories',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8l2 2h8v12H3z"/><path d="M3 9h18"/></svg><span>ຈັດການໝວດໝູ່</span></button>
+   <button type="button" data-admin-tab="settings" onclick="switchX3DAdminTab('settings',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.2l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.5-1l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.2-1.8l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.5l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.2l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.5 1l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .2 1.8l.1.2z"/></svg><span>ຕັ້ງຄ່າຮ້ານ</span></button>
    <button type="button" data-admin-tab="orders" onclick="switchX3DAdminTab('orders',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/></svg><span>ຄຳສັ່ງຊື້ <span id="x3dAdminPendingCount">0</span></span></button>
   </nav>
   <section id="x3dAdminDashboardSection">
@@ -14727,7 +14728,7 @@ function x2OpenTopup(){
       <label class="admin-wide">Email Key / Recovery Key<input id="adminExistingEmailKey" type="text" autocomplete="off" placeholder="ເພີ່ມ Email Key ຫຼືປັບປຸງຂໍ້ມູນເກົ່າ"></label>
       <label class="admin-wide">Backup Codes<textarea id="adminExistingBackupCodes" rows="4" placeholder="3100 2247&#10;4206 0659"></textarea><small>ໃສ່ 8 ຕົວເລກຕໍ່ 1 ແຖວ. ປ່ອຍວ່າງໄດ້ຖ້າບໍ່ມີ.</small></label>
      </div>
-     <button type="button" class="product-image-admin-primary" id="adminUpdateExistingAccountButton" onclick="saveExistingGameAccount()">✓ ບັນທຶກຂໍ້ມູນ 2FA ຂອງບັນຊີນີ້</button>
+     <button type="button" class="product-image-admin-primary" id="adminUpdateExistingAccountButton" onclick="saveExistingGameAccount()"> ບັນທຶກຂໍ້ມູນ 2FA ຂອງບັນຊີນີ້</button>
      <p class="product-image-admin-hint">ການແກ້ໄຂນີ້ຈະອັບເດດແຖວເກົ່າໃນ GameAccounts ໂດຍບໍ່ສ້າງສະຕັອກຊ້ຳ.</p>
     </div>
     <div id="adminCodeStockFields" class="admin-stock-grid" hidden>
@@ -14763,11 +14764,36 @@ function x2OpenTopup(){
  </div>
  <div id="x3dAdminCategoryList" class="x3d-admin-category-list"></div><p id="x3dAdminCategoryStatus" role="status" aria-live="polite"></p>
 </section>
+
+<section id="x3dAdminStoreSettingsSection" hidden>
+ <div class="x3d-admin-orders-head">
+  <div><h3><span class="x3d-settings-heading-icon"></span> ຕັ້ງຄ່າຮ້ານຄ້າ</h3><p>ປ່ຽນຊື່ຮ້ານ · ໂລໂກ້ · ປ້າຍ Banner ໜ້າຫຼັກ</p></div>
+  <button type="button" class="x3d-admin-refresh" onclick="loadX3DStoreSettings()">↻ ໂຫຼດຂໍ້ມູນ</button>
+ </div>
+ <div class="x3d-store-settings-grid">
+  <div class="x3d-store-setting-card">
+   <div class="x3d-store-setting-title"><span class="x3d-store-setting-icon"></span><div><b>ຂໍ້ມູນຮ້ານ</b><small>ຊື່ຮ້ານທີ່ສະແດງເທິງເວັບ</small></div></div>
+   <label class="x3d-store-field"><span> ຊື່ຮ້ານ</span><input id="x3dStoreNameInput" maxlength="100" placeholder="LAO GAMING PRO X3D"></label>
+  </div>
+  <div class="x3d-store-setting-card">
+   <div class="x3d-store-setting-title"><span class="x3d-store-setting-icon"></span><div><b>ໂລໂກ້ຮ້ານ</b><small>ຮູບໂລໂກ້ຈະປ່ຽນທັງ Header ແລະ Favicon</small></div></div>
+   <label class="x3d-store-field"><span> ເລືອກຮູບໂລໂກ້</span><input id="x3dStoreLogoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+   <div class="x3d-store-logo-preview"><img id="x3dStoreLogoPreview" alt="Logo preview"><span>ຕົວຢ່າງໂລໂກ້</span></div>
+  </div>
+  <div class="x3d-store-setting-card x3d-store-banner-card">
+   <div class="x3d-store-setting-title"><span class="x3d-store-setting-icon"></span><div><b>ຈັດການປ້າຍ Banner</b><small>ເພີ່ມໄດ້ຫຼາຍປ້າຍ (ສູງສຸດ 10 ຮູບ) ແລະຈັດລຳດັບຕາມລາຍການ</small></div></div>
+   <label class="x3d-store-field"><span> ເລືອກຮູບ Banner ຫຼາຍຮູບ</span><input id="x3dStoreBannerFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label>
+   <div id="x3dStoreBannerList" class="x3d-store-banner-list"></div>
+   <p class="x3d-store-hint">ແຕ່ລະຮູບບໍ່ເກີນ 5 MB. ຮູບທີ່ເພີ່ມຈະສະແດງເປັນສະໄລ້ເທິງໜ້າຫຼັກ.</p>
+  </div>
+ </div>
+ <div class="x3d-store-settings-actions"><button type="button" id="x3dStoreSettingsSave" onclick="saveX3DStoreSettings()"> ບັນທຶກການຕັ້ງຄ່າ</button><span id="x3dStoreSettingsStatus" role="status" aria-live="polite"></span></div>
+</section>
 <section id="x3dAdminOrdersSection" hidden>
    <div class="x3d-admin-orders-head">
     <div><h3>ຈັດການຄຳສັ່ງຊື້</h3><p>ກວດສະລິບ · ອະນຸມັດ · ປະຕິເສດ · ເບິ່ງປະຫວັດທຸກອໍເດີ</p></div>
     <button type="button" class="x3d-admin-refresh" onclick="refreshX3DAdminOrders()">↻ ໂຫຼດໃໝ່</button>
-    <button type="button" id="x3dAdminSoundToggle" class="x3d-admin-refresh" onclick="toggleX3DOrderSound()">🔊 ເປີດສຽງເວົ້າ</button>
+    <button type="button" id="x3dAdminSoundToggle" class="x3d-admin-refresh" onclick="toggleX3DOrderSound()"> ເປີດສຽງເວົ້າ</button>
    </div>
    <div class="x3d-admin-stats">
     <div><span>ທັງໝົດ</span><b id="x3dAdminStatAll">0</b></div>
@@ -15127,7 +15153,7 @@ function adjustAdminDuration(delta){
  input.value=String(Math.max(0,current+Number(delta||0)));
 }
 function resetAdminProductForm(){adminExistingGalleryUrls=[];adminNewGalleryFiles=[];const ids=["adminProductId","adminProductName","adminProductPrice","adminProductDurationHours","adminProductDescription","adminInstallmentLabel","adminStockCode","adminStockEmail","adminStockEmailKey","adminStockPassword","adminStockBackupCodes"];ids.forEach(id=>{const e=document.getElementById(id);if(e)e.value=""});document.getElementById("adminProductType").value="game_id";document.getElementById("adminGameName").value="Free Fire";if(document.getElementById("adminProductCategory")){const ff=x3dAdminCategories.find(c=>/free\\s*fire/i.test(c.name||""))||x3dAdminCategories.find(c=>c.active!==false);document.getElementById("adminProductCategory").value=ff?String(ff.categoryId):"";syncAdminProductCategory();}toggleAdminPackageOptions();document.getElementById("adminProductStatus").value="available";document.getElementById("adminInstallmentLabel").value="";document.getElementById("adminPackageOptions").value="";toggleAdminPackageOptions();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminCoverPreview").hidden=true;document.getElementById("adminGalleryPreview").replaceChildren();document.getElementById("adminCurrentImages").replaceChildren();document.getElementById("adminProductId").readOnly=false;document.getElementById("productImageAdminSave").textContent="＋ ບັນທຶກສິນຄ້າ";document.getElementById("adminStockEntryPanel").hidden=true;toggleAdminStockFields();}
-function loadSelectedProductImageFields(){const id=document.getElementById("productImageAdminProduct").value;if(id==="__new__"||!id){resetAdminProductForm();return;}const p=productImageAdminProducts.find(x=>String(x.productId||x.id)===String(id));if(!p)return;document.getElementById("adminProductId").value=p.productId||p.id;document.getElementById("adminProductId").readOnly=true;document.getElementById("adminProductType").value=p.productType!=="code"?"game_id":(p.codeKind==="helper"?"helper_code":"game_code");document.getElementById("adminGameName").value=(/phantom/i.test(String(p.name||p.productName||""))?"ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ":(p.gameName||"Free Fire"));if(document.getElementById("adminProductCategory")){const c=x3dAdminCategories.find(x=>String(x.categoryId)===String(p.categoryId||""))||x3dAdminCategories.find(x=>String(x.name||"").trim()===String(p.gameName||"").trim());document.getElementById("adminProductCategory").value=c?String(c.categoryId):"";}document.getElementById("adminProductName").value=p.name||"";document.getElementById("adminProductPrice").value=Number(p.price??p.Price??p.amount??p.Amount??p.unitPrice??0);document.getElementById("adminProductDurationHours").value=Math.max(0,Number(p.durationHours??p.hours??0)||0);document.getElementById("adminProductDescription").value=Array.isArray(p.description)?p.description.join("\n"):p.description||"";document.getElementById("adminProductStatus").value=p.status||"available";document.getElementById("adminInstallmentLabel").value=p.installmentLabel||"";document.getElementById("adminPackageOptions").value=formatAdminPackageOptions(p.packageOptions);toggleAdminPackageOptions();refreshAdminCodePackageSelect();renderAdminPackageStockSummary();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminStockCode").value="";document.getElementById("adminStockEmail").value="";document.getElementById("adminStockEmailKey").value="";document.getElementById("adminStockPassword").value="";document.getElementById("adminStockBackupCodes").value="";renderExistingGameAccounts(p);const cover=document.getElementById("adminCoverPreview");if(p.imageUrl){cover.src=p.imageUrl;cover.hidden=false;}else cover.hidden=true;adminExistingGalleryUrls=Array.isArray(p.galleryUrls)?p.galleryUrls.slice(0,20):[];adminNewGalleryFiles=[];renderAdminExistingGallery();renderAdminNewGalleryFiles();document.getElementById("productImageAdminSave").textContent="✓ ບັນທຶກການແກ້ໄຂ";document.getElementById("adminStockEntryPanel").hidden=false;toggleAdminStockFields();}
+function loadSelectedProductImageFields(){const id=document.getElementById("productImageAdminProduct").value;if(id==="__new__"||!id){resetAdminProductForm();return;}const p=productImageAdminProducts.find(x=>String(x.productId||x.id)===String(id));if(!p)return;document.getElementById("adminProductId").value=p.productId||p.id;document.getElementById("adminProductId").readOnly=true;document.getElementById("adminProductType").value=p.productType!=="code"?"game_id":(p.codeKind==="helper"?"helper_code":"game_code");document.getElementById("adminGameName").value=(/phantom/i.test(String(p.name||p.productName||""))?"ໄຟຮ໌ຊ່ວຍເລ່ນໃນເກມ":(p.gameName||"Free Fire"));if(document.getElementById("adminProductCategory")){const c=x3dAdminCategories.find(x=>String(x.categoryId)===String(p.categoryId||""))||x3dAdminCategories.find(x=>String(x.name||"").trim()===String(p.gameName||"").trim());document.getElementById("adminProductCategory").value=c?String(c.categoryId):"";}document.getElementById("adminProductName").value=p.name||"";document.getElementById("adminProductPrice").value=Number(p.price??p.Price??p.amount??p.Amount??p.unitPrice??0);document.getElementById("adminProductDurationHours").value=Math.max(0,Number(p.durationHours??p.hours??0)||0);document.getElementById("adminProductDescription").value=Array.isArray(p.description)?p.description.join("\n"):p.description||"";document.getElementById("adminProductStatus").value=p.status||"available";document.getElementById("adminInstallmentLabel").value=p.installmentLabel||"";document.getElementById("adminPackageOptions").value=formatAdminPackageOptions(p.packageOptions);toggleAdminPackageOptions();refreshAdminCodePackageSelect();renderAdminPackageStockSummary();document.getElementById("productImageCoverFile").value="";document.getElementById("productImageGalleryFiles").value="";document.getElementById("adminStockCode").value="";document.getElementById("adminStockEmail").value="";document.getElementById("adminStockEmailKey").value="";document.getElementById("adminStockPassword").value="";document.getElementById("adminStockBackupCodes").value="";renderExistingGameAccounts(p);const cover=document.getElementById("adminCoverPreview");if(p.imageUrl){cover.src=p.imageUrl;cover.hidden=false;}else cover.hidden=true;adminExistingGalleryUrls=Array.isArray(p.galleryUrls)?p.galleryUrls.slice(0,20):[];adminNewGalleryFiles=[];renderAdminExistingGallery();renderAdminNewGalleryFiles();document.getElementById("productImageAdminSave").textContent=" ບັນທຶກການແກ້ໄຂ";document.getElementById("adminStockEntryPanel").hidden=false;toggleAdminStockFields();}
 
 function renderAdminExistingGallery(){
  const wrap=document.getElementById("adminCurrentImages");if(!wrap)return;wrap.replaceChildren();
@@ -15560,7 +15586,9 @@ function switchX3DAdminTab(tab, button){
   const products = document.getElementById("x3dAdminProductsSection");
   const orders = document.getElementById("x3dAdminOrdersSection");
   const categories = document.getElementById("x3dAdminCategoriesSection");
+  const storeSettings = document.getElementById("x3dAdminStoreSettingsSection");
   if(categories) categories.hidden = tab !== "categories";
+  if(storeSettings) storeSettings.hidden = tab !== "settings";
   if(dashboard) dashboard.hidden = tab !== "dashboard";
   if(products) products.hidden = tab !== "products";
   if(orders) orders.hidden = tab !== "orders";
@@ -15577,6 +15605,11 @@ function switchX3DAdminTab(tab, button){
     if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · CATEGORY MANAGEMENT";
     if(mark) mark.innerHTML = icon("layout-grid","lg");
     loadAdminCategories();
+  }else if(tab === "settings"){
+    if(title) title.textContent = "ຕັ້ງຄ່າຮ້ານ";
+    if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · STORE BRANDING";
+    if(mark) mark.innerHTML = icon("store","lg");
+    loadX3DStoreSettings();
   }else if(tab === "orders"){
     if(title) title.textContent = "ຈັດການຄຳສັ່ງຊື້";
     if(subtitle) subtitle.textContent = "LAO GAMING PRO X3D · ORDER MANAGEMENT";
@@ -15678,7 +15711,7 @@ function renderX3DAdminOrders(){
        '<div class="x3d-admin-order-field price"><small>ຍອດຊຳລະ</small><b>'+Number(o.price || 0).toLocaleString("en-US")+' ກີບ</b></div>'+
       '</div>'+slip+
       (o.rejectReason ? '<p class="x3d-admin-order-date">ເຫດຜົນ: '+escapeHtml(o.rejectReason)+'</p>' : '')+
-      (rejectable ? '<div class="x3d-admin-order-actions">'+(pending ? '<button type="button" class="x3d-admin-approve" data-x3d-order-action="approve" data-order-id="'+escapeHtml(orderId)+'">✓ ອະນຸມັດອໍເດີ</button>' : '')+'<button type="button" class="x3d-admin-reject" data-x3d-order-action="reject" data-order-id="'+escapeHtml(orderId)+'">'+(pending?'✕ ປະຕິເສດ':'ປະຕິເສດ / ດຶງກັບສະຕັອກ')+'</button></div>' : '')+
+      (rejectable ? '<div class="x3d-admin-order-actions">'+(pending ? '<button type="button" class="x3d-admin-approve" data-x3d-order-action="approve" data-order-id="'+escapeHtml(orderId)+'"> ອະນຸມັດອໍເດີ</button>' : '')+'<button type="button" class="x3d-admin-reject" data-x3d-order-action="reject" data-order-id="'+escapeHtml(orderId)+'">'+(pending?' ປະຕິເສດ':'ປະຕິເສດ / ດຶງກັບສະຕັອກ')+'</button></div>' : '')+
      '</article>';
   }).join("");
   box.querySelectorAll("[data-x3d-order-action]").forEach(function(button){
@@ -17129,7 +17162,7 @@ function toggleX3DOrderSound(){
   const button=x3dOrderSoundButton();
   if(button){
     button.classList.toggle("sound-enabled",x3dOrderSoundEnabled);
-    button.textContent=x3dOrderSoundEnabled?"🔊 ເປີດສຽງເວົ້າແລ້ວ":"🔇 ປິດສຽງເວົ້າ";
+    button.textContent=x3dOrderSoundEnabled?" ເປີດສຽງເວົ້າແລ້ວ":" ປິດສຽງເວົ້າ";
   }
   if(x3dOrderSoundEnabled){
     try{
@@ -17173,7 +17206,7 @@ function showX3DNewOrderAlert(order){
     toast.setAttribute("aria-live","polite");
     document.body.appendChild(toast);
   }
-  toast.innerHTML='🛒 ມີຄຳສັ່ງຊື້ໃໝ່!<small>'+
+  toast.innerHTML=' ມີຄຳສັ່ງຊື້ໃໝ່!<small>'+
     escapeHtml(order.productName||order.orderId||"New order")+
     ' · '+escapeHtml(order.customerName||"ລູກຄ້າ")+'</small>';
   toast.classList.add("show");
@@ -22778,7 +22811,7 @@ html, body {
  box-shadow:0 6px 18px rgba(8,92,240,.18)!important
 }
 #detailModal .helper-package-option.selected:after{
- content:"✓";position:absolute;right:9px;top:8px;width:21px;height:21px;display:grid;place-items:center;
+ content:"";position:absolute;right:9px;top:8px;width:21px;height:21px;display:grid;place-items:center;
  border-radius:50%;background:#fff;color:#075cf0;font-size:13px;font-weight:900
 }
 #detailModal .helper-package-option.selected .helper-package-duration,
@@ -23707,3 +23740,236 @@ html, body {
 </style>
 
 <style id="x3d-all-products-heading-text-final-fix">#homeProducts .section-title h2 .x3d-all-products-title-text{color:#087cff!important;-webkit-text-fill-color:#087cff!important;}</style>
+
+
+<style id="x3d-store-branding-admin-redesign">
+/* Unified premium admin surfaces and genuine data-stat cards */
+#productImageAdminModal .x3d-dashboard-cards{gap:15px;margin:18px 0 22px}
+#productImageAdminModal .x3d-dashboard-card{position:relative;min-height:132px;padding:20px 18px 18px 76px!important;border:1px solid #e2edfa!important;border-radius:19px!important;background:linear-gradient(145deg,#fff,#f5faff)!important;box-shadow:0 9px 26px rgba(25,92,160,.075),inset 0 1px #fff!important;text-align:left!important;transition:transform .2s,box-shadow .2s}
+#productImageAdminModal .x3d-dashboard-card:hover{transform:translateY(-3px);box-shadow:0 15px 32px rgba(25,92,160,.13)!important}
+#productImageAdminModal .x3d-dashboard-card>span:first-child{display:block;color:#667b94;font-size:12px;font-weight:850;line-height:1.55}
+#productImageAdminModal .x3d-dashboard-card>b{display:block;margin-top:8px;color:#153c69;font-size:clamp(20px,2.6vw,27px);font-weight:1000;letter-spacing:-.5px}
+#productImageAdminModal .x3d-dashboard-card>small{display:block;margin-top:5px;color:#8a9bb0;font-size:10px;line-height:1.5}
+#productImageAdminModal .x3d-dashboard-card:before{content:none} #productImageAdminModal .x3d-dashboard-card .x3d-stat-icon{position:absolute;left:17px;top:22px;width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#eaf4ff;color:#087cff;box-shadow:inset 0 0 0 1px #dceeff} #productImageAdminModal .x3d-stat-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#productImageAdminModal .x3d-dashboard-card.sales:before{background:#e7f8ef;color:#159653}
+#productImageAdminModal .x3d-dashboard-card.pending:before{background:#fff4df;color:#d58a11}
+#productImageAdminModal .x3d-dashboard-card.rejected:before{background:#fff0f0;color:#e34c4c}
+#productImageAdminModal .x3d-dashboard-card.sales{border-top:3px solid #20ad70!important}
+#productImageAdminModal .x3d-dashboard-card.stock{border-top:3px solid #1689f8!important}
+#productImageAdminModal .x3d-dashboard-card.value{border-top:3px solid #8b70e8!important}
+#productImageAdminModal .x3d-dashboard-card.pending{border-top:3px solid #f2b544!important}
+#productImageAdminModal .x3d-dashboard-card.rejected{border-top:3px solid #ed6b6b!important}
+#productImageAdminModal .x3d-dashboard-card.total{border-top:3px solid #36a9c8!important}
+.x3d-store-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:17px}
+.x3d-store-setting-card{min-width:0;padding:19px;border:1px solid #e1ecf8;border-radius:19px;background:linear-gradient(145deg,#fff,#f7fbff);box-shadow:0 9px 25px rgba(20,86,150,.06)}
+.x3d-store-banner-card{grid-column:1/-1}
+.x3d-store-setting-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.x3d-store-setting-title>div{display:grid;gap:4px}
+.x3d-store-setting-title b{font-size:14px;color:#183b63;font-weight:950}
+.x3d-store-setting-title small{font-size:11px;color:#8294a9;line-height:1.5}
+.x3d-store-setting-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#eaf5ff;font-size:21px}
+.x3d-store-field{display:grid;gap:8px;margin-top:13px;color:#506782;font-size:12px;font-weight:900}
+.x3d-store-field input:not([type=file]){width:100%;height:45px;padding:0 13px;border:1px solid #d8e6f5;border-radius:12px;background:#fff;color:#17385e;font:inherit;outline:none}
+.x3d-store-field input:focus{border-color:#168cff;box-shadow:0 0 0 3px rgba(22,140,255,.1)}
+.x3d-store-field input[type=file]{width:100%;padding:12px;border:1px dashed #a9cbea;border-radius:12px;background:#f6fbff;color:#58718d;font-size:11px}
+.x3d-store-logo-preview{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border:1px solid #e5eef8;border-radius:13px;background:#fff}
+.x3d-store-logo-preview img{width:58px;height:58px;object-fit:contain;border-radius:12px;background:#f1f7ff}
+.x3d-store-logo-preview span{font-size:11px;color:#8294a9;font-weight:800}
+.x3d-store-banner-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:14px}
+.x3d-store-banner-item{position:relative;overflow:hidden;border:1px solid #dfebf8;border-radius:13px;background:#fff}
+.x3d-store-banner-item img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#eef5fc}
+.x3d-store-banner-item button{width:100%;padding:8px;border:0;background:#fff4f4;color:#d94b4b;font-size:11px;font-weight:900;cursor:pointer}
+.x3d-store-hint{margin-top:10px;color:#8a9bb0;font-size:11px;line-height:1.6}
+.x3d-store-settings-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:17px 0 8px}
+.x3d-store-settings-actions button{padding:13px 20px;border:0;border-radius:13px;background:linear-gradient(135deg,#087cff,#20aaff);color:#fff;font:inherit;font-size:13px;font-weight:950;cursor:pointer;box-shadow:0 8px 20px rgba(8,124,255,.2)}
+#x3dStoreSettingsStatus{font-size:12px;font-weight:850;color:#16834f}
+.x3d-admin-field-icon{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;margin-right:6px;border-radius:7px;background:#edf6ff;color:#087cff;vertical-align:middle} .x3d-admin-field-icon svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.x3d-settings-heading-icon{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#eaf4ff;color:#087cff}
+@media(max-width:650px){
+ #productImageAdminModal .x3d-dashboard-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}
+ #productImageAdminModal .x3d-dashboard-card{min-height:118px;padding:14px 10px 13px 55px!important;border-radius:15px!important}
+ #productImageAdminModal .x3d-dashboard-card:before{left:10px;top:17px;width:35px;height:35px;font-size:18px;border-radius:11px}
+ #productImageAdminModal .x3d-dashboard-card>b{font-size:19px}
+ .x3d-store-settings-grid{grid-template-columns:1fr}
+ .x3d-store-banner-card{grid-column:auto}
+ .x3d-store-setting-card{padding:15px}
+}
+</style>
+
+<script id="x3d-store-branding-functions">
+let x3dStoreLogoUrl = "";
+let x3dStoreBannerUrls = [];
+let x3dStoreSettingsBusy = false;
+
+function x3dGetAdminToken(){
+  const u = typeof getLoggedInUser === "function" ? getLoggedInUser() : null;
+  return String((u && u.token) || productImageAdminToken || "");
+}
+function x3dFileToDataUrl(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result||""));
+    reader.onerror=()=>reject(new Error("ອ່ານໄຟລ໌ຮູບບໍ່ສຳເລັດ"));
+    reader.readAsDataURL(file);
+  });
+}
+async function x3dUploadStoreImage(file){
+  if(!file) return "";
+  if(file.size>5*1024*1024) throw new Error("ຮູບ "+file.name+" ໃຫຍ່ເກີນ 5 MB");
+  const dataUrl=await x3dFileToDataUrl(file);
+  const result=await apiRequest("adminUploadStoreImage",{
+    token:x3dGetAdminToken(),imageName:file.name,imageMimeType:file.type,imageBase64:dataUrl
+  },"POST");
+  return String(result.imageUrl||"");
+}
+function renderX3DStoreBannerList(){
+  const host=document.getElementById("x3dStoreBannerList");
+  if(!host)return;
+  host.innerHTML=x3dStoreBannerUrls.map((url,index)=>'<div class="x3d-store-banner-item"><img src="'+escapeHtml(url)+'" alt="Banner '+(index+1)+'"><button type="button" onclick="removeX3DStoreBanner('+index+')"> ລົບປ້າຍ '+(index+1)+'</button></div>').join("");
+}
+function removeX3DStoreBanner(index){
+  x3dStoreBannerUrls.splice(index,1);
+  renderX3DStoreBannerList();
+}
+async function loadX3DStoreSettings(){
+  if(x3dStoreSettingsBusy)return;
+  x3dStoreSettingsBusy=true;
+  const status=document.getElementById("x3dStoreSettingsStatus");
+  try{
+    const result=await apiRequest("adminGetStoreSettings",{token:x3dGetAdminToken()},"POST");
+    document.getElementById("x3dStoreNameInput").value=result.storeName||"LAO GAMING PRO X3D";
+    x3dStoreLogoUrl=String(result.logoUrl||"");
+    x3dStoreBannerUrls=Array.isArray(result.banners)?result.banners.slice(0,10):[];
+    const preview=document.getElementById("x3dStoreLogoPreview");
+    if(preview){preview.src=x3dStoreLogoUrl||document.getElementById("storeHeaderLogo")?.src||"";}
+    renderX3DStoreBannerList();
+    if(status)status.textContent="ໂຫຼດຂໍ້ມູນຮ້ານແລ້ວ";
+  }catch(error){if(status)status.textContent="ໂຫຼດບໍ່ສຳເລັດ: "+(error.message||error);}
+  finally{x3dStoreSettingsBusy=false;}
+}
+async function saveX3DStoreSettings(){
+  const button=document.getElementById("x3dStoreSettingsSave");
+  const status=document.getElementById("x3dStoreSettingsStatus");
+  if(button)button.disabled=true;
+  if(status)status.textContent="ກຳລັງອັບໂຫຼດ ແລະ ບັນທຶກ...";
+  try{
+    const logoFile=document.getElementById("x3dStoreLogoFile")?.files?.[0];
+    if(logoFile){
+      x3dStoreLogoUrl=await x3dUploadStoreImage(logoFile);
+      const preview=document.getElementById("x3dStoreLogoPreview");
+      if(preview)preview.src=x3dStoreLogoUrl;
+    }
+    const bannerFiles=Array.from(document.getElementById("x3dStoreBannerFiles")?.files||[]);
+    for(const file of bannerFiles){
+      if(x3dStoreBannerUrls.length>=10)throw new Error("ສາມາດມີປ້າຍ Banner ໄດ້ສູງສຸດ 10 ຮູບ");
+      const url=await x3dUploadStoreImage(file);
+      if(url)x3dStoreBannerUrls.push(url);
+    }
+    const result=await apiRequest("adminSaveStoreSettings",{
+      token:x3dGetAdminToken(),
+      storeName:document.getElementById("x3dStoreNameInput").value.trim(),
+      logoUrl:x3dStoreLogoUrl,
+      banners:x3dStoreBannerUrls
+    },"POST");
+    applyX3DStoreSettings(result);
+    document.getElementById("x3dStoreLogoFile").value="";
+    document.getElementById("x3dStoreBannerFiles").value="";
+    renderX3DStoreBannerList();
+    if(status)status.textContent=" ບັນທຶກສຳເລັດ — ເວັບໄຊອັບເດດແລ້ວ";
+  }catch(error){if(status)status.textContent="ບັນທຶກບໍ່ສຳເລັດ: "+(error.message||error);}
+  finally{if(button)button.disabled=false;}
+}
+function applyX3DStoreSettings(settings){
+  if(!settings)return;
+  const name=String(settings.storeName||"LAO GAMING PRO X3D");
+  const logo=String(settings.logoUrl||"");
+  const banners=Array.isArray(settings.banners)?settings.banners.filter(Boolean).slice(0,10):[];
+  const nameNode=document.getElementById("storeHeaderName");
+  const logoNode=document.getElementById("storeHeaderLogo");
+  if(nameNode)nameNode.textContent=name;
+  if(logo&&logoNode){logoNode.src=logo;logoNode.alt=name;}
+  document.title=name;
+  const favicon=document.querySelector('link[rel="icon"]');
+  if(logo&&favicon)favicon.href=logo;
+  if(banners.length){
+    const host=document.querySelector("#mainBannerSlider .banner-slides");
+    if(host){
+      host.innerHTML=banners.map((url,i)=>'<img class="banner-slide '+(i===0?'active':'')+'" src="'+escapeHtml(url)+'" alt="'+escapeHtml(name)+' Banner '+(i+1)+'" loading="'+(i===0?'eager':'lazy')+'">').join("");
+      if(typeof showMainBanner==="function")showMainBanner(0);
+    }
+  }
+}
+async function loadPublicX3DStoreSettings(){
+  try{const settings=await apiRequest("getStoreSettings",{},"GET");applyX3DStoreSettings(settings);}
+  catch(error){console.warn("Store branding settings unavailable:",error);}
+}
+const X3D_ADMIN_ICON_PATHS={
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  money:'<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  quantity:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',
+  lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',
+  text:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+  order:'<path d="M7 7h14M7 12h14M7 17h14"/><path d="m3 7 1 1 2-2M3 12l1 1 2-2M3 17l1 1 2-2"/>',
+  status:'<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>',
+  revenue:'<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/>',
+  products:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8"/><path d="M12 13v9"/>',
+  diamond:'<path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20M6 3l6 18 6-18"/>',
+  cart:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',
+  hourglass:'<path d="M5 3h14M5 21h14M7 3c0 5 5 5 5 9s-5 4-5 9M17 3c0 5-5 5-5 9s5 4 5 9"/>',
+  ban:'<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
+  chart:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/>'
+};
+function x3dAdminSvgIcon(name){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(X3D_ADMIN_ICON_PATHS[name]||X3D_ADMIN_ICON_PATHS.status)+'</svg>';
+}
+function decorateX3DAdminFields(){
+  const rules=[
+    [/ຊື່|name/i,"edit"],[/ອີເມວ|email/i,"mail"],[/ລາຄາ|price/i,"money"],
+    [/ຮູບ|image|banner|logo/i,"image"],[/ໝວດ|category/i,"folder"],
+    [/ເວລາ|duration|ຊົ່ວໂມງ/i,"clock"],[/ຈຳນວນ|stock|quantity/i,"quantity"],
+    [/ລະຫັດ|password|code/i,"lock"],[/ລາຍລະອຽດ|description/i,"text"],
+    [/ລຳດັບ|order/i,"order"],[/ສະຖານະ|status/i,"status"]
+  ];
+  document.querySelectorAll("#productImageAdminModal label").forEach(label=>{
+    if(label.querySelector(".x3d-admin-field-icon"))return;
+    const found=rules.find(rule=>rule[0].test(label.textContent||""));
+    if(!found)return;
+    const icon=document.createElement("span");
+    icon.className="x3d-admin-field-icon";
+    icon.innerHTML=x3dAdminSvgIcon(found[1]);
+    label.insertBefore(icon,label.firstChild);
+  });
+}
+document.addEventListener("DOMContentLoaded",function(){
+  decorateX3DAdminFields();
+  document.querySelectorAll("#productImageAdminModal .x3d-store-setting-icon").forEach((node,i)=>{
+    const names=["folder","image","chart"];
+    node.innerHTML=x3dAdminSvgIcon(names[i]||"status");
+  });
+  loadPublicX3DStoreSettings();
+  const logoInput=document.getElementById("x3dStoreLogoFile");
+  if(logoInput)logoInput.addEventListener("change",async function(){
+    const file=this.files&&this.files[0];if(!file)return;
+    const preview=document.getElementById("x3dStoreLogoPreview");
+    try{if(preview)preview.src=await x3dFileToDataUrl(file);}catch(e){}
+  });
+  const bannerInput=document.getElementById("x3dStoreBannerFiles");
+  if(bannerInput)bannerInput.addEventListener("change",function(){
+    const selected=Array.from(this.files||[]);
+    if(x3dStoreBannerUrls.length+selected.length>10){
+      alert("ສາມາດມີປ້າຍ Banner ໄດ້ສູງສຸດ 10 ຮູບ");
+      this.value="";
+    }
+  });
+  const statIcons=["money","products","diamond","cart","hourglass","ban","chart"];
+  document.querySelectorAll("#productImageAdminModal .x3d-dashboard-card").forEach((card,i)=>{
+    let holder=card.querySelector(".x3d-stat-icon");
+    if(!holder){holder=document.createElement("span");holder.className="x3d-stat-icon";card.insertBefore(holder,card.firstChild);}
+    holder.innerHTML=x3dAdminSvgIcon(statIcons[i]||"chart");
+  });
+});
+</script>
