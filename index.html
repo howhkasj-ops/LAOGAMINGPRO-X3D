@@ -8100,7 +8100,7 @@ class="modal-body">
       </div>
       <button type="button" class="history-back-button" onclick="showPage('home')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-        <span>ເລືອກຊື້ສິນຄ້າ</span>
+        <span>ກັບໜ້າຫຼັກ</span>
       </button>
     </div>
     <div class="history-user-card">
@@ -8643,12 +8643,9 @@ function createCardOriginal(product){
   const comingSoon=product.comingSoon===true;
   const blockedLabel=installmentMode ? "ຕິດຜ່ອນ" : pausedMode ? "ປິດອັບເດດສິນຄ້າ" : "SOLD";
   const idText=String(product.id).padStart(4,"0");
-  const normalizedCardType=String(product.productType||"").trim().toLowerCase();
-  const isCodeCard=["code","helper_code","game_code"].includes(normalizedCardType);
-  const codePackages=isCodeCard && Array.isArray(product.packageOptions) ? product.packageOptions.filter(x=>Number.isFinite(Number(x.price)) && Number(x.price)>=0) : [];
+  const codePackages=product.productType==="code" && Array.isArray(product.packageOptions) ? product.packageOptions.filter(x=>Number.isFinite(Number(x.price)) && Number(x.price)>=0) : [];
   const startingPrice=codePackages.length ? Math.min(...codePackages.map(x=>Number(x.price))) : product.price;
-  const priceText=startingPrice!=null ? (codePackages.length ? "ເລີ່ມ "+formatPrice(startingPrice) : formatPrice(startingPrice)) : "ສອບຖາມລາຄາ";
-  if(isCodeCard) card.classList.add("x3d-code-market-card");
+  const priceText=startingPrice!=null ? (codePackages.length ? "ເລີ່ມຕົ້ນ "+formatPrice(startingPrice) : formatPrice(startingPrice)) : "ສອບຖາມລາຄາ";
 
   card.innerHTML=`
     <div class="product-image premium-product-image">
@@ -10307,9 +10304,7 @@ async function openHistory(){
   historyOrders=orders;
   content.innerHTML=orders.map(function(order,orderIndex){
    const status=String(order.status||"ກຳລັງກວດສອບ");
-   const orderType=String(order.productType||"").trim().toLowerCase();
-   const isCodeOrder=["code","helper_code","game_code"].includes(orderType) || (Array.isArray(order.codes)&&order.codes.length>0) || !!String(order.code||"").trim();
-   return `<article class="history-card" data-history-type="${isCodeOrder?'code':'normal'}">
+   return `<article class="history-card">
     <div class="history-card-top">
       <div><span class="history-label">Order ID</span><b>${escapeHtml(order.orderId)}</b></div>
       <span data-history-status="${escapeHtml(order.orderId||"")}" class="history-status ${getReceiptStatusInfo(status).cls}">${escapeHtml(getReceiptStatusInfo(status).label)}</span>
@@ -18016,13 +18011,12 @@ body.dark-mode #shop .section-title h2 { color: #087cff !important; }
       const card=original.apply(this,arguments);
       if(!card || card.dataset.x3dCardEnhanced==='1')return card;
       card.dataset.x3dCardEnhanced='1';
-      const isCodeProduct=!!(product && ['code','helper_code','game_code'].includes(String(product.productType||'').trim().toLowerCase()));
       const price=card.querySelector('.blue-product-price');
-      if(isCodeProduct && price)price.remove();
+      if(price)price.remove();
 
-      // Code products only: show the lowest package price on the lower-right
-      // of the product image, matching the supplied marketplace reference.
-      if(isCodeProduct){
+      // Code products show the lowest package price on the product image,
+      // matching the compact marketplace reference card.
+      if(product && String(product.productType||'').trim().toLowerCase()==='code'){
         const image=card.querySelector('.product-image');
         const packages=Array.isArray(product.packageOptions)?product.packageOptions:[];
         const validPrices=packages.map(item=>Number(item&&item.price)).filter(value=>Number.isFinite(value)&&value>=0);
@@ -18065,63 +18059,30 @@ body.dark-mode #shop .section-title h2 { color: #087cff !important; }
     if(identity&&badge){badge.style.alignSelf='flex-start';badge.style.marginLeft='0';}
   }
 
-  // Order history layout: three summaries and separate normal/code order tabs.
+  // Order history: compact 3-stat summary, deliberately no "order form" statistic.
   function enhanceHistory(){
     const section=$('history'),content=$('historyContent');
     if(!section||!content)return;
-    const wrap=section.querySelector('.history-page-wrap');
-    if(!wrap)return;
-    const title=section.querySelector('.history-page-title h2');
-    const subtitle=section.querySelector('.history-page-title p');
-    if(title)title.textContent='ສະຖານະຄຳສັ່ງຊື້';
-    if(subtitle)subtitle.textContent='ກວດເບິ່ງລາຍການສັ່ງຊື້ ແລະສະຖານະການຈັດສົ່ງ';
-    const userCard=wrap.querySelector('.history-user-card');
-    if(userCard)userCard.style.display='none';
-    let summary=wrap.querySelector('.x3d-history-summary');
+    let summary=section.querySelector('.x3d-history-summary');
     if(!summary){
       summary=document.createElement('div');summary.className='x3d-history-summary';
       summary.innerHTML=[
-        ['received','box','ສິນຄ້າທີ່ໄດ້ຮັບ','0','ຊິ້ນ'],
-        ['code','file','ອໍເດີແບບຟອມ','0','ລາຍການ'],
-        ['pending','clock','ລໍຖ້າດຳເນີນ','0','ລາຍການ']
-      ].map(x=>'<div class="x3d-history-stat '+x[0]+'"><span class="x3d-history-stat-icon">'+svg(x[1])+'</span><div><span>'+x[2]+'</span><b data-history-stat="'+x[0]+'">0 <small>'+x[4]+'</small></b></div></div>').join('');
-      wrap.insertBefore(summary,content);
-    }
-    let panel=wrap.querySelector('.x3d-history-order-panel');
-    if(!panel){
-      panel=document.createElement('section');panel.className='x3d-history-order-panel';
-      panel.innerHTML='<div class="x3d-history-panel-head"><div><h3>'+svg('box')+' ລາຍການສັ່ງຊື້</h3><p>ກວດເບິ່ງສະຖານະຄຳສັ່ງຊື້ຂອງທ່ານ</p></div></div><div class="x3d-history-tabs" role="tablist" aria-label="ປະເພດຄຳສັ່ງຊື້"><button type="button" class="active" data-history-filter="normal" role="tab" aria-selected="true">'+svg('box')+' ສິນຄ້າປົກກະຕິ <b data-history-count="normal">0</b></button><button type="button" data-history-filter="code" role="tab" aria-selected="false">'+svg('file')+' ອໍເດີແບບຟອມ <b data-history-count="code">0</b></button></div>';
-      content.parentNode.insertBefore(panel,content);panel.appendChild(content);
+        ['box','ຄຳສັ່ງຊື້ທັງໝົດ','0'],
+        ['clock','ລໍຖ້າດຳເນີນການ','0'],
+        ['check','ສຳເລັດແລ້ວ','0']
+      ].map(x=>'<div class="x3d-history-stat"><span class="x3d-history-stat-icon">'+svg(x[0])+'</span><div><span>'+x[1]+'</span><b data-history-stat="'+x[0]+'">'+x[2]+'</b></div></div>').join('');
+      content.parentNode.insertBefore(summary,content);
     }
     const cards=Array.from(content.querySelectorAll('.history-card'));
-    const normal=cards.filter(c=>c.dataset.historyType!=='code').length;
-    const code=cards.filter(c=>c.dataset.historyType==='code').length;
-    const completedCards=cards.filter(c=>c.querySelector('.history-status.completed'));
-    const received=completedCards.reduce((sum,c)=>{
-      const match=(c.querySelector('.history-product-row span')?.textContent||'').match(/(\d+)\s*ຊິ້ນ/);
-      return sum+(match?Number(match[1]):1);
-    },0);
-    const pending=cards.filter(c=>c.querySelector('.history-status.pending,.history-status.verified')).length;
-    const set=(key,value,unit)=>{const el=summary.querySelector('[data-history-stat="'+key+'"]');if(el)el.innerHTML=String(value)+' <small>'+unit+'</small>';};
-    set('received',received,'ຊິ້ນ');set('code',code,'ລາຍການ');set('pending',pending,'ລາຍການ');
-    const normalCount=panel.querySelector('[data-history-count="normal"]');
-    const codeCount=panel.querySelector('[data-history-count="code"]');
-    if(normalCount)normalCount.textContent=normal;if(codeCount)codeCount.textContent=code;
-    if(!panel.dataset.tabsReady){
-      panel.addEventListener('click',e=>{
-        const button=e.target.closest('[data-history-filter]');if(!button)return;
-        const filter=button.dataset.historyFilter;
-        panel.querySelectorAll('[data-history-filter]').forEach(tab=>{
-          const active=tab===button;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',active?'true':'false');
-        });
-        panel.querySelectorAll('.history-card').forEach(card=>{card.hidden=filter==='code'?card.dataset.historyType!=='code':card.dataset.historyType==='code';});
-        const empty=content.querySelector('.history-empty');if(empty)empty.hidden=(filter==='code'?code:normal)>0;
-      });
-      panel.dataset.tabsReady='1';
-    }
-    const active=panel.querySelector('[data-history-filter].active');
-    const filter=active?active.dataset.historyFilter:'normal';
-    cards.forEach(card=>{card.hidden=filter==='code'?card.dataset.historyType!=='code':card.dataset.historyType==='code';});
+    const all=cards.length;
+    const pending=cards.filter(c=>c.querySelector('.history-status.pending')||/ລໍຖ້າ|pending|review/i.test(c.querySelector('.history-status')?.textContent||'')).length;
+    const completed=cards.filter(c=>c.querySelector('.history-status.completed')||/ສຳເລັດ|ອະນຸມັດ|completed|approved/i.test(c.querySelector('.history-status')?.textContent||'')).length;
+    const a=summary.querySelector('[data-history-stat="box"]');
+    const b=summary.querySelector('[data-history-stat="clock"]');
+    const c=summary.querySelector('[data-history-stat="check"]');
+    if(a)a.textContent=all;
+    if(b)b.textContent=pending;
+    if(c)c.textContent=completed;
   }
 
   const observer=new MutationObserver(()=>{
@@ -18130,7 +18091,7 @@ body.dark-mode #shop .section-title h2 { color: #087cff !important; }
   observer.observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('click',e=>{
     if(e.target.closest('#x2AdminNav,#profileAdminButton'))setTimeout(decorateAdmin,80);
-    if(e.target.closest("#history,[onclick*=openHistory]"))setTimeout(enhanceHistory,120);
+    if(e.target.closest('[onclick*="showPage(\\'history\\')"],[onclick*="openHistory"]'))setTimeout(enhanceHistory,120);
   });
   document.addEventListener('DOMContentLoaded',()=>{
     decorateAdmin();enhanceProductCards();enhanceProfile();enhanceHistory();
@@ -24600,92 +24561,3 @@ document.addEventListener("DOMContentLoaded",function(){
   opacity: 1 !important;
 }
 </style>
-
-<style id="x3d-code-market-card-reference-layout">
-/* Only helper/game-code products use this compact marketplace card. */
-.product.x3d-code-market-card{
- display:flex!important;flex-direction:column!important;min-width:0!important;height:100%!important;
- overflow:hidden!important;border:1px solid #c9e2f8!important;border-radius:18px!important;
- background:#fff!important;box-shadow:0 7px 20px rgba(8,124,255,.09)!important;
-}
-.product.x3d-code-market-card .product-image{position:relative!important;aspect-ratio:1/1!important;height:auto!important;min-height:0!important;overflow:hidden!important;background:#eaf5ff!important}
-.product.x3d-code-market-card .product-image img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
-.product.x3d-code-market-card .product-content{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-width:0!important;padding:11px 12px 12px!important}
-.product.x3d-code-market-card .blue-product-title{margin:0!important;color:#173b67!important;font-size:13px!important;font-weight:950!important}
-.product.x3d-code-market-card .x3d-product-sold-count{margin-top:5px!important;color:#718399!important;font-size:10px!important;font-weight:750!important}
-.product.x3d-code-market-card .blue-product-badge-row{margin:6px 0 2px!important;gap:7px!important}
-.product.x3d-code-market-card .blue-inline-status.available{color:#168044!important;background:#eafaf1!important;border:1px solid #ccefdc!important}
-.product.x3d-code-market-card .blue-inline-status.sold{color:#c62828!important;background:#fff0f0!important;border:1px solid #f2c4c4!important}
-.product.x3d-code-market-card .blue-inline-sold-dot{background:#dc2626!important}
-.product.x3d-code-market-card .blue-stock-text{color:#718399!important;font-size:10px!important;font-weight:800!important}
-.product.x3d-code-market-card .blue-stock-text:has(.blue-sold-dot){color:#c62828!important}
-.product.x3d-code-market-card .blue-detail-button:not(.sold){margin-top:auto!important;background:linear-gradient(135deg,#087cff,#20a9ff)!important;color:#fff!important;border-radius:10px!important}
-@media(max-width:600px){
- .products .product.x3d-code-market-card{border-radius:15px!important}
- .product.x3d-code-market-card .product-content{padding:9px 9px 10px!important}
- .product.x3d-code-market-card .blue-product-title{font-size:12px!important}
- .product.x3d-code-market-card .x3d-code-price-badge{font-size:12px!important;padding:5px 8px!important}
-}
-</style>
-
-<style id="x3d-history-status-page-reference-layout">
-/* Order-history page follows the supplied layout while keeping the site's white/blue palette. */
-.history-page .history-page-wrap{width:min(100%,1120px)!important;margin:0 auto!important;padding:24px 20px 70px!important}
-.history-page .history-page-header{align-items:center!important;margin-bottom:18px!important}
-.history-page .history-page-title{gap:10px!important}
-.history-page .history-page-title h2{font-size:27px!important;font-weight:950!important;color:#111827!important}
-.history-page .history-page-title p{color:#718399!important}
-.history-page .history-page-title:before{content:"ORDER HISTORY";display:block;position:absolute;transform:translateY(-27px);color:#8795a5;font-size:10px;font-weight:900;letter-spacing:2px}
-.history-page .title-icon-box{background:#eef7ff!important;color:#087cff!important;border:1px solid #d9ecff!important}
-.history-page .history-back-button{border:1px solid #dceaf6!important;border-radius:999px!important;background:#fff!important;color:#1767aa!important;box-shadow:none!important}
-.x3d-history-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 16px}
-.x3d-history-stat{min-width:0;display:flex;align-items:center;gap:12px;padding:16px 17px;border:1px solid #dceaf6;border-radius:20px;background:#f8fbff;box-shadow:0 5px 16px rgba(8,124,255,.045)}
-.x3d-history-stat-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:50%;background:#eaf4ff;color:#087cff}
-.x3d-history-stat-icon svg{width:21px;height:21px}
-.x3d-history-stat>div{min-width:0;display:grid;gap:3px}
-.x3d-history-stat>div>span{color:#718399;font-size:11px;font-weight:700}
-.x3d-history-stat b{color:#142238;font-size:18px;font-weight:950}
-.x3d-history-stat b small{font-size:10px;color:#718399;font-weight:700}
-.x3d-history-stat.code .x3d-history-stat-icon{background:#eef7ff;color:#168bd4}
-.x3d-history-stat.pending .x3d-history-stat-icon{background:#fff5e7;color:#d97706}
-.x3d-history-order-panel{overflow:hidden;border:1px solid #dceaf6;border-radius:20px;background:#fff;box-shadow:0 7px 24px rgba(8,124,255,.055)}
-.x3d-history-panel-head{padding:18px 20px 14px}
-.x3d-history-panel-head h3{display:flex;align-items:center;gap:9px;color:#142238;font-size:16px;font-weight:950}
-.x3d-history-panel-head h3 svg{width:19px;height:19px;color:#087cff}
-.x3d-history-panel-head p{margin-top:5px;color:#718399;font-size:12px}
-.x3d-history-tabs{display:flex;gap:9px;align-items:center;padding:11px 18px;border-top:1px solid #e7f0f8;border-bottom:1px solid #e7f0f8;background:#fbfdff}
-.x3d-history-tabs button{display:inline-flex;align-items:center;gap:7px;min-height:37px;padding:8px 13px;border:1px solid #dceaf6;border-radius:999px;background:#fff;color:#63788d;font:inherit;font-size:11px;font-weight:850;cursor:pointer}
-.x3d-history-tabs button svg{width:15px;height:15px}
-.x3d-history-tabs button b{font-size:10px;color:#718399}
-.x3d-history-tabs button.active{background:#087cff;border-color:#087cff;color:#fff;box-shadow:0 4px 12px rgba(8,124,255,.16)}
-.x3d-history-tabs button.active b{color:#fff}
-.history-page .history-content{display:flex;flex-direction:column;gap:10px;max-height:none;min-height:285px;overflow:visible;padding:14px;background:#f8fbff}
-.history-page .history-card{padding:15px;border:1px solid #dceaf6;border-radius:15px;background:#fff;box-shadow:0 3px 12px rgba(8,80,140,.045)}
-.history-page .history-status{background:#fff4d6!important;color:#a16207!important;border:1px solid #f4dfad!important}
-.history-page .history-status.pending{background:#fff4d6!important;color:#a16207!important}
-.history-page .history-status.verified{background:#eaf4ff!important;color:#1767aa!important;border-color:#cfe6fb!important}
-.history-page .history-status.completed{background:#eafaf1!important;color:#168044!important;border-color:#ccefdc!important}
-.history-page .history-status.rejected{background:#fff0f0!important;color:#c62828!important;border-color:#f2c4c4!important}
-.history-page .history-empty{min-height:260px!important;margin:0!important;border:1px solid #e0ebf5!important;border-radius:16px!important;background:#f8fbff!important;color:#718399!important}
-.history-page .history-empty .icon{width:48px;height:48px;border-radius:50%;padding:13px;background:#eaf4ff;color:#087cff}
-.history-page .history-empty b{font-size:15px!important;color:#142238!important}
-.history-page .history-empty span{font-size:12px!important}
-.history-page .history-view-receipt{background:linear-gradient(135deg,#087cff,#20a9ff)!important}
-.history-page .history-card[hidden]{display:none!important}
-@media(max-width:650px){
- .history-page .history-page-wrap{padding:18px 12px 50px!important}
- .history-page .history-page-title h2{font-size:22px!important}
- .x3d-history-summary{gap:7px;margin:16px 0 12px}
- .x3d-history-stat{gap:7px;padding:11px 8px;border-radius:14px}
- .x3d-history-stat-icon{width:31px;height:31px;flex-basis:31px}
- .x3d-history-stat-icon svg{width:16px;height:16px}
- .x3d-history-stat>div>span{font-size:9px;line-height:1.35}
- .x3d-history-stat b{font-size:15px}
- .x3d-history-stat b small{font-size:8px}
- .x3d-history-panel-head{padding:15px 13px 11px}
- .x3d-history-tabs{padding:9px;gap:6px}
- .x3d-history-tabs button{padding:8px 10px;font-size:10px;gap:5px}
- .history-page .history-content{padding:9px;min-height:240px}
-}
-</style>
-
