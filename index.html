@@ -8894,24 +8894,17 @@ function createCardOriginal(product){
 }
 
 
-// Game ID-only product card layout. Code/package products keep the original renderer.
+// Use the same storefront card design for Game ID and every Code product.
 function isGameIdStoreProduct(product){
   if(!product) return false;
   const type=String(product.productType||"").trim().toLowerCase().replace(/[\s-]+/g,"_");
   const category=String(product.category||"").trim().toLowerCase();
   const game=String(product.gameName||"").trim().toLowerCase();
-  const name=String(product.name||product.productName||"").trim().toLowerCase();
-  const helperText=[category,game,name].join(" ");
-  const helperKind=String(product.codeKind||product.codeType||product.categoryType||"").trim().toLowerCase();
-  const isHelperFile=
-    ["helper_code","helper","game_helper","game_help"].includes(type) ||
-    (["code","digital_code","digital_product"].includes(type) &&
-      (/helper|phantom|proxy|ໄຟຮ໌|ໄຟລ໌|ຊ່ວຍເລ່ນ/.test(helperText) ||
-       ["helper","helper_code","game_helper"].includes(helperKind)));
+  const isCodeProduct=["code","helper_code","game_code","digital_code","digital_product"].includes(type);
   return ["game_id","gameid","game_account","game_account_id"].includes(type) ||
+    isCodeProduct ||
     /game[\\s_-]*id|ໄອດີເກມ/.test(category) ||
-    (!type && /free[\\s_-]*fire/.test(game)) ||
-    isHelperFile;
+    (!type && /free[\\s_-]*fire/.test(game));
 }
 function createCard(product){
   if(!isGameIdStoreProduct(product)) return createCardOriginal(product);
@@ -8924,7 +8917,9 @@ function createCard(product){
   const paused=status==="paused" || status==="editing" || status==="maintenance";
   const available=product.stock===true && qty>0 && status==="available" && !product.comingSoon && !installment;
   const coming=product.comingSoon===true;
-  const price=product.price!=null?formatPrice(product.price):"ສອບຖາມລາຄາ";
+  const codePackages=Array.isArray(product.packageOptions)?product.packageOptions.filter(x=>Number.isFinite(Number(x.price))&&Number(x.price)>=0):[];
+  const displayPrice=codePackages.length?Math.min(...codePackages.map(x=>Number(x.price))):product.price;
+  const price=displayPrice!=null?formatPrice(displayPrice):"ສອບຖາມລາຄາ";
   const name=String(product.name||("ID-"+product.id));
   const isSoldStatus=["sold","sold_out","sold out","soldout"].includes(status) || (!coming && !installment && !paused && qty<=0);
   const stateText=available?"ພ້ອມຂາຍ":coming?"ກຳລັງກຽມຈຳໜ່າຍ":installment?"ຕິດຜ່ອນ":paused?"ປິດອັບເດດ":isSoldStatus?"ສິນຄ້າໝົດ":"ບໍ່ພ້ອມຂາຍ";
